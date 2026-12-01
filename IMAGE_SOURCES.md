@@ -128,3 +128,7 @@ derivative work: KeepOpera (talk)](https://commons.wikimedia.org/wiki/File:3-8_d
 
 - `wedding-and-life/loan-pressure.png`：[还款压力漫画](https://blog.csdn.net/m0_53918927/article/details/127340695)；见来源页。
 - `wedding-and-life/chinese-manual-labor.jpg`：[4wallz / Gordon B Wall](https://commons.wikimedia.org/wiki/File:Chinese-manual-labor.jpg)；[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)。
+
+## 如果人生是一座牢笼，别把自己也弄丢了
+
+- life-cage/life-constraints.jpg：用户提供的生活压力词语图片，保留原图。
