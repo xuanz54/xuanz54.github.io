@@ -14,6 +14,13 @@ test('missing financial values remain missing; zero is a valid quote', () => {
   assert.equal(C.percent(1), '+1.00%');
   assert.equal(C.tone(null), 'flat');
 });
+test('ETF display names identify the fund by code and retain names of new listings', () => {
+  assert.equal(C.etfName('159509', '纳指科技'), '景顺长城纳斯达克科技ETF');
+  assert.equal(C.etfName(159696, '纳100ETF'), '易方达纳斯达克100ETF');
+  assert.equal(C.etfName('159659', '纳指'), '招商纳斯达克100ETF');
+  assert.equal(C.etfName('999999', ' 新上市ETF '), '新上市ETF');
+  assert.equal(C.etfName('999999'), '—');
+});
 test('premium chooses plausible IOPV, falls back to dated NAV and rejects missing references', () => {
   let result = C.premium({ price: 2.2, iopv: 2, nav: 1.9 });
   assert.equal(result.basis, 'IOPV'); assert.ok(Math.abs(result.premium - 10) < 1e-10);
