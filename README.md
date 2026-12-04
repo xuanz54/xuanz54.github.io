@@ -5,9 +5,7 @@
 [![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=github)](https://xuanz54.github.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 
-这是 [xuanz 的个人博客](https://xuanz54.github.io/) 的项目说明文档。博客使用 Hexo 生成静态页面，以 Ayer 为基础主题，通过 Markdown 管理内容，并发布到 GitHub Pages。
-
-本文不是简单的安装说明，而是从内容输入、Hexo 数据建模、EJS 模板渲染、浏览器端交互到 GitHub Pages 发布，完整说明博客各项功能的实现原理、配置入口和维护方式。
+[xuanz 的个人博客](https://xuanz54.github.io/)记录 AI Agent、数据分析、开发运维与生活杂谈。网站基于 Hexo 和 Ayer，使用 Markdown 管理文章，通过 GitHub Pages 发布。
 
 ## 在线地址
 
@@ -15,42 +13,47 @@
 - 归档页面：<https://xuanz54.github.io/archives/>
 - 分类页面：<https://xuanz54.github.io/categories/>
 - 标签页面：<https://xuanz54.github.io/tags/>
-- 关于页面：<https://xuanz54.github.io/about/>
-- GitHub 仓库：<https://github.com/xuanz54/xuanz54.github.io>
+- [AI 资讯](https://aihot.news/hot) · [纳指看板](https://xuanz54.github.io/nasdaq/) · [关于我](https://xuanz54.github.io/about/) · [感谢](https://xuanz54.github.io/love/)
 
 ## 页面预览
 
 ### 首页封面
 
-![博客首页封面](readme-assets/01-home.jpg)
+![博客首页封面及侧栏导航](readme-assets/home.png)
 
 首页首屏由 Ayer 的 `cover` 模块生成。背景图来自主题静态资源，中央显示站点标题与循环打字副标题，左上角打开侧边栏，右上角切换明暗主题，底部箭头滚动到文章列表。Live2D 模型作为独立浮层固定在右下角。
 
 ### 文章归档
 
-![文章归档页面](readme-assets/02-archives.png)
+![文章归档页面](readme-assets/archives.png)
 
 归档页按年份和发布日期组织文章。Hexo 在生成阶段读取每篇文章 Front Matter 中的 `date`，由 `hexo-generator-archive` 建立归档数据，再交给主题的归档模板渲染时间轴。
 
 ### 分类与标签
 
-![分类页面](readme-assets/03-categories.png)
+![分类页面](readme-assets/categories.png)
 
-![标签页面](readme-assets/04-tags.png)
+![标签页面](readme-assets/tags.png)
 
 分类用于表达文章所属的主要内容领域，标签用于描述文章涉及的技术或主题。二者都来自 Markdown 文件头部的 Front Matter，由 Hexo 在构建时聚合并生成索引页、详情页和文章之间的关联链接。
 
 ### 文章详情
 
-![文章详情页面](readme-assets/05-article.png)
+![SSH 与 Nginx 从零到实战文章页](readme-assets/article.png)
 
 文章详情页由标题、日期、分类、字数、预计阅读时间、正文、标签、分享与上下篇导航等区域组成。Markdown 在构建阶段转换为 HTML，浏览器只需加载静态文件，不依赖服务端数据库。
 
 ### 关于页面
 
-![关于页面](readme-assets/06-about.png)
+![关于我页面](readme-assets/about.png)
 
-关于页同样由 Markdown 编写，但使用独立 `page` 布局。页面中提供本项目 README 的入口，使读者可以从博客直接跳转到 GitHub 查看完整实现说明。
+关于页介绍我的关注方向、精选项目和联系方式，项目名称可直接跳转到对应的 GitHub 仓库。
+
+### 纳指看板
+
+[![纳指看板行情概览](readme-assets/nasdaq.png)](https://xuanz54.github.io/nasdaq/)
+
+看板包含行情、溢价、额度、估值和情绪五个板块。可以查看纳指 100 和期货走势、按区间计算收益与最大回撤、比较纳指 ETF 溢价和申购额度，以及查看 Forward PE 和 VXN 的历史走势。页面由 GitHub Pages 托管，数据由浏览器通过外部行情接口获取。
 
 ## 技术栈
 
@@ -64,7 +67,8 @@
 | 搜索 | hexo-generator-searchdb | 在构建期生成 `search.xml`，供浏览器端检索 |
 | 统计 | 主题字数 helper | 计算中文字数、英文词数与预计阅读时间 |
 | 动画 | Typed.js、Pace、Live2D | 实现打字副标题、加载进度条与桌面模型 |
-| 发布 | hexo-deployer-git | 将 `public/` 中的静态产物推送到 GitHub Pages |
+| 看板图表 | Chart.js | 在浏览器中绘制行情、溢价、估值和波动率走势图 |
+| 发布 | Git | 将 `public/` 中的静态产物更新到 `main` |
 | 托管 | GitHub Pages | 通过 HTTPS 对外提供纯静态博客 |
 | 图片 | 仓库自托管 | README 截图和文章图片随 GitHub Pages 一起发布 |
 
@@ -93,7 +97,7 @@ flowchart LR
 4. 归档、分类、标签、首页和站点地图插件根据文章对象建立对应的数据集合。
 5. Ayer 的 EJS 模板把数据渲染为 HTML，并按配置条件加载对应 CSS 和 JavaScript。
 6. 主题资源、文章资源和生成页面统一写入 `public/`。
-7. `hexo-deployer-git` 将 `public/` 发布到 GitHub 仓库的 `main` 分支。
+7. 将 `public/` 的静态产物提交到 GitHub 仓库的 `main` 分支。
 8. GitHub Pages 直接返回静态文件。页面搜索、深色模式和图片预览等交互在访问者浏览器中执行。
 
 ## 目录结构
@@ -106,10 +110,13 @@ blog/
 ├─ source/
 │  ├─ _posts/                    # 所有 Markdown 文章
 │  ├─ about/index.md             # 关于我页面
-│  ├─ archives/                  # 归档入口由生成器建立
 │  ├─ categories/index.md        # 分类聚合页入口
 │  ├─ tags/index.md              # 标签聚合页入口
-│  └─ README.md                  # 部署到 GitHub Pages 仓库根目录的 README
+│  ├─ images/posts/              # 文章自托管配图
+│  ├─ love/                      # 感谢页面
+│  └─ nasdaq/                    # 纳指看板和本地静态资源
+├─ readme-assets/                # README 截图
+├─ scripts/                      # Hexo 构建过滤器
 ├─ themes/ayer/
 │  ├─ layout/                    # EJS 页面与局部模板
 │  ├─ scripts/                   # Hexo 事件、过滤器和 helper
@@ -119,7 +126,7 @@ blog/
 ├─ public/                       # 构建生成的静态站点，不在此处手工编辑
 ├─ _config.yml                  # Hexo 站点主配置
 ├─ package.json                 # 依赖和命令入口
-└─ README.md                    # 项目说明文档
+└─ README.md                    # 构建时复制到发布分支根目录
 ```
 
 ## 内容系统实现
@@ -192,7 +199,7 @@ tags:
 
 ### 侧边栏与移动导航
 
-`theme.menu` 定义菜单名称与目标路径。`sidebar.ejs` 遍历该对象生成主页、归档、分类、标签、壁纸和关于我链接。
+根目录 `_config.yml` 的 `theme_config.menu` 定义侧栏顺序。主题按配置生成主页、归档、分类、标签、AI资讯、纳指看板、关于我和感谢的链接。`scripts/thanks-menu.js` 将 AI资讯、纳指看板和感谢设置为在新标签页打开。
 
 浏览器端监听 `.navbar-toggle` 点击事件，在 `.content` 与 `.sidebar` 之间切换 `on` 和 `anim` 类。桌面端表现为侧栏展开/收起，窄屏下沿用相同状态机制适配移动布局。
 
@@ -228,7 +235,7 @@ tags:
 
 主题为图库图片输出 `lazy` 类和 `data-original` 地址，`lazyload.min.js` 在图片进入可视区域时才设置真实资源，并用淡入效果显示，以减少首屏请求。
 
-`image_viewer: true` 时，页面加载 PhotoSwipe 结构和初始化脚本。脚本扫描文章正文中的图片，读取原图尺寸并注册点击事件；点击后打开遮罩层，可缩放、拖动、切换和关闭。图片仍可使用 PicUI 等外部图床 URL，预览逻辑不要求图片位于仓库内。
+`image_viewer: true` 时，页面加载 PhotoSwipe 结构和初始化脚本。脚本扫描文章正文中的图片，读取原图尺寸并注册点击事件。点击后打开遮罩层，可缩放、拖动、切换和关闭。
 
 ### 代码高亮与一键复制
 
@@ -278,7 +285,7 @@ Hexo 使用 Highlight.js 在构建阶段处理 Markdown 围栏代码块，并生
 
 ### 静态资源策略
 
-主题自带 CSS、JavaScript、字体、封面和图标会复制到 `public/`。文章图片既可以放在项目静态目录，也可以使用外部图床。本 README 的截图托管在 PicUI，GitHub 仅保存 Markdown 引用，因此不会增加仓库中图片二进制文件的体积。
+主题自带的 CSS、JavaScript、字体、封面和图标会复制到 `public/`。文章图片和 README 截图都在仓库内自托管。根目录的 `scripts/copy-readme.js` 会将 README 与截图复制到发布目录。
 
 ## 配置分层
 
@@ -286,8 +293,8 @@ Hexo 使用 Highlight.js 在构建阶段处理 Markdown 围栏代码块，并生
 
 | 配置文件 | 负责内容 | 示例 |
 | --- | --- | --- |
-| `_config.yml` | Hexo 和站点级能力 | 网址、永久链接、分页、搜索索引、站点地图、部署仓库 |
-| `themes/ayer/_config.yml` | 主题展示与交互 | 菜单、封面、深色模式、分享、图片预览、Live2D |
+| `_config.yml` | Hexo 站点配置与 `theme_config` 主题覆盖项 | 网址、永久链接、分页、侧栏菜单、封面 |
+| `themes/ayer/_config.yml` | Ayer 默认值 | 深色模式、分享、图片预览、Live2D |
 
 常用配置项：
 
@@ -298,9 +305,9 @@ Hexo 使用 Highlight.js 在构建阶段处理 Markdown 围栏代码块，并生
 | 固定链接 | `_config.yml` → `permalink` | 年/月/日/标题 |
 | 站内搜索索引 | `_config.yml` → `search` | 生成 `search.xml` |
 | 站点地图 | `_config.yml` → `sitemap` | 生成 `sitemap.xml` |
-| 顶部菜单 | `themes/ayer/_config.yml` → `menu` | 已启用 |
-| 首页封面 | `themes/ayer/_config.yml` → `cover` | 已启用 |
-| 打字副标题 | `themes/ayer/_config.yml` → `subtitle` | 已启用 |
+| 侧栏菜单 | `_config.yml` → `theme_config.menu` | 已启用 |
+| 首页封面 | `_config.yml` → `theme_config.cover` | 已启用 |
+| 打字副标题 | `_config.yml` → `theme_config.subtitle` | 已启用 |
 | 加载进度条 | `themes/ayer/_config.yml` → `progressBar` | 已启用 |
 | 搜索入口 | `themes/ayer/_config.yml` → `search` | 已启用 |
 | 深色模式 | `themes/ayer/_config.yml` → `darkmode` | 已启用 |
@@ -308,9 +315,9 @@ Hexo 使用 Highlight.js 在构建阶段处理 Markdown 围栏代码块，并生
 | 代码复制 | `themes/ayer/_config.yml` → `copy_btn` | 已启用 |
 | 字数统计 | `themes/ayer/_config.yml` → `word_count` | 已启用 |
 | 社交分享 | `themes/ayer/_config.yml` → `share_enable` | 已启用 |
-| 点击爱心 | `themes/ayer/_config.yml` → `click_effect` | 模式 1 |
+| 点击爱心 | `_config.yml` → `theme_config.click_effect` | 模式 1 |
 | Live2D | `themes/ayer/_config.yml` → `live2d` | 已启用 |
-| 文章目录 | `themes/ayer/_config.yml` → `toc` | 当前关闭 |
+| 文章目录 | `_config.yml` → `theme_config.toc` | 当前关闭 |
 | 数学公式 | `themes/ayer/_config.yml` → `mathjax` / `katex` | 当前关闭 |
 | 评论 | `themes/ayer/_config.yml` → `twikoo` | 缺少后端 ID |
 
@@ -325,12 +332,8 @@ Hexo 使用 Highlight.js 在构建阶段处理 Markdown 围栏代码块，并生
 ### 安装依赖
 
 ```bash
-npm install
-```
-
-仓库包含 `package-lock.json` 时，自动化环境建议使用：
-
-```bash
+git clone --branch source --recurse-submodules https://github.com/xuanz54/xuanz54.github.io.git
+cd xuanz54.github.io
 npm ci
 ```
 
@@ -353,27 +356,13 @@ npm run build
 
 ### 发布到 GitHub Pages
 
-```bash
-npm run deploy
-```
-
-部署器读取 `_config.yml` 中的 `deploy` 配置，将 `public/` 内容提交并推送到 `git@github.com:xuanz54/xuanz54.github.io.git` 的 `main` 分支。GitHub Pages 从该分支提供线上站点。
-
-推荐的发布顺序是：
-
-```bash
-npm run clean
-npm run build
-npm run deploy
-```
-
-发布前应先检查生成日志中是否存在模板错误、无效 Front Matter 或资源加载失败。
+`source` 分支保存站点源码、Markdown 和自托管资源，`main` 分支保存 GitHub Pages 使用的静态产物。先清理、构建并预览，再提交源码，将 `public/` 同步到基于远端 `main` 的部署工作区，通过普通快进推送发布。更新 README 和截图也走同一流程。
 
 ## 新增文章流程
 
 1. 在 `source/_posts/` 新建 UTF-8 编码的 `.md` 文件。
 2. 填写 `title`、`date`、`categories` 和 `tags`。
-3. 使用 Markdown 编写正文，外部图片使用 HTTPS 地址。
+3. 使用 Markdown 编写正文，文章图片存入 `source/images/posts/<文章短名>/`。
 4. 本地启动 Hexo，检查标题、固定链接、分类、标签、图片和代码块。
 5. 执行完整清理与构建，确认 `public/` 生成成功。
 6. 部署到 GitHub Pages，并在线检查文章地址和资源加载。
@@ -398,7 +387,7 @@ README 截图保存在仓库根目录的 `readme-assets/`，文章图片保存�
 2. GitHub Pages 直接提供图片文件，文章和 README 使用站内或相对路径引用。
 3. 新增图片时应使用清晰的文件名，并在发布前检查生成目录中是否存在对应文件。
 
-文章图片的 `alt` 文本不要留空。Ayer 会把非链接图片的 `alt` 渲染成图片说明，同时它也有助于无障碍访问和搜索引擎理解图片内容。
+给文章图片填写准确的 `alt` 文本，便于辅助技术描述图片。博客已关闭自动添加的可见图片说明。
 
 ## 依赖维护
 
