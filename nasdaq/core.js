@@ -14,6 +14,25 @@
     return n === null ? '—' : `${n > 0 ? '+' : ''}${format(n, digits)}%`;
   }
   function tone(value) { const n = number(value); return n === null || n === 0 ? 'flat' : n > 0 ? 'up' : 'down'; }
+  // Quote providers can return shortened labels that omit the fund manager.
+  const etfNames = new Map([
+    ['159501', '嘉实纳斯达克100ETF'],
+    ['159509', '景顺长城纳斯达克科技ETF'],
+    ['159513', '大成纳斯达克100ETF'],
+    ['159632', '华安纳斯达克100ETF'],
+    ['159659', '招商纳斯达克100ETF'],
+    ['159660', '汇添富纳斯达克100ETF'],
+    ['159696', '易方达纳斯达克100ETF'],
+    ['159941', '广发纳斯达克100ETF'],
+    ['513100', '国泰纳斯达克100ETF'],
+    ['513110', '华泰柏瑞纳斯达克100ETF'],
+    ['513300', '华夏纳斯达克100ETF'],
+    ['513390', '博时纳斯达克100ETF'],
+    ['513870', '富国纳斯达克100ETF']
+  ]);
+  function etfName(code, name) {
+    return etfNames.get(String(code)) ?? (String(name ?? '').trim() || '—');
+  }
   function premium(row) {
     const price = number(row.price), nav = number(row.nav), rawIopv = number(row.iopv);
     // Reject implausible IOPV quotes rather than deriving a misleading premium.
@@ -93,5 +112,5 @@
     }
     return { state, load, states };
   }
-  return { number, format, percent, tone, premium, quota, sortRows, intervalStats, validDates, makeClient };
+  return { number, format, percent, tone, etfName, premium, quota, sortRows, intervalStats, validDates, makeClient };
 });

@@ -139,7 +139,8 @@
   }
   function premiumTable() {
     const table = $('premium-table'), d = data('etf'); headings(table, premiumColumns, premiumSort);
-    const rows = C.sortRows((d?.quotes || []).map(C.premium), premiumSort.key, premiumSort.ascending);
+    const quotes = (d?.quotes || []).map(row => C.premium({ ...row, name: C.etfName(row.code, row.name) }));
+    const rows = C.sortRows(quotes, premiumSort.key, premiumSort.ascending);
     const values = rows.filter(r => r.code !== '159509' && C.number(r.premium) !== null).map(r => r.premium);
     $('premium-note').innerHTML = values.length ? `IOPV / 净值 · 均值 ${pct(values.reduce((a, b) => a + b, 0) / values.length)} · 最低 ${pct(Math.min(...values))} · 最高 ${pct(Math.max(...values))}` : '';
     table.querySelector('tbody').innerHTML = rows.length ? rows.map(r => '<tr>' + premiumColumns.map(([key, , extra]) => {
