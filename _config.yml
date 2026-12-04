@@ -30,6 +30,7 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - love/index.html
+  - nasdaq/**
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -109,6 +110,7 @@ theme_config:
     分类: /categories
     标签: /tags
     AI资讯: https://aihot.news/hot
+    纳指看板: /nasdaq/
     关于我: /about
     感谢: /love/
   subtitle:
