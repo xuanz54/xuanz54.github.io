@@ -59,7 +59,11 @@
     text('updated', timestamps.length ? time(Math.max(...timestamps)) : '—');
   }
   function stat(label, value, note = '') { return `<span>${escape(label)} <strong>${value}</strong>${note ? ` · ${escape(note)}` : ''}</span>`; }
-  function series(id, labels, values, { percent = false, spark = false, area = false, color, type = 'linear', signed = false } = {}) {
+  function scaleYi(value) {
+    const n = C.number(value);
+    return n > 0 ? n.toFixed(n >= 100 ? 0 : n >= 10 ? 1 : 2) + '亿' : '—';
+  }
+  function series(id, labels, values, { percent = false, spark = false, area = false, color, type = 'linear', signed = false, spanGaps = false, width = 1.5, timeLabel = value => value, tooltipLabel = '', xTicks = 6 } = {}) {
     const canvas = $(id);
     if (!canvas || !canvas.getClientRects().length) return;
     if (typeof Chart === 'undefined') { canvas.parentElement.dataset.chartError = '图表资源加载失败，请刷新页面。'; return; }
@@ -71,10 +75,10 @@
     if (signatures.get(id) === signature) return;
     charts.get(id)?.destroy(); signatures.set(id, signature);
     const chart = new Chart(canvas, {
-      type: 'line', data: { labels: xs, datasets: [{ data: ys, borderColor: accent, backgroundColor: /^#[0-9a-f]{6}$/i.test(accent) ? accent + '12' : 'rgba(69,165,232,.09)', borderWidth: spark ? 2.5 : 1.5, pointRadius: 0, pointHitRadius: 14, fill: spark || area, spanGaps: false, tension: .12 }] },
+      type: 'line', data: { labels: xs, datasets: [{ data: ys, borderColor: accent, backgroundColor: /^#[0-9a-f]{6}$/i.test(accent) ? accent + '12' : 'rgba(69,165,232,.09)', borderWidth: spark ? 2.5 : width, pointRadius: 0, pointHitRadius: 14, fill: spark || area, spanGaps, tension: .12 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: true, interaction: { intersect: false, mode: 'index' },
-        plugins: { legend: { display: false }, tooltip: { enabled: !spark, callbacks: { label: ctx => percent ? C.percent(ctx.parsed.y) : C.format(ctx.parsed.y) } } },
-        scales: { x: { display: !spark, grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0, color: css.getPropertyValue('--muted').trim(), font: { size: 11 } } }, y: { display: !spark, type, afterBuildTicks: axis => { if (axis.ticks.length > 7) { const step = Math.ceil((axis.ticks.length - 1) / 5); axis.ticks = axis.ticks.filter((_, i, ticks) => i % step === 0 || i === ticks.length - 1); } }, grid: { color: css.getPropertyValue('--grid').trim() || css.getPropertyValue('--border').trim() }, ticks: { maxTicksLimit: 7, color: css.getPropertyValue('--muted').trim(), font: { size: 11 }, callback: value => percent ? `${signed && value > 0 ? '+' : ''}${C.format(value, 0)}%` : C.format(value, 0) } } } }
+        plugins: { legend: { display: false }, tooltip: { enabled: !spark, callbacks: { label: ctx => tooltipLabel + (percent ? C.percent(ctx.parsed.y) : C.format(ctx.parsed.y)) } } },
+        scales: { x: { display: !spark, grid: { display: false }, ticks: { maxTicksLimit: xTicks, maxRotation: 0, color: css.getPropertyValue('--muted').trim(), font: { size: 11 }, callback: value => timeLabel(xs[value]) } }, y: { display: !spark, type, afterBuildTicks: axis => { if (axis.ticks.length > 7) { const step = Math.ceil((axis.ticks.length - 1) / 5); axis.ticks = axis.ticks.filter((_, i, ticks) => i % step === 0 || i === ticks.length - 1); } }, grid: { color: css.getPropertyValue('--grid').trim() || css.getPropertyValue('--border').trim() }, ticks: { maxTicksLimit: 7, color: css.getPropertyValue('--muted').trim(), font: { size: 11 }, callback: value => percent ? `${signed && value >= 0 ? '+' : ''}${C.format(value, 0)}%` : C.format(value, 0) } } } }
     });
     charts.set(id, chart);
   }
@@ -114,9 +118,14 @@
     if (marketView === 'history') renderHistory();
   }
   function renderHistory() {
+    const years = roll[0] + ' 年';
+    text('rolling-note', `每个点是从那天收盘买进，持有满 ${years} 后的涨跌。近 ${years} 还没满，右边留空。`);
     const d = data(historyKey);
     if (!d) {
       ['history-chart', 'rolling-chart'].forEach(id => { charts.get(id)?.destroy(); charts.delete(id); signatures.delete(id); });
+      $('rolling-stats').innerHTML = '';
+      $('rolling-empty').hidden = !client.state(historyKey).loading;
+      text('rolling-empty', '正在计算滚动收益…');
       $('history-stats').innerHTML = ''; text('history-time', ''); return;
     }
     const chart = d.chart, summary = C.intervalStats(chart.dates, chart.close);
@@ -124,60 +133,106 @@
     text('history-time', '收盘截至 ' + (d.dataAsOf || d.to || '—'));
     series('history-chart', chart.dates, chart.close, { type: scale });
     const rolling = chart['roll' + roll];
-    series('rolling-chart', rolling?.dates || [], rolling?.values || [], { percent: true });
-    text('rolling-note', (rolling?.values || []).some(v => C.number(v) !== null) ? `持有满 ${roll[0]} 年后的涨跌` : '暂无可用数据');
+    const dates = rolling?.dates || [], values = rolling?.values || [];
+    const last = values.findLastIndex(v => C.number(v) !== null);
+    series('rolling-chart', dates, values, { percent: true, signed: true });
+    $('rolling-stats').innerHTML = stat(`最近满 ${years}`, last < 0 ? '暂无' : pct(values[last]), dates[last] ? `自 ${dates[last]}` : '');
+    $('rolling-empty').hidden = last >= 0;
+    text('rolling-empty', '所选区间暂无滚动收益数据。');
     if (selected) showSelection(selected.from, selected.to);
   }
   const premiumColumns = [
     ['code', '代码'], ['name', '名称'], ['price', '现价'], ['scaleYi', '规模', true], ['premium', '溢价'], ['change', '今日'], ['ret3m', '近3月', true], ['ret1y', '近1年', true], ['ret3y', '近3年', true]
   ];
   const quotaColumns = [
-    ['code', '代码'], ['name', '名称'], ['channel', '代销额度'], ['direct', '直销额度'], ['purchaseFee', '申购费'], ['expenseFee', '运行费率'], ['scaleYi', '规模(亿)', true], ['nav', '净值', true], ['dayChange', '日涨跌', true], ['navDate', '净值日期', true], ['detail', '详情']
+    ['rank', '#', true], ['code', '代码'], ['name', '名称'], ['channel', '代销额度'], ['direct', '直销额度'], ['purchaseFee', '申购费'], ['expenseFee', '运行费率'], ['scaleYi', '规模', true], ['nav', '净值', true], ['dayChange', '日涨跌', true], ['navDate', '净值日期', true], ['detail', '详情']
   ];
   function headings(table, columns, sort) {
-    table.querySelector('thead').innerHTML = '<tr>' + columns.map(([key, label, extra]) => `<th scope="col"${extra ? ' class="extra"' : ''}${sort.key === key ? ` aria-sort="${sort.ascending ? 'ascending' : 'descending'}"` : ''}>${key === 'detail' ? label : `<button data-sort="${key}" type="button">${label}${sort.key === key ? sort.ascending ? ' ↑' : ' ↓' : ''}</button>`}</th>`).join('') + '</tr>';
+    table.querySelector('thead').innerHTML = '<tr>' + columns.map(([key, label, extra]) => `<th scope="col"${extra ? ' class="extra"' : ''}${sort.key === key ? ` aria-sort="${sort.ascending ? 'ascending' : 'descending'}"` : ''}>${['rank', 'detail'].includes(key) ? label : `<button data-sort="${key}" type="button">${label}${sort.key === key ? sort.ascending ? ' ↑' : ' ↓' : ''}</button>`}</th>`).join('') + '</tr>';
   }
   function premiumTable() {
     const table = $('premium-table'), d = data('etf'); headings(table, premiumColumns, premiumSort);
     const quotes = (d?.quotes || []).map(row => C.premium({ ...row, name: C.etfName(row.code, row.name) }));
     const rows = C.sortRows(quotes, premiumSort.key, premiumSort.ascending);
-    const values = rows.filter(r => r.code !== '159509' && C.number(r.premium) !== null).map(r => r.premium);
-    $('premium-note').innerHTML = values.length ? `IOPV / 净值 · 均值 ${pct(values.reduce((a, b) => a + b, 0) / values.length)} · 最低 ${pct(Math.min(...values))} · 最高 ${pct(Math.max(...values))}` : '';
-    table.querySelector('tbody').innerHTML = rows.length ? rows.map(r => '<tr>' + premiumColumns.map(([key, , extra]) => {
+    const stats = C.premiumStats(quotes);
+    const bound = (label, fund) => `${label} ${pct(fund?.[stats.key])}${fund ? ` · ${escape(fund.name.replace(/纳斯达克(?:100|科技)ETF|纳指100|ETF/g, '').trim() || fund.code)}` : ''}`;
+    const navDate = quotes.map(r => r.navDate).filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort().at(-1);
+    $('premium-note').innerHTML = rows.length ? [
+      `${stats.basis} 均值 ${pct(stats.average)}`, bound('最低', stats.min), bound('最高', stats.max),
+      stats.basis === 'T-1' && navDate ? `净值 ${escape(navDate)}` : ''
+    ].filter(Boolean).join('<span class="sep">·</span>') : d ? '暂无溢价数据' : '正在统计溢价…';
+    table.querySelector('tbody').innerHTML = rows.length ? rows.map(r => `<tr${r === stats.lowest ? ' class="best-row"' : ''}>` + premiumColumns.map(([key, , extra]) => {
       let value;
       if (key === 'code') value = `<button class="code" data-copy="${escape(r.code)}" aria-label="复制代码 ${escape(r.code)}">${escape(r.code)}</button>`;
-      else if (key === 'name') value = escape(r.name);
-      else if (key === 'premium') value = `${pct(r.premium)}<small>${r.basis}${r.basis === '净值' ? ' · ' + escape(r.navDate || '—') : ''}</small>`;
+      else if (key === 'name') value = escape(r.name) + (r === stats.lowest ? '<span class="best-tag">最低溢价</span>' : '');
+      else if (key === 'price') value = C.number(r.price) > 0 && /^\d{6}$/.test(r.code) ? `<a class="link" href="https://finance.sina.com.cn/fund/quotes/${r.code}/bc.shtml" target="_blank" rel="noopener noreferrer">${C.format(r.price, 3)}</a>` : '—';
+      else if (key === 'scaleYi') value = scaleYi(r.scaleYi);
+      else if (key === 'premium') value = `<span class="${C.tone(r.premium)}">${r.premium === null ? '—' : C.format(r.premium) + '%'}</span>`;
       else if (['change', 'ret3m', 'ret1y', 'ret3y'].includes(key)) value = pct(r[key]);
-      else value = C.format(r[key], key === 'price' ? 3 : 2);
-      return `<td class="${extra ? 'extra ' : ''}${key === 'name' ? 'name' : ''}">${value}</td>`;
-    }).join('') + '</tr>').join('') : `<tr><td colspan="9">正在加载…</td></tr>`;
+      return `<td class="${extra ? 'extra ' : ''}${key === 'premium' ? 'prem-col' : key}">${value}</td>`;
+    }).join('') + '</tr>').join('') : `<tr><td colspan="9">${d ? '暂无溢价数据' : '正在加载…'}</td></tr>`;
     const h = data('premiumHistory');
     if (h) {
       const count = { '3m': 63, '1y': 250, '3y': 750 }[premRange];
-      series('premium-chart', h.dates.slice(-count), h.average.values.slice(-count), { percent: true });
-      text('premium-history-note', '口径：纳指100 ETF 收盘价 vs 单位净值（不含纳指科技）');
+      const start = Math.max(0, h.dates.length - count);
+      const dates = h.dates.slice(start), values = h.average.values.slice(start, start + dates.length);
+      const valid = values.map(C.number).filter(value => value !== null);
+      const funds = h.summary?.count ?? h.sampleFunds?.length;
+      const interval = dates.length ? `${String(dates[0]).slice(5)} → ${String(dates.at(-1)).slice(5)}` : '—';
+      $('reviewPremStats').innerHTML = [
+        stat('区间', escape(interval)), stat('最新均值', pct(valid.at(-1))),
+        stat('期间最低', pct(valid.length ? Math.min(...valid) : null)),
+        stat('期间最高', pct(valid.length ? Math.max(...valid) : null)),
+        `<span>样本 <strong>${C.format(funds, 0)}</strong> 只</span>`
+      ].join('');
+      text('premium-history-note', `口径：${h.metricLabel || '纳指100 ETF 收盘价 vs 单位净值（不含纳指科技）'} · ${dates.length} 个交易日`);
+      series('premium-chart', dates, values, {
+        percent: true, signed: true, area: true, spanGaps: true, width: 2.2, xTicks: 8,
+        color: document.documentElement.dataset.theme === 'dark' ? '#38bdf8' : '#2563eb',
+        timeLabel: value => String(value ?? '').slice(2), tooltipLabel: '平均溢价 '
+      });
     }
   }
   function quotaTable() {
     const table = $('quota-table'), d = data('quota'); headings(table, quotaColumns, quotaSort);
     let rows = d?.data || [];
-    if ($('buyable').checked) rows = rows.filter(r => C.quota(r).buyable || C.quota(r, true).buyable);
-    const getter = (r, key) => key === 'channel' ? C.quota(r).value : key === 'direct' ? C.quota(r, true).value : key === 'combined' ? Math.max(C.quota(r).value ?? 0, C.quota(r, true).value ?? 0) : ['code', 'name', 'navDate'].includes(key) ? r[key] : C.number(r[key]);
-    rows = C.sortRows(rows, quotaSort.key, quotaSort.ascending, getter);
-    text('quota-count', `代销或直销任一可买 · 共 ${rows.length} 只`);
-    table.querySelector('tbody').innerHTML = rows.length ? rows.map(r => '<tr>' + quotaColumns.map(([key, , extra]) => {
-      let value;
-      if (key === 'code') value = `<button class="code" data-copy="${escape(r.code)}" aria-label="复制代码 ${escape(r.code)}">${escape(r.code)}</button>`;
-      else if (key === 'name') value = escape(String(r.name || '').replace(/纳斯达克100(?:指数)?(?:型)?(?:发起式)?(?:证券投资基金)?(?:\(QDII\))?/g, '纳指100').replace(/交易型开放式指数证券投资基金|发起式联接基金|指数型证券投资基金|指数证券投资基金/g, '').replace(/指数(?=[ACDI]$)/g, ''));
+    const buyable = $('buyable').checked;
+    if (buyable) rows = rows.filter(r => C.quota(r).buyable || C.quota(r, true).buyable);
+    const getter = (r, key) => {
+      if (key === 'channel' || key === 'direct') {
+        const quota = C.quota(r, key === 'direct');
+        return /^(暂停|不销售)$/.test(quota.text) ? null : quota.value;
+      }
+      return ['code', 'name', 'navDate'].includes(key) ? r[key] : C.number(r[key]);
+    };
+    rows = quotaSort.key === 'combined' ? C.sortQuota(rows, quotaSort.ascending) : C.sortRows(rows, quotaSort.key, quotaSort.ascending, getter);
+    const best = rows.reduce((previous, row) => {
+      const amount = Math.max(C.quota(row).value ?? 0, C.quota(row, true).value ?? 0);
+      return amount > previous.amount ? { code: row.code, amount } : previous;
+    }, { code: null, amount: 0 });
+    text('quota-count', `${buyable ? '代销或直销任一可买' : '全部基金'} · 共 ${d ? rows.length : '—'} 只`);
+    table.querySelector('tbody').innerHTML = rows.length ? rows.map((r, index) => `<tr${r.code === best.code ? ' class="high-limit"' : ''}>` + quotaColumns.map(([key, , extra]) => {
+      let value, tip;
+      if (key === 'rank') value = index + 1;
+      else if (key === 'code') value = `<button class="code" data-copy="${escape(r.code)}" aria-label="复制代码 ${escape(r.code)}">${escape(r.code)}</button>`;
+      else if (key === 'name') value = escape(String(r.name || '').replace(/ETF(?:发起式)?联接|发起式联接|发起(?:\(QDII\))?|联接|\(QDII\)|QDII|人民币|指数/g, '').replace(/纳斯达克100/g, '纳指100').replace(/纳斯达克科技/g, '纳指科技').replace(/([ACDEFYI])类$/g, '$1').replace(/\s+/g, ' ').trim() || '—');
       else if (key === 'channel' || key === 'direct') value = escape(C.quota(r, key === 'direct').text);
-      else if (key === 'navDate') value = escape(r.navDate || '—');
+      else if (key === 'navDate') value = escape(r.navDate && r.navDate !== '-' ? r.navDate : '—');
       else if (key === 'detail') value = /^\d{6}$/.test(r.code) ? `<a href="https://fund.eastmoney.com/${r.code}.html" target="_blank" rel="noopener noreferrer">详情</a>` : '—';
       else if (key === 'dayChange') value = pct(r.dayChange);
-      else if (key === 'expenseFee' || key === 'purchaseFee') value = C.number(r[key]) === null ? '—' : `${C.format(r[key])}%`;
-      else value = C.format(r[key], key === 'nav' ? 4 : 2);
-      return `<td class="${extra ? 'extra ' : ''}${key === 'name' ? 'name' : ''}">${value}</td>`;
-    }).join('') + '</tr>').join('') : `<tr><td colspan="11">${d ? '当前筛选下暂无可买基金，可关闭“只看可买”查看全部。' : '暂无额度数据。'}</td></tr>`;
+      else if (key === 'scaleYi') value = scaleYi(r.scaleYi);
+      else if (key === 'purchaseFee') {
+        value = r.purchaseFeeText && r.purchaseFeeText !== '-' ? escape(r.purchaseFeeText) : C.number(r.purchaseFee) === null ? '—' : `${C.format(r.purchaseFee)}%`;
+        if (value !== '—') tip = r.purchaseDiscounted ? '天天基金优惠费率' : '最高申购费率';
+      } else if (key === 'expenseFee') {
+        value = C.number(r.expenseFee) === null ? '—' : `${C.format(r.expenseFee)}%`;
+        if (value !== '—') tip = [['manageFee', '管理'], ['custodyFee', '托管'], ['salesFee', '销售服务']]
+          .filter(([fee]) => C.number(r[fee]) !== null)
+          .map(([fee, label]) => `${label} ${C.format(r[fee])}%`).join(' + ') || '管理费 + 托管费 + 销售服务费';
+      } else value = C.number(r.nav) > 0 ? C.format(r.nav, 4) : '—';
+      const column = ['channel', 'direct'].includes(key) ? 'limit-col' : key;
+      return `<td class="${extra ? 'extra ' : ''}${column}"${tip ? ` title="${escape(tip)}"` : ''}>${value}</td>`;
+    }).join('') + '</tr>').join('') : `<tr><td colspan="${quotaColumns.length}">${d && buyable ? '当前筛选下暂无可买基金，可关闭“只看可买”查看全部。' : '暂无额度数据。'}</td></tr>`;
   }
   function macroView() {
     const d = data('macro'); if (!d) return;
@@ -274,7 +329,7 @@
       const isPremium = button.closest('table').id === 'premium-table';
       const sort = isPremium ? premiumSort : quotaSort;
       if (sort.key === button.dataset.sort) sort.ascending = !sort.ascending;
-      else { sort.key = button.dataset.sort; sort.ascending = ['name', 'code', 'expenseFee', 'purchaseFee', 'premium'].includes(sort.key); }
+      else { sort.key = button.dataset.sort; sort.ascending = ['name', 'code'].includes(sort.key); }
       isPremium ? premiumTable() : quotaTable();
     }
     if (button.dataset.copy) { try { await navigator.clipboard.writeText(button.dataset.copy); toast('已复制 ' + button.dataset.copy); } catch (_) { toast('复制失败，代码为 ' + button.dataset.copy); } }
