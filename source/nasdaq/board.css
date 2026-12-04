@@ -20,9 +20,8 @@ a.brand-name-btn { text-decoration: none; }
 .review-chart-wrap[data-chart-error]::after, .macro-chart-wrap[data-chart-error]::after { content: attr(data-chart-error); position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
 #premium-table th button, #quota-table th button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; white-space: nowrap; }
 #premium-table td .code, #quota-table td .code { background: none; border: 0; font: inherit; color: var(--accent); cursor: pointer; }
-#premium-table td:first-child, #quota-table td:first-child { font-family: var(--font-mono); }
-#premium-table td:nth-child(2), #quota-table td:nth-child(2) { text-align: left; font-weight: 600; }
-#premium-table td small { display: none; }
+#premium-table td.code, #quota-table td.code { font-family: var(--font-mono); }
+#premium-table td.name, #quota-table td.name { text-align: left; font-weight: 600; }
 #premium-table td, #quota-table td { font-variant-numeric: tabular-nums; }
 .quota-filter { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .quota-filter input { accent-color: var(--accent); }

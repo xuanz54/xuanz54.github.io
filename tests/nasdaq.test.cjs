@@ -28,6 +28,24 @@ test('premium chooses plausible IOPV, falls back to dated NAV and rejects missin
   assert.equal(result.basis, '净值'); assert.equal(result.navDate, '2026-12-02');
   assert.equal(C.premium({ price: 2, iopv: null, nav: null }).premium, null);
   assert.equal(C.premium({ price: null, iopv: 2 }).premium, null);
+  assert.equal(C.premium({ price: 2.8, nav: 2 }).premium, null);
+});
+test('premium summary uses one basis, excludes Nasdaq Technology and keeps the table minimum', () => {
+  const funds = [
+    { code: '159501', price: 2.2, iopv: 2, nav: 1.9 },
+    { code: '159696', price: 2.02, nav: 2 },
+    { code: '159509', price: 2, iopv: 2, nav: 2 }
+  ];
+  const stats = C.premiumStats(funds.map(C.premium));
+  assert.equal(stats.basis, 'IOPV');
+  assert.equal(stats.min.code, '159501');
+  assert.equal(stats.max.code, '159501');
+  assert.equal(stats.lowest.code, '159696');
+  assert.ok(Math.abs(stats.average - 10) < 1e-10);
+  const navStats = C.premiumStats(funds.map(row => C.premium({ ...row, iopv: null })));
+  assert.equal(navStats.basis, 'T-1');
+  assert.equal(navStats.min.code, '159696');
+  assert.equal(navStats.max.code, '159501');
 });
 test('quota distinguishes paused, unlimited, unknown, zero and independently available channels', () => {
   assert.equal(C.quota({ limitText: '不限购' }).value, Infinity);
@@ -42,6 +60,16 @@ test('sorting keeps missing data last in both directions, including unlimited qu
   const rows = [{ v: null }, { v: 0 }, { v: 3 }, { v: Infinity }];
   assert.deepEqual(C.sortRows(rows, 'v', true).map(r => r.v), [0, 3, Infinity, null]);
   assert.deepEqual(C.sortRows(rows, 'v', false).map(r => r.v), [Infinity, 3, 0, null]);
+});
+test('default quota sort uses both channels, then lower expense fee and fund code', () => {
+  const rows = [
+    { code: '000004', limitAmount: 100, expenseFee: .3 },
+    { code: '000003', limitAmount: 60, directAmount: 60, expenseFee: .4 },
+    { code: '000002', limitAmount: 120, expenseFee: .4 },
+    { code: '000001', directText: '不限购', expenseFee: .5 },
+    { code: '000005', directAmount: 120, expenseFee: .2 }
+  ];
+  assert.deepEqual(C.sortQuota(rows, false).map(r => r.code), ['000001', '000005', '000002', '000003', '000004']);
 });
 test('selected interval returns and drawdown respect selection and ignore absent prices', () => {
   const dates = ['a', 'b', 'c', 'd', 'e'];

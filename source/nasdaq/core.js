@@ -35,15 +35,28 @@
   }
   function premium(row) {
     const price = number(row.price), nav = number(row.nav), rawIopv = number(row.iopv);
-    // Reject implausible IOPV quotes rather than deriving a misleading premium.
-    const iopv = rawIopv > 0 && rawIopv < 100 && !(price > 0 && Math.abs(price / rawIopv - 1) > .35) && !(nav > 0 && Math.abs(rawIopv / nav - 1) > .25) ? rawIopv : null;
-    const reference = iopv ?? (nav > 0 ? nav : null);
-    return { ...row, premium: price > 0 && reference > 0 ? (price / reference - 1) * 100 : null, basis: iopv !== null ? 'IOPV' : nav > 0 ? '净值' : '—', reference };
+    const iopv = rawIopv > 0 && rawIopv < 100 && !(nav > 0 && Math.abs(rawIopv - nav) > nav * .25) ? rawIopv : null;
+    const rate = reference => price > 0 && reference > 0 && Math.abs(price - reference) <= reference * .35 ? (price - reference) / reference * 100 : null;
+    const iopvPremium = rate(iopv), navPremium = rate(nav);
+    return { ...row, premium: iopvPremium ?? navPremium, iopvPremium, navPremium, basis: iopvPremium !== null ? 'IOPV' : navPremium !== null ? '净值' : '—' };
+  }
+  function premiumStats(rows) {
+    const funds = rows.filter(row => String(row.code) !== '159509');
+    const byIopv = funds.filter(row => row.iopvPremium !== null);
+    const basis = byIopv.length ? 'IOPV' : 'T-1';
+    const key = byIopv.length ? 'iopvPremium' : 'navPremium';
+    const samples = byIopv.length ? byIopv : funds.filter(row => row.navPremium !== null);
+    const ordered = [...samples].sort((a, b) => a[key] - b[key]);
+    return {
+      basis, key, min: ordered[0], max: ordered.at(-1),
+      average: samples.length ? samples.reduce((sum, row) => sum + row[key], 0) / samples.length : null,
+      lowest: funds.filter(row => row.premium !== null).reduce((best, row) => !best || row.premium <= best.premium ? row : best, null)
+    };
   }
   function quota(row, direct = false) {
     const text = String((direct ? row.directText : row.limitText) || '');
     const amount = number(direct ? row.directAmount : row.limitAmount);
-    const paused = /暂停|停止|不销售/.test(text) || (direct ? amount === -1 || row.directKind === 'pause' : row.channelOnSale === false || /暂停|停止/.test(String(row.buyStatus || '')));
+    const paused = /暂停|停止|不销售/.test(text) || (direct ? amount === -1 || row.directKind === 'pause' : row.channelOnSale === false || /暂停|停止|失败/.test(String(row.buyStatus || '')));
     if (paused) return { text: text.includes('不销售') || (!direct && row.channelOnSale === false) ? '不销售' : '暂停', value: 0, buyable: false };
     if (/不限/.test(text)) return { text: text || '不限购', value: Infinity, buyable: true };
     return { text: text || (amount !== null && amount >= 0 ? `${format(amount, 0)}元` : '—'), value: amount !== null && amount >= 0 ? amount : null, buyable: amount > 0 };
@@ -56,6 +69,14 @@
       const comparison = typeof x === 'number' && typeof y === 'number' ? x === y ? 0 : x < y ? -1 : 1 : String(x).localeCompare(String(y), 'zh-CN', { numeric: true });
       return (ascending ? comparison : -comparison) || a.index - b.index;
     }).map(entry => entry.row);
+  }
+  function sortQuota(rows, ascending) {
+    const amount = row => (quota(row).value ?? 0) + (quota(row, true).value ?? 0);
+    return [...rows].sort((a, b) => {
+      const totalDifference = amount(a) - amount(b);
+      const feeDifference = (number(a.expenseFee) ?? Infinity) - (number(b.expenseFee) ?? Infinity);
+      return (ascending ? totalDifference : -totalDifference) || feeDifference || String(a.code).localeCompare(String(b.code));
+    });
   }
   function intervalStats(dates, values, from = 0, to = values.length - 1) {
     const points = [];
@@ -112,5 +133,5 @@
     }
     return { state, load, states };
   }
-  return { number, format, percent, tone, etfName, premium, quota, sortRows, intervalStats, validDates, makeClient };
+  return { number, format, percent, tone, etfName, premium, premiumStats, quota, sortRows, sortQuota, intervalStats, validDates, makeClient };
 });

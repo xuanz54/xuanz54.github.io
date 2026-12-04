@@ -8,11 +8,11 @@
   <title>纳指看板</title>
   <link rel="icon" href="/nasdaq/avatar.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="/nasdaq/avatar.jpg">
-  <link rel="stylesheet" href="/nasdaq/reference.css"><link rel="stylesheet" href="/nasdaq/board.css">
+  <link rel="stylesheet" href="/nasdaq/reference.css"><link rel="stylesheet" href="/nasdaq/board.css?v=20261204-2">
   <script src="/nasdaq/theme.js"></script>
   <script defer src="/nasdaq/vendor/chart.umd.min.js"></script>
-  <script defer src="/nasdaq/core.js?v=20261204"></script>
-  <script defer src="/nasdaq/board.js?v=20261204"></script>
+  <script defer src="/nasdaq/core.js?v=20261204-2"></script>
+  <script defer src="/nasdaq/board.js?v=20261204-2"></script>
 </head>
 <body>
 
@@ -216,7 +216,8 @@
           <div class="review-stats" id="rolling-stats"></div>
           <div class="review-chart-wrap roll">
             <canvas id="rolling-chart" aria-label="纳指100滚动收益率"></canvas>
-            </div>
+            <div class="review-empty overlay" id="rolling-empty" hidden>正在计算滚动收益…</div>
+          </div>
         </div>
       </div>
     </div>
