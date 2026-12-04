@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="纳斯达克100行情、ETF溢价、申购额度、估值与市场情绪。">
+  <meta name="color-scheme" content="light dark">
+  <title>纳指看板</title>
+  <link rel="icon" href="/nasdaq/avatar.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="/nasdaq/avatar.jpg">
+  <link rel="stylesheet" href="/nasdaq/reference.css"><link rel="stylesheet" href="/nasdaq/board.css">
+  <script src="/nasdaq/theme.js"></script>
+  <script defer src="/nasdaq/vendor/chart.umd.min.js"></script>
+  <script defer src="/nasdaq/core.js"></script>
+  <script defer src="/nasdaq/board.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <a class="brand-mark-btn" href="#overview" aria-label="纳指看板，返回总览">
+        <img src="/nasdaq/avatar.jpg" alt="头像" width="48" height="48" class="brand-mark"></a>
+      <div class="brand-title-row">
+        <a class="brand-name-btn" href="#overview">
+          <span class="brand-name">纳指看板</span>
+        </a>
+      </div>
+      <p class="brand-tagline">用最简单的方式，关注纳指 · 看懂市场 · 做好决策</p>
+    </div>
+    <div class="nav-right">
+      <span class="refresh-meta" id="updated">--</span>
+      <button class="icon-btn" id="refresh" title="立即刷新 (R)" aria-label="立即刷新">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+      </button>
+      <button class="icon-btn theme-btn" id="theme" title="切换主题" aria-label="切换主题">
+        <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+  <div class="nav-tabs">
+    <div class="tabs" role="tablist" aria-label="看板切换">
+      <button class="tab" role="tab" data-tab="market" aria-selected="true" id="tab-market" aria-controls="panel-market" tabindex="0">行情</button>
+      <button class="tab" role="tab" data-tab="premium" aria-selected="false" id="tab-premium" aria-controls="panel-premium" tabindex="-1">溢价</button>
+      <button class="tab" role="tab" data-tab="quota" aria-selected="false" id="tab-quota" aria-controls="panel-quota" tabindex="-1">额度</button>
+      <button class="tab" role="tab" data-tab="value" aria-selected="false" id="tab-value" aria-controls="panel-value" tabindex="-1">估值</button>
+      <button class="tab" role="tab" data-tab="mood" aria-selected="false" id="tab-mood" aria-controls="panel-mood" tabindex="-1">情绪</button>
+      </div>
+  </div>
+</div>
+
+<main class="page" id="main">
+  <h1 class="page-h1">纳指看板</h1>
+
+  <section class="panel active flow" id="overview" role="region">
+    <div class="home" id="homeDesk">
+      <div role="status" class="data-status" id="overview-status"></div><section class="home-hero" aria-label="纳指核心行情">
+        <div class="home-hero-spark" id="hero-spark" aria-hidden="true"><canvas id="hero-chart"></canvas></div>
+        <div class="home-hero-body">
+          <div class="home-hero-quote">
+            <div class="home-hero-k">
+              纳斯达克100
+              <span class="home-hero-code">NDX</span>
+            </div>
+            <div class="home-hero-main">
+              <div class="home-hero-px num" id="ndx-price">正在加载</div>
+              <div class="home-hero-chg" id="ndx-change">正在加载</div>
+            </div>
+            <p class="home-note" id="ndx-date">正在确认行情时间</p>
+          </div>
+          <div class="home-hero-side" id="homeHeroSubs">
+            <div class="home-hero-windows" id="returns">
+              <div class="home-hero-stat"><span>近一周</span><strong data-hero="w1" class="up">—</strong></div>
+              <div class="home-hero-stat"><span>近一月</span><strong data-hero="m1" class="down">—</strong></div>
+              <div class="home-hero-stat"><span>近三月</span><strong data-hero="m3" class="down">—</strong></div>
+              <div class="home-hero-stat"><span>近一年</span><strong data-hero="y1" class="up">—</strong></div>
+            </div>
+            <div class="home-hero-ath"><div class="home-hero-ath-row"><span>距离前高 <strong id="ath-pct">—</strong></span><span id="ath-note" class="home-hero-ath-meta"></span></div><progress id="ath-progress" max="100" value="0" aria-label="当前收盘相对历史高点的比例"></progress></div></div>
+        </div>
+      </section>
+      <section class="home-metrics" aria-label="关键指标">
+        <button type="button" class="home-metric home-metric--pe" id="homeMetricPe" data-goto="value">
+          <div class="home-metric-k">
+            <span class="home-metric-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8"></path><path d="M9.5 10.2h4a1.6 1.6 0 0 1 0 3.2h-3a1.6 1.6 0 0 0 0 3.2H15"></path></svg></span>
+            Forward PE
+            <span class="home-metric-tip" title="预期市盈率，分位越高通常越贵">i</span>
+          </div>
+          <div class="home-metric-v" id="pe-value">正在加载</div>
+          <p class="home-metric-d" id="pe-note">预期市盈率，分位越高通常越贵</p>
+        </button>
+        <button type="button" class="home-metric home-metric--vxn" id="homeMetricVxn" data-goto="mood">
+          <div class="home-metric-k">
+            <span class="home-metric-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg></span>
+            VXN
+            <span class="home-metric-tip" title="纳指期权隐含波动，越高市场越慌">i</span>
+          </div>
+          <div class="home-metric-v" id="vxn-value">正在加载</div>
+          <p class="home-metric-d" id="vxn-note">纳指期权隐含波动，越高市场越慌</p>
+        </button>
+        <button type="button" class="home-metric home-metric--fut" id="homeMetricFut" data-goto="market">
+          <div class="home-metric-k">
+            <span class="home-metric-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"></ellipse><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"></path><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"></path></svg></span>
+            纳指期货
+          </div>
+          <div class="home-metric-v" id="fut-change">正在加载</div>
+          <p class="home-metric-d" id="fut-note">盘中报价，相对前一交易日结算</p>
+        </button>
+        <button type="button" class="home-metric home-metric--br" id="homeMetricBreadth" data-goto="market">
+          <div class="home-metric-k">
+            <span class="home-metric-ico" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>
+            权重前十
+          </div>
+          <div class="home-metric-v" id="breadth">正在加载</div>
+          <p class="home-metric-d" id="breadth-note">前十只权重股当日涨跌家数</p>
+        </button>
+      </section>
+    </div>
+  </section>
+
+  <section class="panel flow flow-anchor flow" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
+    <h2 class="sec-title">行情</h2>
+    <div class="quote-nav" role="tablist" aria-label="行情分页">
+      <button type="button" class="quote-tab active" aria-selected="true" data-market-view="overview" role="tab" id="market-overview-tab" aria-controls="market-overview" tabindex="0">行情总览</button>
+      <button type="button" class="quote-tab" data-market-view="history" role="tab" id="market-history-tab" aria-controls="market-history" tabindex="-1">历史走势</button>
+    </div>
+    <div data-quote-view="overview" id="market-overview" role="tabpanel" aria-labelledby="market-overview-tab">
+    <div class="q-answers">
+      <button type="button" class="q-answer" data-jump="reviewFutPanel">
+        <span class="q-k">期货</span>
+        <span class="q-v" id="quote-fut-price">--</span>
+        <span class="q-s" id="quote-fut-change">今天 --</span>
+      </button>
+      <button type="button" class="q-answer" data-jump="reviewQuotePanel">
+        <span class="q-k">纳指收盘</span>
+        <span class="q-v" id="quote-ndx-price">--</span>
+        <span class="q-s" id="quote-ndx-change">上次 --</span>
+      </button>
+      <div class="q-answer">
+        <span class="q-k">距前高</span>
+        <span class="q-v" id="quote-ath-pct">--</span>
+        <span class="q-s" id="quote-ath-note">前高 --</span>
+      </div>
+    </div>
+    <div class="q-overview">
+      <div class="review-panel" id="reviewFutPanel">
+        <div role="status" class="data-status" data-status="futures"></div><div class="review-panel-head">
+          <h2>期货</h2>
+          <span class="hint" id="reviewFutHint">盘中，每 5 分钟一点</span>
+          <span class="hint" id="futures-time">自动刷新</span>
+        </div>
+        <div class="review-stats" id="reviewFutStats" hidden></div>
+        <div class="review-chart-wrap">
+          <canvas id="futures-chart" aria-label="纳指期货近1日分时"></canvas>
+          </div>
+      </div>
+      <div id="quoteLeadersSlot">
+        <div class="review-panel" id="reviewLeadersPanel">
+          <div role="status" class="data-status" data-status="leaders"></div><div class="review-panel-head">
+            <h2>权重前十</h2>
+            <span class="hint" id="leaders-note">权重前十 · 当日涨跌</span>
+          </div>
+          <div class="leaders" id="leaders">
+            <p class="review-empty">正在加载…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div data-quote-view="history" hidden id="market-history" role="tabpanel" aria-labelledby="market-history-tab">
+      <div class="review-panel q-main" id="reviewQuotePanel">
+        <div role="status" class="data-status" data-status="history"></div><div class="review-panel-head">
+          <h2>历史记录</h2>
+          <span class="hint" id="history-time">按每天收盘画</span>
+        </div>
+        <div class="review-toolbar">
+          <div class="review-range-seg" role="group" aria-label="看多长时间">
+            <button type="button" data-range="3m" aria-pressed="false">3 个月</button>
+            <button type="button" data-range="1y" aria-pressed="false">1 年</button>
+            <button type="button" class="active" data-range="3y" aria-pressed="true">3 年</button>
+            <button type="button" data-range="5y" aria-pressed="false">5 年</button>
+            <button type="button" data-range="10y" aria-pressed="false">10 年</button>
+            <button type="button" data-range="20y" aria-pressed="false">20 年</button>
+            <button type="button" data-range="full" aria-pressed="false">全部</button>
+            <button type="button" id="custom-toggle" aria-expanded="false" aria-controls="custom-range">选日期</button>
+          </div>
+          <div class="review-range-seg" role="group" aria-label="纵轴刻度">
+            <button type="button" class="active" data-scale="linear" aria-pressed="true">普通</button>
+            <button type="button" data-scale="logarithmic" aria-pressed="false">对数</button>
+          </div>
+        </div>
+        <form class="review-custom-range" id="custom-range" hidden aria-label="自定义区间">
+          <input type="date" id="date-from" min="1985-10-01" aria-label="开始日期" required="required">
+          <span class="review-custom-range-sep">到</span>
+          <input type="date" id="date-to" min="1985-10-01" aria-label="结束日期" required="required">
+          <button type="submit" class="review-custom-range-btn" id="custom-apply">看这段</button>
+        <span id="date-error" role="alert"></span></form>
+        <div class="review-stats" id="history-stats"></div>
+        <div class="review-chart-wrap dd-brushable" id="history-wrap">
+          <canvas id="history-chart" aria-label="纳指100收盘走势"></canvas>
+          <div class="dd-brush-sel" id="brush" hidden></div>
+        </div>
+        <p class="review-brush-hint" id="selection-info" aria-live="polite">在图上拖选区间，查看收益和最大回撤。</p>
+        <button id="clear-selection" class="text-button" hidden>清除选区</button><div class="review-roll">
+          <div class="review-panel-head">
+            <h3>滚动收益</h3>
+            <span class="hint" id="rolling-note">每个点是从那天收盘买进，持有满 1 年后的涨跌</span>
+            <div class="review-range-seg" role="group" aria-label="滚动窗口">
+              <button type="button" class="active" data-roll="1y" aria-pressed="true">1 年</button>
+              <button type="button" data-roll="3y" aria-pressed="false">3 年</button>
+              <button type="button" data-roll="5y" aria-pressed="false">5 年</button>
+            </div>
+          </div>
+          <div class="review-stats" id="rolling-stats"></div>
+          <div class="review-chart-wrap roll">
+            <canvas id="rolling-chart" aria-label="纳指100滚动收益率"></canvas>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel flow flow-anchor page-block flow" id="panel-premium" aria-labelledby="tab-premium" role="tabpanel">
+<div id="homePremiumSlot" class="flow-anchor">
+<div id="premiumBoard">
+  <div role="status" class="data-status" data-status="etf"></div><h2 class="sec-title">溢价</h2>
+  <div class="panel-meta" id="premium-note">正在统计溢价…</div>
+  <div class="table-mode-bar">
+    <button type="button" class="table-mode-btn" aria-pressed="false" data-full="premium">完整表格</button>
+  </div>
+
+  <div class="table-card" id="premium-shell">
+    <div class="table-scroll" tabindex="0" aria-label="可横向滚动的行情表格">
+  <table id="premium-table">
+    <thead></thead><tbody></tbody></table>
+</div>
+</div>
+  </div>
+    <div class="review-panel premium-hist" id="reviewPremPanel">
+      <div role="status" class="data-status" data-status="premiumHistory"></div><div class="review-panel-head">
+        <h2>板内平均溢价</h2>
+        <span class="hint" id="premium-history-note">口径：纳指100 ETF 收盘价 vs 单位净值（不含纳指科技）</span>
+        <div class="review-range-seg" role="group" aria-label="溢价走势区间">
+          <button type="button" data-prem-range="3m" aria-pressed="false">近 3 个月</button>
+          <button type="button" data-prem-range="1y" aria-pressed="false">近 1 年</button>
+          <button type="button" data-prem-range="3y" class="active" aria-pressed="true">近 3 年</button>
+        </div>
+      </div>
+      <div class="review-stats" id="reviewPremStats"></div>
+      <div class="review-chart-wrap">
+        <canvas id="premium-chart" aria-label="板内平均溢价走势"></canvas>
+      </div>
+      </div>
+      </div>
+  </section>
+
+  <section class="panel flow flow-anchor page-block flow" id="panel-quota" aria-labelledby="tab-quota" role="tabpanel">
+<div id="homeLimitSlot" class="flow-anchor">
+        <div id="limitBoard">
+          <div role="status" class="data-status" data-status="quota"></div><h2 class="sec-title">额度</h2>
+          <div class="toolbar">
+            <label class="quota-filter"><input id="buyable" type="checkbox" checked> 只看可买</label><p class="limit-hint" id="quota-count">代销或直销任一可买 · 共 – 只</p>
+            <div class="table-mode-bar">
+              <button type="button" class="table-mode-btn" aria-pressed="false" data-full="quota">完整表格</button>
+            </div>
+          </div>
+          <div class="table-card" id="quota-shell">
+            <div class="table-scroll" tabindex="0" aria-label="可横向滚动的行情表格">
+              <table id="quota-table">
+                <thead></thead><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="panel flow flow-anchor flow" id="panel-value" role="tabpanel" aria-labelledby="tab-value">
+    <div role="status" class="data-status" data-status="macro"></div><h2 class="sec-title">估值</h2>
+    <p class="review-intro">Forward PE 看贵不贵。分位只说明历史位置，不是买卖结论。</p>
+    <div class="val-summary" id="value-stats"></div>
+    <div class="macro-grid single">
+      <section class="macro-card" id="macroPeCard">
+        <div class="macro-card-head">
+          <h2>Forward PE 近 10 年</h2>
+          <span class="hint" id="pe-date">纳指100 PE · 历史分位走势</span>
+        </div>
+        <div class="macro-chart-wrap">
+          <canvas id="pe-chart" aria-label="纳指100 Forward PE走势"></canvas>
+        </div>
+        <div class="macro-legend">
+          <span>0–20% 低估</span>
+          <span>20–40% 偏低估</span>
+          <span>40–60% 合理</span>
+          <span>60–80% 偏高估</span>
+          <span>80–100% 高估</span>
+        </div>
+      </section>
+      </div>
+  </section>
+
+  <section class="panel flow flow-anchor flow" id="panel-mood" role="tabpanel" aria-labelledby="tab-mood">
+    <h2 class="sec-title">情绪</h2>
+    <div class="mood-row">
+      <div class="mood-now">
+        <div class="val-summary" id="mood-stats"></div>
+      </div>
+      <section class="macro-card" id="macroVxnCard">
+        <div class="macro-card-head">
+          <h2>历史走势</h2>
+          <span class="hint" id="vxn-date">纳指100 期权隐含波动率</span>
+        </div>
+        <div class="macro-chart-wrap">
+          <canvas id="vxn-chart" aria-label="VXN走势"></canvas>
+        </div>
+        <div class="macro-legend">
+          <span>&lt;15 极度平静</span>
+          <span>15–25 正常</span>
+          <span>25–35 警戒</span>
+          <span>&gt;35 恐慌</span>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  </main>
+
+<footer class="board-footer"><a href="/">返回博客</a></footer><div id="toast" role="status" hidden></div><noscript><p>请启用JavaScript以加载行情。</p></noscript></body>
+</html>
