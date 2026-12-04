@@ -13,7 +13,10 @@
 - 归档页面：<https://xuanz54.github.io/archives/>
 - 分类页面：<https://xuanz54.github.io/categories/>
 - 标签页面：<https://xuanz54.github.io/tags/>
-- [AI 资讯](https://aihot.news/hot) · [纳指看板](https://xuanz54.github.io/nasdaq/) · [关于我](https://xuanz54.github.io/about/) · [感谢](https://xuanz54.github.io/love/)
+- AI资讯：<https://aihot.news/hot>
+- 纳指看板：<https://xuanz54.github.io/nasdaq/>
+- 关于我：<https://xuanz54.github.io/about/>
+- 感谢：<https://xuanz54.github.io/love/>
 
 ## 页面预览
 
