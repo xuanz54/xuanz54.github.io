@@ -22,9 +22,7 @@
       height: 100dvh;
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(ellipse at 50% 49%, #361127 0, #1b0b20 30%, transparent 66%),
-        radial-gradient(ellipse at 79% 76%, #20132f, transparent 53%), #0a0612;
+      background: #0a0612;
     }
 
     .still-heart {
@@ -54,8 +52,10 @@
       width: 100%;
       height: 100%;
       display: block;
-      touch-action: manipulation;
+      touch-action: none;
     }
+
+    canvas[hidden] { display: none; }
 
     .back {
       position: fixed;
@@ -94,12 +94,12 @@
     .back:hover, .back:active { background: #462239; }
     .back:focus-visible { outline: 2px solid #ffe5ef; outline-offset: 4px; }
   </style>
-  <script src="scene.js" defer></script>
+  <script src="heart-3d.js" defer></script>
 </head>
 <body>
   <main class="scene" aria-label="星空中的粒子爱心">
     <div class="still-heart" aria-hidden="true"></div>
-    <canvas aria-hidden="true"></canvas>
+    <canvas aria-hidden="true" hidden></canvas>
   </main>
   <a class="back" href="/" aria-label="返回博客首页"></a>
 </body>
