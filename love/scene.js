@@ -19,6 +19,8 @@
   let pitch = 0;
   let pointerX = 0;
   let pointerY = 0;
+  let pointerActive = false;
+  let finger = null;
   let time = 0;
   let tap = 0;
   let nextBurst = 2.1;
@@ -71,21 +73,21 @@
       else if (glint > 0.88) color = 3;
       return {
         x: point.x * fill, y: point.y * fill, z: depth,
-        phase, color, edge,
+        phase, color, edge, shiftX: 0, shiftY: 0, dx: 0, dy: 0,
         size: (edge ? 0.85 : 0.68) + Math.random() ** 3 * 2.1,
       };
     }).sort((a, b) => a.z - b.z);
   }
 
-  const heart = createHeart(finePointer.matches ? 1940 : 1120);
+  const heart = createHeart(finePointer.matches ? 2450 : 1560);
   const dots = palette.map(color => {
     const image = document.createElement('canvas');
     image.width = image.height = 32;
     const art = image.getContext('2d');
     const glow = art.createRadialGradient(16, 16, 0, 16, 16, 16);
     glow.addColorStop(0, '#fff2f5');
-    glow.addColorStop(0.18, color);
-    glow.addColorStop(0.4, `${color}90`);
+    glow.addColorStop(0.23, color);
+    glow.addColorStop(0.47, `${color}a8`);
     glow.addColorStop(1, `${color}00`);
     art.fillStyle = glow;
     art.fillRect(0, 0, 32, 32);
@@ -161,7 +163,7 @@
     ctx.restore();
   }
 
-  function drawHeart() {
+  function drawHeart(elapsed) {
     const yaw = Math.sin(time * 0.54) * 0.24 + tilt;
     const cy = Math.cos(yaw);
     const sy = Math.sin(yaw);
@@ -170,15 +172,41 @@
     const beat = 1 + Math.sin(time * 2.5) * 0.025 + tap * 0.105;
     const entrance = 1 - Math.exp(-time * 4) * 0.11;
     const scale = radius * beat * entrance;
+    const cursorX = centerX * (1 + pointerX);
+    const cursorY = height * 0.5 * (1 + pointerY);
+    const reach = radius * 0.46;
+    const step = Math.min(elapsed * 60, 2);
+    const damping = 0.86 ** step;
     for (const point of heart) {
       const x = point.x * cy + point.z * sy;
       const z = point.z * cy - point.x * sy;
       const y = point.y * cp - z * sp;
       const depth = 1 / (1 - z * 0.22);
       const wave = Math.max(0, Math.cos((point.phase - time * 0.16) * tau)) ** 7;
-      const alpha = (point.edge ? 0.52 : 0.31) + depth * 0.12 + wave * 0.26;
+      const alpha = (point.edge ? 0.64 : 0.46) + depth * 0.16 + wave * 0.22;
       const color = point.edge && wave > 0.86 ? 3 : point.color;
-      dot(color, centerX + x * scale * depth, centerY - y * scale * depth,
+      const screenX = centerX + x * scale * depth;
+      const screenY = centerY - y * scale * depth;
+      if (step) {
+        let pushX = 0;
+        let pushY = 0;
+        if (pointerActive) {
+          const dx = screenX + point.shiftX - cursorX;
+          const dy = screenY + point.shiftY - cursorY;
+          const distance2 = dx * dx + dy * dy;
+          if (distance2 < reach * reach) {
+            const distance = Math.sqrt(distance2) + 0.001;
+            const push = (1 - distance / reach) * reach * 0.067;
+            pushX = dx / distance * push;
+            pushY = dy / distance * push;
+          }
+        }
+        point.dx = (point.dx + (pushX - point.shiftX * 0.036) * step) * damping;
+        point.dy = (point.dy + (pushY - point.shiftY * 0.036) * step) * damping;
+        point.shiftX += point.dx * step;
+        point.shiftY += point.dy * step;
+      }
+      dot(color, screenX + (motion.matches ? 0 : point.shiftX), screenY + (motion.matches ? 0 : point.shiftY),
         (2 + point.size * 2.6) * depth, alpha);
     }
   }
@@ -232,13 +260,13 @@
     }
   }
 
-  function render() {
+  function render(elapsed = 0) {
     ctx.clearRect(0, 0, width, height);
     ctx.globalAlpha = 1;
     ctx.drawImage(starField, 0, 0, width, height);
     ctx.globalCompositeOperation = 'lighter';
     drawOrbit(false);
-    drawHeart();
+    drawHeart(elapsed);
     drawOrbit(true);
     drawBursts();
     ctx.globalCompositeOperation = 'source-over';
@@ -273,7 +301,7 @@
       burst(x, y, side === -1);
       nextBurst = time + 4.2;
     }
-    render();
+    render(delta);
   }
 
   function syncMotion() {
@@ -288,17 +316,38 @@
     } else request = requestAnimationFrame(animate);
   }
 
-  canvas.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
+  function followPointer(event) {
     pointerX = event.clientX / width * 2 - 1;
     pointerY = event.clientY / height * 2 - 1;
+    pointerActive = true;
+  }
+  function resetPointer() {
+    pointerX = pointerY = 0;
+    pointerActive = false;
+  }
+  canvas.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' || event.pointerId === finger) followPointer(event);
   });
-  canvas.addEventListener('pointerleave', () => { pointerX = pointerY = 0; });
-  canvas.addEventListener('click', event => {
-    if (motion.matches) return;
+  canvas.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') resetPointer();
+  });
+  canvas.addEventListener('pointerdown', event => {
+    if (motion.matches || !event.isPrimary || event.button !== 0) return;
+    followPointer(event);
+    if (event.pointerType !== 'mouse') {
+      finger = event.pointerId;
+      canvas.setPointerCapture(finger);
+    }
     tap = 1;
     burst(event.clientX, event.clientY, true);
   });
+  function endTouch(event) {
+    if (event.pointerId !== finger) return;
+    finger = null;
+    resetPointer();
+  }
+  canvas.addEventListener('pointerup', endTouch);
+  canvas.addEventListener('pointercancel', endTouch);
   measure();
   scene.querySelector('.still-heart').hidden = true;
   syncMotion();
