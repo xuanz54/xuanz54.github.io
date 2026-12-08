@@ -26,25 +26,10 @@
     }
 
     .still-heart {
-      width: min(37vw, 29vh);
-      aspect-ratio: 1;
-      transform: translateY(11%) rotate(-45deg);
-      color: #d04371;
-      background: currentColor;
-      filter: drop-shadow(0 0 26px #ff4d7980);
+      width: min(73.33vw, 73.33vh);
+      width: min(73.33vw, 73.33dvh);
+      height: auto;
     }
-
-    .still-heart::before, .still-heart::after {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: currentColor;
-      content: '';
-    }
-
-    .still-heart::before { top: -50%; }
-    .still-heart::after { left: 50%; }
 
     canvas {
       position: absolute;
@@ -98,7 +83,7 @@
 </head>
 <body>
   <main class="scene" aria-label="星空中的粒子爱心">
-    <div class="still-heart" aria-hidden="true"></div>
+    <img class="still-heart" src="heart-preview.webp" width="660" height="610" alt="">
     <canvas aria-hidden="true" hidden></canvas>
   </main>
   <a class="back" href="/" aria-label="返回博客首页"></a>
