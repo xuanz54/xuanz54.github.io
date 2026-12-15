@@ -13,7 +13,7 @@
         name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=1"
       />
-      <title>GPT-6.3 Astra：当 AI 有时间回头检查自己的答案 |  xuanz的博客</title>
+      <title>GPT-6.3 Astra 测评：跑分、成本与实际表现 |  xuanz的博客</title>
   <meta name="generator" content="hexo-theme-ayer">
       
       <link rel="shortcut icon" href="/favicon.ico" />
@@ -68,7 +68,7 @@
     <header class="article-header">
        
 <h1 class="article-title sea-center" style="border-left:0" itemprop="name">
-  GPT-6.3 Astra：当 AI 有时间回头检查自己的答案
+  GPT-6.3 Astra 测评：跑分、成本与实际表现
 </h1>
  
 
@@ -88,7 +88,7 @@
         <span class="post-meta-item-icon">
             <i class="ri-quill-pen-line"></i>
             <span class="post-meta-item-text"> Word count:</span>
-            <span class="post-count">845</span>
+            <span class="post-count">859</span>
         </span>
     </span>
 
@@ -97,7 +97,7 @@
         <span class="post-meta-item-icon">
             <i class="ri-book-open-line"></i>
             <span class="post-meta-item-text"> Reading time≈</span>
-            <span class="post-count">2 min</span>
+            <span class="post-count">3 min</span>
         </span>
     </span>
 </div>
@@ -106,16 +106,16 @@
       
     <div class="article-entry" itemprop="articleBody">
        
-  <p>一座排干了水的游泳馆，池底还留着几汪积水。光从高窗斜落，积水里能看见窗拱的倒影。走到一扇窗下，倒影却像缺了几块砖，露出几片生硬的暗方块。这是 OpenAI 开发者 Thomas Ricouard 在浏览器演示 Afterlight 中遇到的一个问题。他发给 Astra 一张截图，以为是光照出了错。</p>
-<p><a href="/images/posts/gpt-6-3-astra/afterlight-pool.webp"><img src="/images/posts/gpt-6-3-astra/afterlight-pool.webp" alt="Afterlight 官方画面，高窗照亮废弃游泳馆，池底留有积水" width="1920" height="1080" style="width:75%;max-width:1920px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h2 id="给试错留一点时间"><a href="#给试错留一点时间" class="headerlink" title="给试错留一点时间"></a>给试错留一点时间</h2><p>2026 年 12 月 11 日，OpenAI 开始在 ChatGPT、Codex 和 API 推出 GPT-6.3 Astra。它可以直接分析录音里的语气、停顿和重叠的声音，也能对照视频里的动作和声音。对开发者而言，这意味着描述一个故障时，可以把故障发生的过程也交给模型。一张截图能告诉它是哪扇门，一段视频还能告诉它灯在穿过门槛的哪一刻闪了一下。</p>
-<p>我更感兴趣的是持续推理模式。它让模型在同一项任务里检查进度、换一种办法，并继续验证。在 Responses API 中，这项功能处于测试阶段，单次请求最长可运行 24 小时，消耗的 token 也可能明显增加。多出来的时间，只有在能拿到新证据时才值得花。程序跑一遍、画面看一眼、同一处故障换个角度再验一次，每一步都有机会推翻上一步的判断。</p>
-<h2 id="倒影缺掉的那几块"><a href="#倒影缺掉的那几块" class="headerlink" title="倒影缺掉的那几块"></a>倒影缺掉的那几块</h2><p>Astra 根据截图找到了窗边的暖气片，复现了那一幕。问题出在地板下面：混凝土地基的顶面和地板一样高，渲染器无法稳定判断该画哪一层，这叫深度冲突（z-fighting）。Astra 把地基降了一点，再从三个位置检查倒影。用户看见的是反射破了几个洞，模型最后改动的地方却藏在地板底下。</p>
-<p>顺着窗户在地板上的倒影看。第一张里，反光中间断成几块深色方格。第二张换回了连续的倒影。</p>
-<p><a href="/images/posts/gpt-6-3-astra/reflection-before.webp"><img src="/images/posts/gpt-6-3-astra/reflection-before.webp" alt="Afterlight 修复前，窗户倒影出现深色方块" width="1120" height="623" loading="lazy" style="width:75%;max-width:1120px;height:auto;display:block;margin:1em auto;"></a><br><a href="/images/posts/gpt-6-3-astra/reflection-after.webp"><img src="/images/posts/gpt-6-3-astra/reflection-after.webp" alt="Afterlight 修复后，同一视角的窗户倒影恢复连续" width="1120" height="623" loading="lazy" style="width:75%;max-width:1120px;height:auto;display:block;margin:1em auto;"></a></p>
-<p>这比漂亮的成品更能说明问题。假如模型顺着「光照有错」的直觉去调亮度，那些方块也许会变淡，几层表面仍旧挤在原处。三个观察位置的意义，在于让修复离开那张最初的截图，到别的视角里也经得住看。OpenAI 公开的是一次成功的演示，离开这座泳馆，同样的办法仍需要工具、能复现的线索和清楚的验收条件。</p>
-<h2 id="把时间交给它，把判断留给自己"><a href="#把时间交给它，把判断留给自己" class="headerlink" title="把时间交给它，把判断留给自己"></a>把时间交给它，把判断留给自己</h2><p>持续工作也会放大一个很普通的问题：如果目标说得含糊，模型可能认真地修好一件你原本不打算修的东西。拿代码来说，「把页面再优化一下」可以让它忙上很久。若把要求说成「复现手机上按钮被遮住的问题，修完后验证两种屏幕宽度」，你就有了一个可以亲手复核的结果。</p>
-<p>再回到那几块缺失的倒影。开发者可以把排查交给 Astra，回来后只需要走下台阶，换个位置，再看一眼池底。AI 省下的时间，也许就该花在这一步：走到答案旁边，看看它换个角度还站不站得住。</p>
+  <p>GPT-6.3 Astra 这次升级，最值得看的是复杂编程任务的成本。按 OpenAI 的 Terminal-Bench 4.1 发布数据，它比 Claude Fable 5.2 高 <strong>1.5 个百分点</strong>，单任务成本约为后者的 9%。换到另一套编程题，Fable 又反超了。下面用公开跑分和第三方案例，看看 Astra 的优势究竟在哪。</p>
+<p><a href="/images/posts/gpt-6-3-astra/astra-cover.webp"><img src="/images/posts/gpt-6-3-astra/astra-cover.webp" alt="GPT-6.3 Astra 封面，蓝色光束中的火箭" width="1674" height="940" style="width:75%;max-width:1674px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h2 id="编程跑分：领先多少，花了多少"><a href="#编程跑分：领先多少，花了多少" class="headerlink" title="编程跑分：领先多少，花了多少"></a>编程跑分：领先多少，花了多少</h2><p>Terminal-Bench 4.1 考的是模型能否在终端里完成任务。Astra 得分 67.3%，Claude Fable 5.2 和 Opus 5.5 均为 65.8%，Gemini 4 Neon 为 61.2%。Astra 每题花费 <strong>4.40 美元</strong>，Fable 为 <strong>49.98 美元</strong>。到了 FrontierCode-AA 2.0，Fable 以 48.8% 小幅领先 Astra 的 48.4%。代码迁移则是 Astra 的强项，89.6% 对 Fable 的 85.8%。这些是各测试中的平均成本，实际项目的账单还取决于上下文长度、工具调用和重试次数。<a target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 发布数据</a></p>
+<p><a href="/images/posts/gpt-6-3-astra/benchmark-comparison.webp"><img src="/images/posts/gpt-6-3-astra/benchmark-comparison.webp" alt="OpenAI 发布的基准对比表，列出 Astra、两款 Claude 和 Gemini 的成绩及每题成本" width="2445" height="1840" loading="lazy" style="width:75%;max-width:2445px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p>跟上一代比，Artificial Analysis 的综合指数给 6.3 Astra（Max）<strong>64 分</strong>，6.2 Astra（Max）是 <strong>62 分</strong>，Fable 5.2 约 <strong>65 分</strong>。同一个 6.3 模型切到 Medium 是 <strong>57 分</strong>，平均每题用时约 <strong>2.2 分钟</strong>，而 Max 约 <strong>11.9 分钟</strong>。这组数据更适合用来选档：如果任务有明确的测试用例，可以先跑一轮 Medium，再看是否值得加大推理预算。<a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">第三方横评</a> · <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/models/gpt-6-3-astra">各档耗时</a></p>
+<h2 id="第三方案例：浏览器-3D-游戏"><a href="#第三方案例：浏览器-3D-游戏" class="headerlink" title="第三方案例：浏览器 3D 游戏"></a>第三方案例：浏览器 3D 游戏</h2><p>零度博客给 Astra 一份详细的 Three.js &#x2F; WebGL2 需求，要求生成可在浏览器运行的 3D 游戏《黑色地平线》。作者报告几分钟出了成品，并公开了演示页面。截图里可以看到第一人称视角、工业场景、光照和 HUD。这个案例展示了模型交付可运行原型的能力。要比较两个模型的工程质量，还需要用同一份提示词核对帧率、功能覆盖和后续修改是否引入回归。<a target="_blank" rel="noopener" href="https://www.freedidi.com/26331.html">零度博客案例</a></p>
+<p><a href="/images/posts/gpt-6-3-astra/black-horizon.webp"><img src="/images/posts/gpt-6-3-astra/black-horizon.webp" alt="零度博客的《黑色地平线》浏览器演示截图，显示第一人称视角、工业场景和 HUD" width="2560" height="1439" loading="lazy" style="width:75%;max-width:2560px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h2 id="多模态、长任务与价格"><a href="#多模态、长任务与价格" class="headerlink" title="多模态、长任务与价格"></a>多模态、长任务与价格</h2><p>6.3 Astra 可以直接分析录音里的停顿、重叠说话和环境声，也可以对照视频里的动作与声音。比如检查产品演示时，可以定位旁白和画面操作不同步的片段。持续推理模式则允许模型多轮调用工具、检查结果和重试。Responses API 的测试版对单次任务最多给 <strong>24 小时</strong>，实际效果仍要看任务能否验证，以及多跑几轮值不值额外的 token。<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra">OpenAI 功能说明</a></p>
+<p>API 上下文窗口为 <strong>105 万 token</strong>，单次最多输入 <strong>92.2 万</strong>、输出 <strong>12.8 万</strong>。标准报价与 6.2 Astra 相同，每百万文本 token 输入 <strong>8 美元</strong>、缓存输入 <strong>0.40 美元</strong>、输出 <strong>40 美元</strong>。输入超过 <strong>27.2 万 token</strong> 时，整次请求按长上下文价格计费，普通输入和输出分别涨到 <strong>16／60 美元</strong>。<a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">API 模型规格与价格</a></p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>代码迁移、复杂脚本和有测试兜底的工程任务，是 6.3 Astra 最值得试的场景。和 6.2 相比，综合跑分涨幅有限，实际价值更容易体现在完成同一项任务所需的时间与成本。做选型时，拿几道自己的任务测<strong>通过率、总耗时和总费用</strong>，比只比 Max 跑分更有说服力。</p>
  
       <!-- reward -->
       

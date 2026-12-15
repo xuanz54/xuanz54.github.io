@@ -98,6 +98,250 @@
       </tags>
   </entry>
   <entry>
+    <title>Git的使用(2026修订版)</title>
+    <url>/2026/10/13/Git%E7%9A%84%E4%BD%BF%E7%94%A8/</url>
+    <content><![CDATA[<p><a href="/images/posts/git/git-guide.png"><img src="/images/posts/git/git-guide.png" alt="Git 入门小课堂：初始化仓库、三区协作流程与分支合并" style="width:75%;height:auto;display:block;margin:0 auto;"></a></p>
+<h1 id="Git-与-GitHub"><a href="#Git-与-GitHub" class="headerlink" title="Git 与 GitHub"></a>Git 与 GitHub</h1><h2 id="Git-的起源"><a href="#Git-的起源" class="headerlink" title="Git 的起源"></a>Git 的起源</h2><h4 id="“自由主义-开源-教皇”-林纳斯·托瓦兹"><a href="#“自由主义-开源-教皇”-林纳斯·托瓦兹" class="headerlink" title="“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹"></a>“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹</h4><ul>
+<li>Linux</li>
+<li>Git</li>
+</ul>
+<h4 id="Git-是什么？"><a href="#Git-是什么？" class="headerlink" title="Git 是什么？"></a>Git 是什么？</h4><ul>
+<li>Git 是目前世界上最先进的<font color='red'>分布式</font>版本控制工具( 没有之一 )</li>
+</ul>
+<h2 id="Git-的使用"><a href="#Git-的使用" class="headerlink" title="Git 的使用"></a>Git 的使用</h2><h4 id="Git-的安装"><a href="#Git-的安装" class="headerlink" title="Git 的安装"></a>Git 的安装</h4><ul>
+<li><p>Windows git 下载地址 :</p>
+<ol>
+<li><a href="https://git-scm.com/download/win">Git - Downloading Package (git-scm.com)</a></li>
+<li>下载 -&gt; 默认选项安装</li>
+<li>桌面右键 点击 <code>Git Bash Here</code>  即可看到一个终端窗口</li>
+<li>在终端内输入 git –version 如果看到版本信息即安装成功</li>
+</ol>
+</li>
+<li><p>安装完成后，需要最后一步设置，在终端内输入(<font color='red'><strong>不要复制 英文输入法下手打</strong></font>)</p>
+<ol>
+<li><p><font color ='blue'><strong>git config –global user.name</strong></font>“<font color = 'red'><strong>Your Name</strong></font>“</p>
+</li>
+<li><p><font color= 'blue'><strong>git config –global user.email</strong></font>“<font color = 'red'><strong><a href="mailto:&#101;&#x6d;&#x61;&#105;&#x6c;&#x40;&#x78;&#x78;&#120;&#46;&#x63;&#111;&#109;">&#101;&#x6d;&#x61;&#105;&#x6c;&#x40;&#x78;&#x78;&#120;&#46;&#x63;&#111;&#109;</a></strong></font>“</p>
+<p> <strong>备注：</strong>以上二步的姓名和邮箱可以随意更改，建议使用自己的</p>
+</li>
+<li><p><font color='blue'><strong>git config user.name</strong></font> 用于查看配置的姓名</p>
+</li>
+<li><p><font color='blue'><strong>git config user.email</strong></font> 用于查看配置的邮箱</p>
+</li>
+<li><p>因为 Git 是分布式版本控制系统，所以每个机器必须配置：用户名和email地址</p>
+</li>
+</ol>
+</li>
+</ul>
+<h4 id="常用-Linux命令-部分"><a href="#常用-Linux命令-部分" class="headerlink" title="常用 Linux命令( 部分 )"></a>常用 Linux命令( 部分 )</h4><ul>
+<li>mkdir xxx 新建文件夹</li>
+<li>vi x.txt 新建&#x2F;编辑一个名为 x 的 txt 文件<ul>
+<li>输入 i 进入编辑模式</li>
+<li>Esc + : +wq    保存并退出</li>
+<li>Esc + : + q!     不保存退出</li>
+</ul>
+</li>
+<li>cd xxx 进入一个名为 xxx 的文件夹</li>
+<li>cd .. 返回上一级目录</li>
+<li>ls 列出当前文件夹所有的文件</li>
+<li>pwd 显示当前目录</li>
+<li>cat x.txt 显示 名为 x 的 txt 文件的内容</li>
+<li>clear 清屏( 需要注意 : cmd 控制台中 cls 为清屏  )</li>
+</ul>
+<h4 id="工作区-版本区-暂存区"><a href="#工作区-版本区-暂存区" class="headerlink" title="工作区+版本区+暂存区"></a>工作区+版本区+暂存区</h4><ul>
+<li>工作区 ( working Directory ) : 简单的理解 —— 你在电脑中能看到的目录</li>
+<li>暂存区 ( stage ) : 介于 工作区 和 版本区 中间，是工作区到版本区的必经之路</li>
+<li>版本库 ( Repository ) : 工作区有一个隐藏目录 .git ,这个文件夹不算工作区，而是 Git 的版本库<ul>
+<li>第一步 : git add   把文件添加进暂存区</li>
+<li>第二步 : git commit  把暂存区的所有内容提交到当前版本库</li>
+</ul>
+</li>
+</ul>
+<h4 id="创建版本库"><a href="#创建版本库" class="headerlink" title="创建版本库"></a>创建版本库</h4><ul>
+<li><p><font color='pink' ><strong>git init</strong> </font>命令 : 初始化版本库</p>
+<ul>
+<li>创建成功会提示 : <font color='yellowgreen'><strong>Initialized empty Git repository in C:&#x2F;Users&#x2F;31195&#x2F;Desktop&#x2F;xxx&#x2F;.git&#x2F;</strong></font></li>
+<li>目录上会多一个 .git 的文件夹( 没有显示的请打开 显示隐藏文件 )，这个文件夹是 Git 来跟踪管理版本库的，不要去修改&#x2F;删除里面的内容</li>
+</ul>
+</li>
+<li><p><font color = 'pink'><strong>git add x.xx</strong></font> 命令 : 添加指定文件到暂存区</p>
+<ul>
+<li>没有任何提示，代表提交成功( Linux的设计理念 )</li>
+<li>若未初始化，则会提示: <font color='red'><strong>fatal: not a git repository (or any of the parent directories): .git</strong></font></li>
+<li>失败则会提示 : <font color='red'><strong>fatal: pathspec ‘x.xx’ did not match any files</strong></font></li>
+<li>可能出现：<font color='red'><strong>warning: LF will be replaced by CRLF in xxxx</strong></font><ul>
+<li>原因 : Linux和Windows的换行符不一致导致</li>
+<li>解决方法 :执行 <font color='blue'><strong>git config –global core.autocrlf false</strong></font></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>怎么查看文件有没有添加成功</p>
+<ul>
+<li><font color='blue'><strong>git status</strong></font><ul>
+<li>显示<font color='red'> 红色 </font>则未提交到暂存区</li>
+<li>显示<font color='green'> 绿色 </font>则已经提交到暂存区</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><font color='pink'><strong>git commit -m ‘对本次提交的描述’</strong></font></p>
+<ul>
+<li><p>显示则代表 已经成功提交到版本库中</p>
+</li>
+<li><p>如果只输入<font color='red'><strong>git commit</strong></font>会出问题，这时需要 ESC + : + q! 退出即可</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="差异对比"><a href="#差异对比" class="headerlink" title="差异对比"></a>差异对比</h4><ul>
+<li><p><font color='pink'><strong>git diff</strong></font> : 比较暂存区和工作区</p>
+</li>
+<li><p><font color='pink'><strong>git diff –cached</strong></font> : 比较版本库与暂存区 </p>
+</li>
+<li><p><font color='pink'><strong>git diff master</strong></font> : 比较版本库和工作区</p>
+</li>
+</ul>
+<h4 id="日志-版本号"><a href="#日志-版本号" class="headerlink" title="日志 + 版本号"></a>日志 + 版本号</h4><ul>
+<li><p><font color='pink'><strong>git log</strong></font> : 显示从最近到最远的所有提交日志</p>
+</li>
+<li><p><font color='pink'><strong>git reflog</strong></font> : 显示每次提交 ( commit ) 的 commit id</p>
+</li>
+</ul>
+<h4 id="版本回退-版本穿梭-版本撤销"><a href="#版本回退-版本穿梭-版本撤销" class="headerlink" title="版本回退 + 版本穿梭 + 版本撤销"></a>版本回退 + 版本穿梭 + 版本撤销</h4><ul>
+<li><p><font color='pink'><strong>git reset –hard HEAD^</strong></font> 	版本回退( 回退一次提交 )</p>
+</li>
+<li><p><font color='pink'><strong>git reset –hard 版本号</strong></font>	回退到指定<font color='red'>版本号</font>的 commit id 版本</p>
+</li>
+<li><p><font color='pink'><strong>git reset HEAD</strong></font> 	用<code>版本库</code>中的文件去替换<code>暂存区</code>的全部文件</p>
+</li>
+<li><p><font color='pink'><strong>git checkout –x.xxx</strong></font>	用<code>暂存区的指定文件</code>去替换<code>工作区的指定文件</code>		<font color ='red'><strong>危险</strong></font></p>
+</li>
+<li><p><font color='pink'><strong>git checkout HEAD x.xxx</strong></font>	用<code>版本库中的文件</code>替换<code>暂存区</code>和<code>工作区</code>的文件		<font color ='red'><strong>危险</strong></font></p>
+</li>
+<li><p><font color='pink'><strong>git rm –cached x.xxx</strong></font>	从<code>暂存区</code>删除文件</p>
+</li>
+</ul>
+<h4 id="删除文件"><a href="#删除文件" class="headerlink" title="删除文件"></a>删除文件</h4><ul>
+<li><font color ='pink'><strong>git rm x.xxx</strong></font> 删除文件</li>
+<li><font color ='pink'><strong>git rm -r xxxx</strong></font> 删除文件夹</li>
+<li><strong>常见问题</strong></li>
+</ul>
+<h4 id="分支"><a href="#分支" class="headerlink" title="分支"></a>分支</h4><ul>
+<li><font color='pink'><strong>git checkout -b dev</strong></font> 		创建 dev 分支，并切换到 dev 分支</li>
+<li><font color='pink'><strong>git branch</strong></font> 		查看当前分支</li>
+<li><font color='pink'><strong>git checkout master</strong></font>		切换到主分支</li>
+<li><font color='pink'><strong>git merge dev</strong></font>		合并 dev 分支到当前分支</li>
+<li><font color='pink'><strong>git branch -d dev</strong></font>		删除指定分支</li>
+<li><font color='pink'><strong>git diff 分支1 分支2</strong></font>		显示出两个分支之间所有差异文件的详细差异</li>
+<li><font color='pink'><strong>git diff 分支1 分支2 –stat</strong></font>		显示出两个分支之间所有差异文件列表</li>
+<li><font color='pink'><strong>git diff 分支1 分支2 x.xxx</strong></font>		显示指定文件的详细差异</li>
+</ul>
+<h4 id="版本冲突"><a href="#版本冲突" class="headerlink" title="版本冲突"></a>版本冲突</h4><ul>
+<li>合并分支时，如果在<font color ='red'>同一个文件的同一个地方，都修改了或新增内容</font>会引起版本冲突</li>
+<li>解决版本冲突最好的办法是借助 Webstorm ( 或 VS Code ) 解决，简单且高效</li>
+</ul>
+<h2 id="GitHub"><a href="#GitHub" class="headerlink" title="GitHub"></a>GitHub</h2><h4 id="GitHub-是什么？"><a href="#GitHub-是什么？" class="headerlink" title="GitHub 是什么？"></a>GitHub 是什么？</h4><ul>
+<li>GitHub 是一个 Git 项目托管网站</li>
+</ul>
+<h4 id="GitHub-能做什么？"><a href="#GitHub-能做什么？" class="headerlink" title="GitHub 能做什么？"></a>GitHub 能做什么？</h4><ul>
+<li><p>能够分享你的代码或其他开发人员配合一起开发</p>
+</li>
+<li><p>GitHub 是一个基于 Git 的代码托管平台，Git 并不像 SVN 那样有一个中心服务器。目前我们使用到的 Git 命令都是在本地执行，需要将数据放到一台其他开发人员能够连接的服务器上</p>
+</li>
+</ul>
+<h4 id="GitHub-远程仓库的使用"><a href="#GitHub-远程仓库的使用" class="headerlink" title="GitHub 远程仓库的使用"></a>GitHub 远程仓库的使用</h4><h6 id="关联-本地有仓库，要和远程仓库做关联"><a href="#关联-本地有仓库，要和远程仓库做关联" class="headerlink" title="关联 : 本地有仓库，要和远程仓库做关联"></a>关联 : 本地有仓库，要和远程仓库做关联</h6><ul>
+<li><font color ='pink'><strong>git init</strong></font>	</li>
+<li><font color ='pink'>**git add ***</font></li>
+<li><font color ='pink'><strong>git commit -m ‘this is NO.1 commit’</strong></font></li>
+<li><font color ='pink'><strong>在 GitHub 上创建一个远程仓库</strong></font></li>
+<li><font color ='purple'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt;</strong></font></li>
+</ul>
+<h6 id="推送-本地有仓库有内容，要推送给远程库"><a href="#推送-本地有仓库有内容，要推送给远程库" class="headerlink" title="推送 : 本地有仓库有内容，要推送给远程库"></a>推送 : 本地有仓库有内容，要推送给远程库</h6><ul>
+<li><font color ='pink'><strong>git push -u origin master</strong></font></li>
+<li>第一次推送的时候 需要加上 -u 参数，Git 不但会把本地的 master 分支内容推送到远程新的 master 分支，还会把本地 master 分支和远程的 master 分支关联起来，在以后推送时可以简化命令 <font color='pink'><strong>git push origin master</strong></font></li>
+<li><strong>备注</strong> :  正常情况下，成功推送一次后，电脑会记住相关信息。下次推送时不会再提示输入。若电脑不能自动记住相关信息，需要执行命令 : <font color='blue'><strong>git config –global credential.helper store</strong></font></li>
+</ul>
+<h6 id="拉取-本地仓库有内容，获取远程库的新内容"><a href="#拉取-本地仓库有内容，获取远程库的新内容" class="headerlink" title="拉取 : 本地仓库有内容，获取远程库的新内容"></a>拉取 : 本地仓库有内容，获取远程库的新内容</h6><ul>
+<li><font color='pink'><strong>git pull origin master</strong></font>		将远程仓库的 master 分支上的代码版本复制&#x2F;合并到本地 master 分支上</li>
+<li><font color='pink'><strong>git fetch origin master:tmp</strong></font>		新建一个tmp分支，将远程仓库的 master 分支上代码版本复制到本地 tmp 分支上，不会自动合并</li>
+</ul>
+<h6 id="克隆-本地无仓库，要获取一个完整的远程库"><a href="#克隆-本地无仓库，要获取一个完整的远程库" class="headerlink" title="克隆 : 本地无仓库，要获取一个完整的远程库"></a>克隆 : 本地无仓库，要获取一个完整的远程库</h6><ul>
+<li><p><font color ='pink'><strong>git clone 远程仓库地址</strong></font></p>
+</li>
+<li><p><strong>备注：</strong>只在第一次获取远程库时，才需要克隆</p>
+</li>
+</ul>
+<h1 id="Git-常用命令总结"><a href="#Git-常用命令总结" class="headerlink" title="Git 常用命令总结"></a>Git 常用命令总结</h1><ul>
+<li><p><strong>mkdir XXX		创建一个空目录  XXX指目录名</strong>		</p>
+</li>
+<li><p><strong>pwd		显示当前目录的路径</strong></p>
+</li>
+<li><p><strong>cat xxx		查看xxx文件内容</strong></p>
+</li>
+<li><p><font color='red'><strong>git init		把当前的目录变成可以管理的 git 仓库，生成隐藏的.git 文件夹</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git add xxx		把xxx文件添加到暂存区</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git commit -m ‘xxx’		提交文件 -m后面是注释 必须写</strong></font></p>
+</li>
+<li><p><strong>git status		查看仓库状态</strong></p>
+</li>
+<li><p><strong>git log		查看提交历史记录</strong></p>
+</li>
+<li><p><strong>git reset –hard HEAD^		往上回退一个版本</strong></p>
+</li>
+<li><p><strong>git reflog		查看提交历史记录的版本号id</strong></p>
+</li>
+<li><p><strong>git checkout –xxx		把xxx文件在工作区的修改全部撤销</strong></p>
+</li>
+<li><p><strong>git rm xxx		删除xxx文件</strong></p>
+</li>
+<li><p><font color='red'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt; 		关联一个远程库</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git push -u ( 第一次加上 -u ，以后不用 ) origin master		把当前master分支推送到远程库</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git clone 远程仓库地址		从远程库克隆</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git checkout -b dev		创建dev分支，并切换到dev分支</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git branch		查看当前所有的分支</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git checkout master		切换回master分支</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git merge dev		在当前分支合并dev分支</strong></font></p>
+</li>
+<li><p><strong>git branch -d dev		删除dev分支</strong></p>
+</li>
+<li><p><font color='red'><strong>git branch xxx		创建分支xxx</strong></font></p>
+</li>
+<li><p><strong>git remote		查看远程库信息</strong></p>
+</li>
+<li><p><strong>git remote -v		查看远程库的详细信息</strong></p>
+</li>
+<li><p><font color='red'><strong>git pull origin master		将远程库的更新拉取到本地并自动合并</strong></font></p>
+</li>
+</ul>
+<h1 id="提交代码的规范"><a href="#提交代码的规范" class="headerlink" title="提交代码的规范"></a>提交代码的规范</h1><ul>
+<li><strong>每次提交之前：先更新，再提交</strong></li>
+<li><strong>敏感时间点，一定要及时更新文件</strong></li>
+<li><strong>多提交，避免 “只关注写代码，不关注提交” 的现象</strong></li>
+<li><strong>每次提交必须写清晰明了的提交说明</strong></li>
+<li><strong>不要提交不能通过编译的代码</strong></li>
+<li><strong>不要提交自己不明白的代码</strong></li>
+<li><strong>慎用锁定功能( 尽量避免使用锁，不轻易解锁已上锁的文件 )</strong></li>
+<li><strong>不要提交本地自动生成的文件、文件夹</strong></li>
+</ul>
+]]></content>
+      <categories>
+        <category>笔记</category>
+      </categories>
+      <tags>
+        <tag>Linux</tag>
+        <tag>Github</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>IDM直装注册版（完美，不反弹！）</title>
     <url>/2024/07/26/IDM%E7%9B%B4%E8%A3%85%E6%B3%A8%E5%86%8C%E7%89%88%EF%BC%88%E5%AE%8C%E7%BE%8E%EF%BC%8C%E4%B8%8D%E5%8F%8D%E5%BC%B9%EF%BC%81%EF%BC%89/</url>
     <content><![CDATA[<p><a href="/images/posts/idm/idm-box.png"><img src="/images/posts/idm/idm-box.png" alt="Internet Download Manager 官方软件包装图" loading="lazy" style="width:75%;max-width:200px;height:auto;display:block;margin:1.5em auto;"></a></p>
@@ -113,38 +357,6 @@
       <tags>
         <tag>工具</tag>
         <tag>浏览器</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Omakub专为开发者设计的Ubuntu环境配置项目</title>
-    <url>/2024/10/28/Omakub%E4%B8%93%E4%B8%BA%E5%BC%80%E5%8F%91%E8%80%85%E8%AE%BE%E8%AE%A1%E7%9A%84Ubuntu%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE/</url>
-    <content><![CDATA[<p><a href="/images/posts/omakub/ubuntu-logo.svg"><img src="/images/posts/omakub/ubuntu-logo.svg" alt="Ubuntu 标志" loading="lazy" style="width:75%;max-width:360px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p>Omakub 是一个专为开发者设计的 Ubuntu 环境配置项目，由 Ruby on Rails 的创造者 David Heinemeier Hansson（DHH）发起。其目标是通过一条命令将全新的 Ubuntu 系统转化为一个配置完备、美观且现代化的 Web 开发系统，简化开发环境的搭建过程。</p>
-<p>提供一键式配置，集成了大量流行的开发工具和应用程序，如 Chrome、Firefox、Alacritty 终端、Neovim 和 VSCode 编辑器等。它不仅适用于新手，也为那些希望快速搭建开发环境的开发者提供了便利。Omakub 还对 Ubuntu 的 UI 进行了优化，适应键盘优先和窗口平铺的工作流程。</p>
-<h4 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h4><ol>
-<li>一键式配置：通过一条命令即可完成所有配置。</li>
-<li>预装工具：包括浏览器、终端、编辑器、通讯工具（如 WhatsApp、Signal、Spotify、Zoom、1Password）等。</li>
-<li>版本控制：内置 GitHub CLI，方便进行版本控制和代码管理。</li>
-<li>容器管理：预配置 MySQL 和 Redis 容器，提供 lazydocker 工具简化管理。</li>
-<li>语言管理：使用 mise 工具管理 Ruby、Node.js、Python、Go、Java 等多种编程语言。</li>
-<li>系统优化：调整 Ubuntu UI，提供快捷键操作和窗口平铺功能。</li>
-</ol>
-<h4 id="安装指南"><a href="#安装指南" class="headerlink" title="安装指南"></a>安装指南</h4><p>安装 Omakub 只需以下步骤：</p>
-<ol>
-<li><p>在计算机上安装 Ubuntu 24.04+。</p>
-</li>
-<li><p>打开终端（Ctrl+Alt+T），运行以下命令：</p>
- <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget -qO- https://omakub.org/install | bash</span><br></pre></td></tr></table></figure>
-
-<p> 整个安装过程大约需要 30 分钟，具体时间取决于网络状况。安装完成后，系统会自动配置所有工具和设置。</p>
-</li>
-</ol>
-]]></content>
-      <categories>
-        <category>软件</category>
-      </categories>
-      <tags>
-        <tag>Linux</tag>
       </tags>
   </entry>
   <entry>
@@ -379,247 +591,35 @@
       </tags>
   </entry>
   <entry>
-    <title>Git的使用(2026修订版)</title>
-    <url>/2026/10/13/Git%E7%9A%84%E4%BD%BF%E7%94%A8/</url>
-    <content><![CDATA[<p><a href="/images/posts/git/git-guide.png"><img src="/images/posts/git/git-guide.png" alt="Git 入门小课堂：初始化仓库、三区协作流程与分支合并" style="width:75%;height:auto;display:block;margin:0 auto;"></a></p>
-<h1 id="Git-与-GitHub"><a href="#Git-与-GitHub" class="headerlink" title="Git 与 GitHub"></a>Git 与 GitHub</h1><h2 id="Git-的起源"><a href="#Git-的起源" class="headerlink" title="Git 的起源"></a>Git 的起源</h2><h4 id="“自由主义-开源-教皇”-林纳斯·托瓦兹"><a href="#“自由主义-开源-教皇”-林纳斯·托瓦兹" class="headerlink" title="“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹"></a>“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹</h4><ul>
-<li>Linux</li>
-<li>Git</li>
-</ul>
-<h4 id="Git-是什么？"><a href="#Git-是什么？" class="headerlink" title="Git 是什么？"></a>Git 是什么？</h4><ul>
-<li>Git 是目前世界上最先进的<font color='red'>分布式</font>版本控制工具( 没有之一 )</li>
-</ul>
-<h2 id="Git-的使用"><a href="#Git-的使用" class="headerlink" title="Git 的使用"></a>Git 的使用</h2><h4 id="Git-的安装"><a href="#Git-的安装" class="headerlink" title="Git 的安装"></a>Git 的安装</h4><ul>
-<li><p>Windows git 下载地址 :</p>
-<ol>
-<li><a href="https://git-scm.com/download/win">Git - Downloading Package (git-scm.com)</a></li>
-<li>下载 -&gt; 默认选项安装</li>
-<li>桌面右键 点击 <code>Git Bash Here</code>  即可看到一个终端窗口</li>
-<li>在终端内输入 git –version 如果看到版本信息即安装成功</li>
+    <title>Omakub专为开发者设计的Ubuntu环境配置项目</title>
+    <url>/2024/10/28/Omakub%E4%B8%93%E4%B8%BA%E5%BC%80%E5%8F%91%E8%80%85%E8%AE%BE%E8%AE%A1%E7%9A%84Ubuntu%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE/</url>
+    <content><![CDATA[<p><a href="/images/posts/omakub/ubuntu-logo.svg"><img src="/images/posts/omakub/ubuntu-logo.svg" alt="Ubuntu 标志" loading="lazy" style="width:75%;max-width:360px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p>Omakub 是一个专为开发者设计的 Ubuntu 环境配置项目，由 Ruby on Rails 的创造者 David Heinemeier Hansson（DHH）发起。其目标是通过一条命令将全新的 Ubuntu 系统转化为一个配置完备、美观且现代化的 Web 开发系统，简化开发环境的搭建过程。</p>
+<p>提供一键式配置，集成了大量流行的开发工具和应用程序，如 Chrome、Firefox、Alacritty 终端、Neovim 和 VSCode 编辑器等。它不仅适用于新手，也为那些希望快速搭建开发环境的开发者提供了便利。Omakub 还对 Ubuntu 的 UI 进行了优化，适应键盘优先和窗口平铺的工作流程。</p>
+<h4 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h4><ol>
+<li>一键式配置：通过一条命令即可完成所有配置。</li>
+<li>预装工具：包括浏览器、终端、编辑器、通讯工具（如 WhatsApp、Signal、Spotify、Zoom、1Password）等。</li>
+<li>版本控制：内置 GitHub CLI，方便进行版本控制和代码管理。</li>
+<li>容器管理：预配置 MySQL 和 Redis 容器，提供 lazydocker 工具简化管理。</li>
+<li>语言管理：使用 mise 工具管理 Ruby、Node.js、Python、Go、Java 等多种编程语言。</li>
+<li>系统优化：调整 Ubuntu UI，提供快捷键操作和窗口平铺功能。</li>
 </ol>
-</li>
-<li><p>安装完成后，需要最后一步设置，在终端内输入(<font color='red'><strong>不要复制 英文输入法下手打</strong></font>)</p>
+<h4 id="安装指南"><a href="#安装指南" class="headerlink" title="安装指南"></a>安装指南</h4><p>安装 Omakub 只需以下步骤：</p>
 <ol>
-<li><p><font color ='blue'><strong>git config –global user.name</strong></font>“<font color = 'red'><strong>Your Name</strong></font>“</p>
+<li><p>在计算机上安装 Ubuntu 24.04+。</p>
 </li>
-<li><p><font color= 'blue'><strong>git config –global user.email</strong></font>“<font color = 'red'><strong><a href="mailto:&#101;&#109;&#x61;&#x69;&#108;&#x40;&#120;&#x78;&#x78;&#x2e;&#x63;&#111;&#109;">&#101;&#109;&#x61;&#x69;&#108;&#x40;&#120;&#x78;&#x78;&#x2e;&#x63;&#111;&#109;</a></strong></font>“</p>
-<p> <strong>备注：</strong>以上二步的姓名和邮箱可以随意更改，建议使用自己的</p>
-</li>
-<li><p><font color='blue'><strong>git config user.name</strong></font> 用于查看配置的姓名</p>
-</li>
-<li><p><font color='blue'><strong>git config user.email</strong></font> 用于查看配置的邮箱</p>
-</li>
-<li><p>因为 Git 是分布式版本控制系统，所以每个机器必须配置：用户名和email地址</p>
+<li><p>打开终端（Ctrl+Alt+T），运行以下命令：</p>
+ <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget -qO- https://omakub.org/install | bash</span><br></pre></td></tr></table></figure>
+
+<p> 整个安装过程大约需要 30 分钟，具体时间取决于网络状况。安装完成后，系统会自动配置所有工具和设置。</p>
 </li>
 </ol>
-</li>
-</ul>
-<h4 id="常用-Linux命令-部分"><a href="#常用-Linux命令-部分" class="headerlink" title="常用 Linux命令( 部分 )"></a>常用 Linux命令( 部分 )</h4><ul>
-<li>mkdir xxx 新建文件夹</li>
-<li>vi x.txt 新建&#x2F;编辑一个名为 x 的 txt 文件<ul>
-<li>输入 i 进入编辑模式</li>
-<li>Esc + : +wq    保存并退出</li>
-<li>Esc + : + q!     不保存退出</li>
-</ul>
-</li>
-<li>cd xxx 进入一个名为 xxx 的文件夹</li>
-<li>cd .. 返回上一级目录</li>
-<li>ls 列出当前文件夹所有的文件</li>
-<li>pwd 显示当前目录</li>
-<li>cat x.txt 显示 名为 x 的 txt 文件的内容</li>
-<li>clear 清屏( 需要注意 : cmd 控制台中 cls 为清屏  )</li>
-</ul>
-<h4 id="工作区-版本区-暂存区"><a href="#工作区-版本区-暂存区" class="headerlink" title="工作区+版本区+暂存区"></a>工作区+版本区+暂存区</h4><ul>
-<li>工作区 ( working Directory ) : 简单的理解 —— 你在电脑中能看到的目录</li>
-<li>暂存区 ( stage ) : 介于 工作区 和 版本区 中间，是工作区到版本区的必经之路</li>
-<li>版本库 ( Repository ) : 工作区有一个隐藏目录 .git ,这个文件夹不算工作区，而是 Git 的版本库<ul>
-<li>第一步 : git add   把文件添加进暂存区</li>
-<li>第二步 : git commit  把暂存区的所有内容提交到当前版本库</li>
-</ul>
-</li>
-</ul>
-<h4 id="创建版本库"><a href="#创建版本库" class="headerlink" title="创建版本库"></a>创建版本库</h4><ul>
-<li><p><font color='pink' ><strong>git init</strong> </font>命令 : 初始化版本库</p>
-<ul>
-<li>创建成功会提示 : <font color='yellowgreen'><strong>Initialized empty Git repository in C:&#x2F;Users&#x2F;31195&#x2F;Desktop&#x2F;xxx&#x2F;.git&#x2F;</strong></font></li>
-<li>目录上会多一个 .git 的文件夹( 没有显示的请打开 显示隐藏文件 )，这个文件夹是 Git 来跟踪管理版本库的，不要去修改&#x2F;删除里面的内容</li>
-</ul>
-</li>
-<li><p><font color = 'pink'><strong>git add x.xx</strong></font> 命令 : 添加指定文件到暂存区</p>
-<ul>
-<li>没有任何提示，代表提交成功( Linux的设计理念 )</li>
-<li>若未初始化，则会提示: <font color='red'><strong>fatal: not a git repository (or any of the parent directories): .git</strong></font></li>
-<li>失败则会提示 : <font color='red'><strong>fatal: pathspec ‘x.xx’ did not match any files</strong></font></li>
-<li>可能出现：<font color='red'><strong>warning: LF will be replaced by CRLF in xxxx</strong></font><ul>
-<li>原因 : Linux和Windows的换行符不一致导致</li>
-<li>解决方法 :执行 <font color='blue'><strong>git config –global core.autocrlf false</strong></font></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p>怎么查看文件有没有添加成功</p>
-<ul>
-<li><font color='blue'><strong>git status</strong></font><ul>
-<li>显示<font color='red'> 红色 </font>则未提交到暂存区</li>
-<li>显示<font color='green'> 绿色 </font>则已经提交到暂存区</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p><font color='pink'><strong>git commit -m ‘对本次提交的描述’</strong></font></p>
-<ul>
-<li><p>显示则代表 已经成功提交到版本库中</p>
-</li>
-<li><p>如果只输入<font color='red'><strong>git commit</strong></font>会出问题，这时需要 ESC + : + q! 退出即可</p>
-</li>
-</ul>
-</li>
-</ul>
-<h4 id="差异对比"><a href="#差异对比" class="headerlink" title="差异对比"></a>差异对比</h4><ul>
-<li><p><font color='pink'><strong>git diff</strong></font> : 比较暂存区和工作区</p>
-</li>
-<li><p><font color='pink'><strong>git diff –cached</strong></font> : 比较版本库与暂存区 </p>
-</li>
-<li><p><font color='pink'><strong>git diff master</strong></font> : 比较版本库和工作区</p>
-</li>
-</ul>
-<h4 id="日志-版本号"><a href="#日志-版本号" class="headerlink" title="日志 + 版本号"></a>日志 + 版本号</h4><ul>
-<li><p><font color='pink'><strong>git log</strong></font> : 显示从最近到最远的所有提交日志</p>
-</li>
-<li><p><font color='pink'><strong>git reflog</strong></font> : 显示每次提交 ( commit ) 的 commit id</p>
-</li>
-</ul>
-<h4 id="版本回退-版本穿梭-版本撤销"><a href="#版本回退-版本穿梭-版本撤销" class="headerlink" title="版本回退 + 版本穿梭 + 版本撤销"></a>版本回退 + 版本穿梭 + 版本撤销</h4><ul>
-<li><p><font color='pink'><strong>git reset –hard HEAD^</strong></font> 	版本回退( 回退一次提交 )</p>
-</li>
-<li><p><font color='pink'><strong>git reset –hard 版本号</strong></font>	回退到指定<font color='red'>版本号</font>的 commit id 版本</p>
-</li>
-<li><p><font color='pink'><strong>git reset HEAD</strong></font> 	用<code>版本库</code>中的文件去替换<code>暂存区</code>的全部文件</p>
-</li>
-<li><p><font color='pink'><strong>git checkout –x.xxx</strong></font>	用<code>暂存区的指定文件</code>去替换<code>工作区的指定文件</code>		<font color ='red'><strong>危险</strong></font></p>
-</li>
-<li><p><font color='pink'><strong>git checkout HEAD x.xxx</strong></font>	用<code>版本库中的文件</code>替换<code>暂存区</code>和<code>工作区</code>的文件		<font color ='red'><strong>危险</strong></font></p>
-</li>
-<li><p><font color='pink'><strong>git rm –cached x.xxx</strong></font>	从<code>暂存区</code>删除文件</p>
-</li>
-</ul>
-<h4 id="删除文件"><a href="#删除文件" class="headerlink" title="删除文件"></a>删除文件</h4><ul>
-<li><font color ='pink'><strong>git rm x.xxx</strong></font> 删除文件</li>
-<li><font color ='pink'><strong>git rm -r xxxx</strong></font> 删除文件夹</li>
-<li><strong>常见问题</strong></li>
-</ul>
-<h4 id="分支"><a href="#分支" class="headerlink" title="分支"></a>分支</h4><ul>
-<li><font color='pink'><strong>git checkout -b dev</strong></font> 		创建 dev 分支，并切换到 dev 分支</li>
-<li><font color='pink'><strong>git branch</strong></font> 		查看当前分支</li>
-<li><font color='pink'><strong>git checkout master</strong></font>		切换到主分支</li>
-<li><font color='pink'><strong>git merge dev</strong></font>		合并 dev 分支到当前分支</li>
-<li><font color='pink'><strong>git branch -d dev</strong></font>		删除指定分支</li>
-<li><font color='pink'><strong>git diff 分支1 分支2</strong></font>		显示出两个分支之间所有差异文件的详细差异</li>
-<li><font color='pink'><strong>git diff 分支1 分支2 –stat</strong></font>		显示出两个分支之间所有差异文件列表</li>
-<li><font color='pink'><strong>git diff 分支1 分支2 x.xxx</strong></font>		显示指定文件的详细差异</li>
-</ul>
-<h4 id="版本冲突"><a href="#版本冲突" class="headerlink" title="版本冲突"></a>版本冲突</h4><ul>
-<li>合并分支时，如果在<font color ='red'>同一个文件的同一个地方，都修改了或新增内容</font>会引起版本冲突</li>
-<li>解决版本冲突最好的办法是借助 Webstorm ( 或 VS Code ) 解决，简单且高效</li>
-</ul>
-<h2 id="GitHub"><a href="#GitHub" class="headerlink" title="GitHub"></a>GitHub</h2><h4 id="GitHub-是什么？"><a href="#GitHub-是什么？" class="headerlink" title="GitHub 是什么？"></a>GitHub 是什么？</h4><ul>
-<li>GitHub 是一个 Git 项目托管网站</li>
-</ul>
-<h4 id="GitHub-能做什么？"><a href="#GitHub-能做什么？" class="headerlink" title="GitHub 能做什么？"></a>GitHub 能做什么？</h4><ul>
-<li><p>能够分享你的代码或其他开发人员配合一起开发</p>
-</li>
-<li><p>GitHub 是一个基于 Git 的代码托管平台，Git 并不像 SVN 那样有一个中心服务器。目前我们使用到的 Git 命令都是在本地执行，需要将数据放到一台其他开发人员能够连接的服务器上</p>
-</li>
-</ul>
-<h4 id="GitHub-远程仓库的使用"><a href="#GitHub-远程仓库的使用" class="headerlink" title="GitHub 远程仓库的使用"></a>GitHub 远程仓库的使用</h4><h6 id="关联-本地有仓库，要和远程仓库做关联"><a href="#关联-本地有仓库，要和远程仓库做关联" class="headerlink" title="关联 : 本地有仓库，要和远程仓库做关联"></a>关联 : 本地有仓库，要和远程仓库做关联</h6><ul>
-<li><font color ='pink'><strong>git init</strong></font>	</li>
-<li><font color ='pink'>**git add ***</font></li>
-<li><font color ='pink'><strong>git commit -m ‘this is NO.1 commit’</strong></font></li>
-<li><font color ='pink'><strong>在 GitHub 上创建一个远程仓库</strong></font></li>
-<li><font color ='purple'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt;</strong></font></li>
-</ul>
-<h6 id="推送-本地有仓库有内容，要推送给远程库"><a href="#推送-本地有仓库有内容，要推送给远程库" class="headerlink" title="推送 : 本地有仓库有内容，要推送给远程库"></a>推送 : 本地有仓库有内容，要推送给远程库</h6><ul>
-<li><font color ='pink'><strong>git push -u origin master</strong></font></li>
-<li>第一次推送的时候 需要加上 -u 参数，Git 不但会把本地的 master 分支内容推送到远程新的 master 分支，还会把本地 master 分支和远程的 master 分支关联起来，在以后推送时可以简化命令 <font color='pink'><strong>git push origin master</strong></font></li>
-<li><strong>备注</strong> :  正常情况下，成功推送一次后，电脑会记住相关信息。下次推送时不会再提示输入。若电脑不能自动记住相关信息，需要执行命令 : <font color='blue'><strong>git config –global credential.helper store</strong></font></li>
-</ul>
-<h6 id="拉取-本地仓库有内容，获取远程库的新内容"><a href="#拉取-本地仓库有内容，获取远程库的新内容" class="headerlink" title="拉取 : 本地仓库有内容，获取远程库的新内容"></a>拉取 : 本地仓库有内容，获取远程库的新内容</h6><ul>
-<li><font color='pink'><strong>git pull origin master</strong></font>		将远程仓库的 master 分支上的代码版本复制&#x2F;合并到本地 master 分支上</li>
-<li><font color='pink'><strong>git fetch origin master:tmp</strong></font>		新建一个tmp分支，将远程仓库的 master 分支上代码版本复制到本地 tmp 分支上，不会自动合并</li>
-</ul>
-<h6 id="克隆-本地无仓库，要获取一个完整的远程库"><a href="#克隆-本地无仓库，要获取一个完整的远程库" class="headerlink" title="克隆 : 本地无仓库，要获取一个完整的远程库"></a>克隆 : 本地无仓库，要获取一个完整的远程库</h6><ul>
-<li><p><font color ='pink'><strong>git clone 远程仓库地址</strong></font></p>
-</li>
-<li><p><strong>备注：</strong>只在第一次获取远程库时，才需要克隆</p>
-</li>
-</ul>
-<h1 id="Git-常用命令总结"><a href="#Git-常用命令总结" class="headerlink" title="Git 常用命令总结"></a>Git 常用命令总结</h1><ul>
-<li><p><strong>mkdir XXX		创建一个空目录  XXX指目录名</strong>		</p>
-</li>
-<li><p><strong>pwd		显示当前目录的路径</strong></p>
-</li>
-<li><p><strong>cat xxx		查看xxx文件内容</strong></p>
-</li>
-<li><p><font color='red'><strong>git init		把当前的目录变成可以管理的 git 仓库，生成隐藏的.git 文件夹</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git add xxx		把xxx文件添加到暂存区</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git commit -m ‘xxx’		提交文件 -m后面是注释 必须写</strong></font></p>
-</li>
-<li><p><strong>git status		查看仓库状态</strong></p>
-</li>
-<li><p><strong>git log		查看提交历史记录</strong></p>
-</li>
-<li><p><strong>git reset –hard HEAD^		往上回退一个版本</strong></p>
-</li>
-<li><p><strong>git reflog		查看提交历史记录的版本号id</strong></p>
-</li>
-<li><p><strong>git checkout –xxx		把xxx文件在工作区的修改全部撤销</strong></p>
-</li>
-<li><p><strong>git rm xxx		删除xxx文件</strong></p>
-</li>
-<li><p><font color='red'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt; 		关联一个远程库</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git push -u ( 第一次加上 -u ，以后不用 ) origin master		把当前master分支推送到远程库</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git clone 远程仓库地址		从远程库克隆</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git checkout -b dev		创建dev分支，并切换到dev分支</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git branch		查看当前所有的分支</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git checkout master		切换回master分支</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git merge dev		在当前分支合并dev分支</strong></font></p>
-</li>
-<li><p><strong>git branch -d dev		删除dev分支</strong></p>
-</li>
-<li><p><font color='red'><strong>git branch xxx		创建分支xxx</strong></font></p>
-</li>
-<li><p><strong>git remote		查看远程库信息</strong></p>
-</li>
-<li><p><strong>git remote -v		查看远程库的详细信息</strong></p>
-</li>
-<li><p><font color='red'><strong>git pull origin master		将远程库的更新拉取到本地并自动合并</strong></font></p>
-</li>
-</ul>
-<h1 id="提交代码的规范"><a href="#提交代码的规范" class="headerlink" title="提交代码的规范"></a>提交代码的规范</h1><ul>
-<li><strong>每次提交之前：先更新，再提交</strong></li>
-<li><strong>敏感时间点，一定要及时更新文件</strong></li>
-<li><strong>多提交，避免 “只关注写代码，不关注提交” 的现象</strong></li>
-<li><strong>每次提交必须写清晰明了的提交说明</strong></li>
-<li><strong>不要提交不能通过编译的代码</strong></li>
-<li><strong>不要提交自己不明白的代码</strong></li>
-<li><strong>慎用锁定功能( 尽量避免使用锁，不轻易解锁已上锁的文件 )</strong></li>
-<li><strong>不要提交本地自动生成的文件、文件夹</strong></li>
-</ul>
 ]]></content>
       <categories>
-        <category>笔记</category>
+        <category>软件</category>
       </categories>
       <tags>
         <tag>Linux</tag>
-        <tag>Github</tag>
       </tags>
   </entry>
   <entry>
@@ -1170,24 +1170,95 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>GPT-6.3 Astra：当 AI 有时间回头检查自己的答案</title>
+    <title>GPT-6.3 Astra 测评：跑分、成本与实际表现</title>
     <url>/2026/12/15/gpt-6-3-astra/</url>
-    <content><![CDATA[<p>一座排干了水的游泳馆，池底还留着几汪积水。光从高窗斜落，积水里能看见窗拱的倒影。走到一扇窗下，倒影却像缺了几块砖，露出几片生硬的暗方块。这是 OpenAI 开发者 Thomas Ricouard 在浏览器演示 Afterlight 中遇到的一个问题。他发给 Astra 一张截图，以为是光照出了错。</p>
-<p><a href="/images/posts/gpt-6-3-astra/afterlight-pool.webp"><img src="/images/posts/gpt-6-3-astra/afterlight-pool.webp" alt="Afterlight 官方画面，高窗照亮废弃游泳馆，池底留有积水" width="1920" height="1080" style="width:75%;max-width:1920px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h2 id="给试错留一点时间"><a href="#给试错留一点时间" class="headerlink" title="给试错留一点时间"></a>给试错留一点时间</h2><p>2026 年 12 月 11 日，OpenAI 开始在 ChatGPT、Codex 和 API 推出 GPT-6.3 Astra。它可以直接分析录音里的语气、停顿和重叠的声音，也能对照视频里的动作和声音。对开发者而言，这意味着描述一个故障时，可以把故障发生的过程也交给模型。一张截图能告诉它是哪扇门，一段视频还能告诉它灯在穿过门槛的哪一刻闪了一下。</p>
-<p>我更感兴趣的是持续推理模式。它让模型在同一项任务里检查进度、换一种办法，并继续验证。在 Responses API 中，这项功能处于测试阶段，单次请求最长可运行 24 小时，消耗的 token 也可能明显增加。多出来的时间，只有在能拿到新证据时才值得花。程序跑一遍、画面看一眼、同一处故障换个角度再验一次，每一步都有机会推翻上一步的判断。</p>
-<h2 id="倒影缺掉的那几块"><a href="#倒影缺掉的那几块" class="headerlink" title="倒影缺掉的那几块"></a>倒影缺掉的那几块</h2><p>Astra 根据截图找到了窗边的暖气片，复现了那一幕。问题出在地板下面：混凝土地基的顶面和地板一样高，渲染器无法稳定判断该画哪一层，这叫深度冲突（z-fighting）。Astra 把地基降了一点，再从三个位置检查倒影。用户看见的是反射破了几个洞，模型最后改动的地方却藏在地板底下。</p>
-<p>顺着窗户在地板上的倒影看。第一张里，反光中间断成几块深色方格。第二张换回了连续的倒影。</p>
-<p><a href="/images/posts/gpt-6-3-astra/reflection-before.webp"><img src="/images/posts/gpt-6-3-astra/reflection-before.webp" alt="Afterlight 修复前，窗户倒影出现深色方块" width="1120" height="623" loading="lazy" style="width:75%;max-width:1120px;height:auto;display:block;margin:1em auto;"></a><br><a href="/images/posts/gpt-6-3-astra/reflection-after.webp"><img src="/images/posts/gpt-6-3-astra/reflection-after.webp" alt="Afterlight 修复后，同一视角的窗户倒影恢复连续" width="1120" height="623" loading="lazy" style="width:75%;max-width:1120px;height:auto;display:block;margin:1em auto;"></a></p>
-<p>这比漂亮的成品更能说明问题。假如模型顺着「光照有错」的直觉去调亮度，那些方块也许会变淡，几层表面仍旧挤在原处。三个观察位置的意义，在于让修复离开那张最初的截图，到别的视角里也经得住看。OpenAI 公开的是一次成功的演示，离开这座泳馆，同样的办法仍需要工具、能复现的线索和清楚的验收条件。</p>
-<h2 id="把时间交给它，把判断留给自己"><a href="#把时间交给它，把判断留给自己" class="headerlink" title="把时间交给它，把判断留给自己"></a>把时间交给它，把判断留给自己</h2><p>持续工作也会放大一个很普通的问题：如果目标说得含糊，模型可能认真地修好一件你原本不打算修的东西。拿代码来说，「把页面再优化一下」可以让它忙上很久。若把要求说成「复现手机上按钮被遮住的问题，修完后验证两种屏幕宽度」，你就有了一个可以亲手复核的结果。</p>
-<p>再回到那几块缺失的倒影。开发者可以把排查交给 Astra，回来后只需要走下台阶，换个位置，再看一眼池底。AI 省下的时间，也许就该花在这一步：走到答案旁边，看看它换个角度还站不站得住。</p>
+    <content><![CDATA[<p>GPT-6.3 Astra 这次升级，最值得看的是复杂编程任务的成本。按 OpenAI 的 Terminal-Bench 4.1 发布数据，它比 Claude Fable 5.2 高 <strong>1.5 个百分点</strong>，单任务成本约为后者的 9%。换到另一套编程题，Fable 又反超了。下面用公开跑分和第三方案例，看看 Astra 的优势究竟在哪。</p>
+<p><a href="/images/posts/gpt-6-3-astra/astra-cover.webp"><img src="/images/posts/gpt-6-3-astra/astra-cover.webp" alt="GPT-6.3 Astra 封面，蓝色光束中的火箭" width="1674" height="940" style="width:75%;max-width:1674px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h2 id="编程跑分：领先多少，花了多少"><a href="#编程跑分：领先多少，花了多少" class="headerlink" title="编程跑分：领先多少，花了多少"></a>编程跑分：领先多少，花了多少</h2><p>Terminal-Bench 4.1 考的是模型能否在终端里完成任务。Astra 得分 67.3%，Claude Fable 5.2 和 Opus 5.5 均为 65.8%，Gemini 4 Neon 为 61.2%。Astra 每题花费 <strong>4.40 美元</strong>，Fable 为 <strong>49.98 美元</strong>。到了 FrontierCode-AA 2.0，Fable 以 48.8% 小幅领先 Astra 的 48.4%。代码迁移则是 Astra 的强项，89.6% 对 Fable 的 85.8%。这些是各测试中的平均成本，实际项目的账单还取决于上下文长度、工具调用和重试次数。<a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI 发布数据</a></p>
+<p><a href="/images/posts/gpt-6-3-astra/benchmark-comparison.webp"><img src="/images/posts/gpt-6-3-astra/benchmark-comparison.webp" alt="OpenAI 发布的基准对比表，列出 Astra、两款 Claude 和 Gemini 的成绩及每题成本" width="2445" height="1840" loading="lazy" style="width:75%;max-width:2445px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p>跟上一代比，Artificial Analysis 的综合指数给 6.3 Astra（Max）<strong>64 分</strong>，6.2 Astra（Max）是 <strong>62 分</strong>，Fable 5.2 约 <strong>65 分</strong>。同一个 6.3 模型切到 Medium 是 <strong>57 分</strong>，平均每题用时约 <strong>2.2 分钟</strong>，而 Max 约 <strong>11.9 分钟</strong>。这组数据更适合用来选档：如果任务有明确的测试用例，可以先跑一轮 Medium，再看是否值得加大推理预算。<a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">第三方横评</a> · <a href="https://artificialanalysis.ai/models/gpt-6-3-astra">各档耗时</a></p>
+<h2 id="第三方案例：浏览器-3D-游戏"><a href="#第三方案例：浏览器-3D-游戏" class="headerlink" title="第三方案例：浏览器 3D 游戏"></a>第三方案例：浏览器 3D 游戏</h2><p>零度博客给 Astra 一份详细的 Three.js &#x2F; WebGL2 需求，要求生成可在浏览器运行的 3D 游戏《黑色地平线》。作者报告几分钟出了成品，并公开了演示页面。截图里可以看到第一人称视角、工业场景、光照和 HUD。这个案例展示了模型交付可运行原型的能力。要比较两个模型的工程质量，还需要用同一份提示词核对帧率、功能覆盖和后续修改是否引入回归。<a href="https://www.freedidi.com/26331.html">零度博客案例</a></p>
+<p><a href="/images/posts/gpt-6-3-astra/black-horizon.webp"><img src="/images/posts/gpt-6-3-astra/black-horizon.webp" alt="零度博客的《黑色地平线》浏览器演示截图，显示第一人称视角、工业场景和 HUD" width="2560" height="1439" loading="lazy" style="width:75%;max-width:2560px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h2 id="多模态、长任务与价格"><a href="#多模态、长任务与价格" class="headerlink" title="多模态、长任务与价格"></a>多模态、长任务与价格</h2><p>6.3 Astra 可以直接分析录音里的停顿、重叠说话和环境声，也可以对照视频里的动作与声音。比如检查产品演示时，可以定位旁白和画面操作不同步的片段。持续推理模式则允许模型多轮调用工具、检查结果和重试。Responses API 的测试版对单次任务最多给 <strong>24 小时</strong>，实际效果仍要看任务能否验证，以及多跑几轮值不值额外的 token。<a href="https://learn.chatgpt.com/docs/whats-new/gpt-63-astra">OpenAI 功能说明</a></p>
+<p>API 上下文窗口为 <strong>105 万 token</strong>，单次最多输入 <strong>92.2 万</strong>、输出 <strong>12.8 万</strong>。标准报价与 6.2 Astra 相同，每百万文本 token 输入 <strong>8 美元</strong>、缓存输入 <strong>0.40 美元</strong>、输出 <strong>40 美元</strong>。输入超过 <strong>27.2 万 token</strong> 时，整次请求按长上下文价格计费，普通输入和输出分别涨到 <strong>16／60 美元</strong>。<a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">API 模型规格与价格</a></p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>代码迁移、复杂脚本和有测试兜底的工程任务，是 6.3 Astra 最值得试的场景。和 6.2 相比，综合跑分涨幅有限，实际价值更容易体现在完成同一项任务所需的时间与成本。做选型时，拿几道自己的任务测<strong>通过率、总耗时和总费用</strong>，比只比 Max 跑分更有说服力。</p>
 ]]></content>
       <categories>
         <category>科技</category>
       </categories>
       <tags>
         <tag>AI</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</title>
+    <url>/2026/03/26/v2rayN-%E6%96%B0%E6%89%8B%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%95%99%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%88%B0%E8%8A%82%E7%82%B9%E9%85%8D%E7%BD%AE%E5%85%A8%E6%B5%81%E7%A8%8B/</url>
+    <content><![CDATA[<p><a href="/images/posts/v2rayn/v2rayn-icon.png"><img src="/images/posts/v2rayn/v2rayn-icon.png" alt="v2rayN 官方应用图标" loading="lazy" style="width:75%;max-width:128px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h1 id="v2rayN-新手保姆级教程：从下载安装到节点配置全流程"><a href="#v2rayN-新手保姆级教程：从下载安装到节点配置全流程" class="headerlink" title="v2rayN 新手保姆级教程：从下载安装到节点配置全流程"></a>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</h1><p>v2rayN 是目前功能最强大、最受欢迎的图形化代理客户端之一。随着 7.x 版本的发布，它不仅在 Windows 上表现卓越，更通过 Avalonia 框架完美支持了 macOS 和 Linux 系统。它支持多种协议，包括 VMess、VLESS (Reality)、Shadowsocks、Trojan 及 Hysteria2。</p>
+<p>如果你是第一次接触 v2rayN，本教程将手把手带你完成从下载到成功开启代理的全过程。</p>
+<h2 id="第一步：下载与安装"><a href="#第一步：下载与安装" class="headerlink" title="第一步：下载与安装"></a>第一步：下载与安装</h2><h3 id="1-获取软件"><a href="#1-获取软件" class="headerlink" title="1. 获取软件"></a>1. 获取软件</h3><p>为了确保安全性与下载速度，建议通过以下渠道获取：</p>
+<ul>
+<li><strong>GitHub 官方发布页</strong>：<a href="https://github.com/2dust/v2rayN/releases">2dust&#x2F;v2rayN&#x2F;releases</a></li>
+</ul>
+<h3 id="2-下载哪个文件？"><a href="#2-下载哪个文件？" class="headerlink" title="2. 下载哪个文件？"></a>2. 下载哪个文件？</h3><p>对于大多数 Windows 10&#x2F;11 用户，我们推荐下载： <strong><code>v2rayN-windows-64-SelfContained.zip</code></strong></p>
+<p>这个包的优势在于：</p>
+<ul>
+<li><strong>解压即用</strong>：内置了所有必需的核心组件。</li>
+<li><strong>环境免安装</strong>：无需手动安装 Microsoft .NET 运行环境。</li>
+</ul>
+<h3 id="3-安装与运行"><a href="#3-安装与运行" class="headerlink" title="3. 安装与运行"></a>3. 安装与运行</h3><ol>
+<li>将下载的压缩包解压到一个固定的位置（建议不要放在桌面或 C 盘，推荐放在 D 盘或 E 盘文件夹中）。</li>
+<li>在解压后的文件夹中，找到 <strong>v2rayN.exe</strong> (Windows 用户) 或对应的运行图标。</li>
+<li><strong>重要</strong>：Windows 用户建议右键点击程序，选择 “以管理员身份运行”，以确保代理权限正常。</li>
+</ol>
+<p><em>注意：如果运行报错提示缺少组件，请根据提示安装 .NET 8.0 Desktop Runtime。</em></p>
+<h2 id="第二步：添加节点订阅"><a href="#第二步：添加节点订阅" class="headerlink" title="第二步：添加节点订阅"></a>第二步：添加节点订阅</h2><p>v2rayN 本身只是一个工具，你需要导入有效的服务器节点（订阅链接）才能访问网络。</p>
+<h3 id="1-获取订阅地址"><a href="#1-获取订阅地址" class="headerlink" title="1. 获取订阅地址"></a>1. 获取订阅地址</h3><p>通常你可以从自己购买的加速服务（机场）后台复制 V2Ray 订阅链接。</p>
+<p>我们以<a href="https://go.v2rayn.co/yf">扬帆云机场</a>为例，购买订阅服务后登录机场服务商的后台，点击订阅链接并复制订阅地址：</p>
+<h3 id="2-导入软件"><a href="#2-导入软件" class="headerlink" title="2. 导入软件"></a>2. 导入软件</h3><ol>
+<li><p>打开 v2rayN 主界面。</p>
+</li>
+<li><p>点击顶部菜单栏的 <strong>订阅分组</strong>，选择 <strong>订阅分组设置</strong>。</p>
+</li>
+<li><p>在弹出的窗口中点击 <strong>添加</strong>。</p>
+</li>
+<li><p>在 <strong>别名</strong> 处随便填写，在 <strong>可选地址 (url)</strong> 处粘贴你刚才复制的订阅链接。</p>
+</li>
+<li><p>点击 <strong>确定</strong> 保存。</p>
+</li>
+<li><p>回到主界面，点击 <strong>订阅分组</strong> -&gt; **更新全部订阅 (不通过代理)**。</p>
+</li>
+</ol>
+<p>操作完成后，你应该能看到列表中出现了一排节点。</p>
+<h2 id="第三步：开启代理与模式选择"><a href="#第三步：开启代理与模式选择" class="headerlink" title="第三步：开启代理与模式选择"></a>第三步：开启代理与模式选择</h2><p>这是最关键的一步，决定了电脑是否已经处于代理加速状态。</p>
+<h3 id="1-选择节点"><a href="#1-选择节点" class="headerlink" title="1. 选择节点"></a>1. 选择节点</h3><p>在节点列表中，左键点击选中一个想使用的节点，然后按键盘上的Enter (回车)。当节点的别名变色或显示“活动”状态时，表示已选中。</p>
+<h3 id="2-设置系统代理"><a href="#2-设置系统代理" class="headerlink" title="2. 设置系统代理"></a>2. 设置系统代理</h3><p>在软件界面的<strong>最底部图标栏</strong>，找到以下三项关键设置：</p>
+<ul>
+<li><strong>系统代理</strong>：将其设置为 <strong>自动配置系统代理</strong>。此时底部图标会变为红色。</li>
+<li><strong>路由</strong>：将其设置为 <strong>绕过大陆</strong>。这可以确保访问百度、淘宝等国内网站时不走代理，访问 YouTube、Google 时才加速。</li>
+</ul>
+<h3 id="3-测试网络"><a href="#3-测试网络" class="headerlink" title="3. 测试网络"></a>3. 测试网络</h3><p>打开浏览器，尝试访问 Google。如果能正常打开，恭喜，配置已成功。</p>
+<h2 id="高级设置说明"><a href="#高级设置说明" class="headerlink" title="高级设置说明"></a>高级设置说明</h2><h3 id="TUN-模式"><a href="#TUN-模式" class="headerlink" title="TUN 模式"></a>TUN 模式</h3><p>在软件底部可以找到 TUN 模式开关。</p>
+<ul>
+<li><strong>作用</strong>：接管整机流量。对于一些不遵循系统代理的浏览器插件、游戏或特定软件非常有用。</li>
+<li><strong>建议</strong>：普通网页浏览不需要开启，仅在某些软件无法正常代理时开启。</li>
+</ul>
+<h3 id="核心选择"><a href="#核心选择" class="headerlink" title="核心选择"></a>核心选择</h3><p>v2rayN 支持切换 Xray-core、sing-box 等核心。目前大部分订阅链接都支持 Xray，保持默认即可。</p>
+<h2 id="常见问题排查-FAQ"><a href="#常见问题排查-FAQ" class="headerlink" title="常见问题排查 FAQ"></a>常见问题排查 FAQ</h2><h3 id="1-软件开启了但无法上网？"><a href="#1-软件开启了但无法上网？" class="headerlink" title="1. 软件开启了但无法上网？"></a>1. 软件开启了但无法上网？</h3><ul>
+<li>检查系统时间是否准确（误差不能超过 90 秒，否则无法连接）。</li>
+<li>确认系统代理是否已设为“自动配置系统代理”。</li>
+<li>尝试更换其他节点进行连接。</li>
+</ul>
+<h3 id="2-点击更新订阅失败？"><a href="#2-点击更新订阅失败？" class="headerlink" title="2. 点击更新订阅失败？"></a>2. 点击更新订阅失败？</h3><ul>
+<li>请确认你的网络能够访问订阅地址，或者尝试更换不同的网络环境。</li>
+<li>确认订阅链接是否过期或被服务商重置。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>软件</category>
+      </categories>
+      <tags>
+        <tag>工具</tag>
       </tags>
   </entry>
   <entry>
@@ -1617,77 +1688,6 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</title>
-    <url>/2026/03/26/v2rayN-%E6%96%B0%E6%89%8B%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%95%99%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%88%B0%E8%8A%82%E7%82%B9%E9%85%8D%E7%BD%AE%E5%85%A8%E6%B5%81%E7%A8%8B/</url>
-    <content><![CDATA[<p><a href="/images/posts/v2rayn/v2rayn-icon.png"><img src="/images/posts/v2rayn/v2rayn-icon.png" alt="v2rayN 官方应用图标" loading="lazy" style="width:75%;max-width:128px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h1 id="v2rayN-新手保姆级教程：从下载安装到节点配置全流程"><a href="#v2rayN-新手保姆级教程：从下载安装到节点配置全流程" class="headerlink" title="v2rayN 新手保姆级教程：从下载安装到节点配置全流程"></a>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</h1><p>v2rayN 是目前功能最强大、最受欢迎的图形化代理客户端之一。随着 7.x 版本的发布，它不仅在 Windows 上表现卓越，更通过 Avalonia 框架完美支持了 macOS 和 Linux 系统。它支持多种协议，包括 VMess、VLESS (Reality)、Shadowsocks、Trojan 及 Hysteria2。</p>
-<p>如果你是第一次接触 v2rayN，本教程将手把手带你完成从下载到成功开启代理的全过程。</p>
-<h2 id="第一步：下载与安装"><a href="#第一步：下载与安装" class="headerlink" title="第一步：下载与安装"></a>第一步：下载与安装</h2><h3 id="1-获取软件"><a href="#1-获取软件" class="headerlink" title="1. 获取软件"></a>1. 获取软件</h3><p>为了确保安全性与下载速度，建议通过以下渠道获取：</p>
-<ul>
-<li><strong>GitHub 官方发布页</strong>：<a href="https://github.com/2dust/v2rayN/releases">2dust&#x2F;v2rayN&#x2F;releases</a></li>
-</ul>
-<h3 id="2-下载哪个文件？"><a href="#2-下载哪个文件？" class="headerlink" title="2. 下载哪个文件？"></a>2. 下载哪个文件？</h3><p>对于大多数 Windows 10&#x2F;11 用户，我们推荐下载： <strong><code>v2rayN-windows-64-SelfContained.zip</code></strong></p>
-<p>这个包的优势在于：</p>
-<ul>
-<li><strong>解压即用</strong>：内置了所有必需的核心组件。</li>
-<li><strong>环境免安装</strong>：无需手动安装 Microsoft .NET 运行环境。</li>
-</ul>
-<h3 id="3-安装与运行"><a href="#3-安装与运行" class="headerlink" title="3. 安装与运行"></a>3. 安装与运行</h3><ol>
-<li>将下载的压缩包解压到一个固定的位置（建议不要放在桌面或 C 盘，推荐放在 D 盘或 E 盘文件夹中）。</li>
-<li>在解压后的文件夹中，找到 <strong>v2rayN.exe</strong> (Windows 用户) 或对应的运行图标。</li>
-<li><strong>重要</strong>：Windows 用户建议右键点击程序，选择 “以管理员身份运行”，以确保代理权限正常。</li>
-</ol>
-<p><em>注意：如果运行报错提示缺少组件，请根据提示安装 .NET 8.0 Desktop Runtime。</em></p>
-<h2 id="第二步：添加节点订阅"><a href="#第二步：添加节点订阅" class="headerlink" title="第二步：添加节点订阅"></a>第二步：添加节点订阅</h2><p>v2rayN 本身只是一个工具，你需要导入有效的服务器节点（订阅链接）才能访问网络。</p>
-<h3 id="1-获取订阅地址"><a href="#1-获取订阅地址" class="headerlink" title="1. 获取订阅地址"></a>1. 获取订阅地址</h3><p>通常你可以从自己购买的加速服务（机场）后台复制 V2Ray 订阅链接。</p>
-<p>我们以<a href="https://go.v2rayn.co/yf">扬帆云机场</a>为例，购买订阅服务后登录机场服务商的后台，点击订阅链接并复制订阅地址：</p>
-<h3 id="2-导入软件"><a href="#2-导入软件" class="headerlink" title="2. 导入软件"></a>2. 导入软件</h3><ol>
-<li><p>打开 v2rayN 主界面。</p>
-</li>
-<li><p>点击顶部菜单栏的 <strong>订阅分组</strong>，选择 <strong>订阅分组设置</strong>。</p>
-</li>
-<li><p>在弹出的窗口中点击 <strong>添加</strong>。</p>
-</li>
-<li><p>在 <strong>别名</strong> 处随便填写，在 <strong>可选地址 (url)</strong> 处粘贴你刚才复制的订阅链接。</p>
-</li>
-<li><p>点击 <strong>确定</strong> 保存。</p>
-</li>
-<li><p>回到主界面，点击 <strong>订阅分组</strong> -&gt; **更新全部订阅 (不通过代理)**。</p>
-</li>
-</ol>
-<p>操作完成后，你应该能看到列表中出现了一排节点。</p>
-<h2 id="第三步：开启代理与模式选择"><a href="#第三步：开启代理与模式选择" class="headerlink" title="第三步：开启代理与模式选择"></a>第三步：开启代理与模式选择</h2><p>这是最关键的一步，决定了电脑是否已经处于代理加速状态。</p>
-<h3 id="1-选择节点"><a href="#1-选择节点" class="headerlink" title="1. 选择节点"></a>1. 选择节点</h3><p>在节点列表中，左键点击选中一个想使用的节点，然后按键盘上的Enter (回车)。当节点的别名变色或显示“活动”状态时，表示已选中。</p>
-<h3 id="2-设置系统代理"><a href="#2-设置系统代理" class="headerlink" title="2. 设置系统代理"></a>2. 设置系统代理</h3><p>在软件界面的<strong>最底部图标栏</strong>，找到以下三项关键设置：</p>
-<ul>
-<li><strong>系统代理</strong>：将其设置为 <strong>自动配置系统代理</strong>。此时底部图标会变为红色。</li>
-<li><strong>路由</strong>：将其设置为 <strong>绕过大陆</strong>。这可以确保访问百度、淘宝等国内网站时不走代理，访问 YouTube、Google 时才加速。</li>
-</ul>
-<h3 id="3-测试网络"><a href="#3-测试网络" class="headerlink" title="3. 测试网络"></a>3. 测试网络</h3><p>打开浏览器，尝试访问 Google。如果能正常打开，恭喜，配置已成功。</p>
-<h2 id="高级设置说明"><a href="#高级设置说明" class="headerlink" title="高级设置说明"></a>高级设置说明</h2><h3 id="TUN-模式"><a href="#TUN-模式" class="headerlink" title="TUN 模式"></a>TUN 模式</h3><p>在软件底部可以找到 TUN 模式开关。</p>
-<ul>
-<li><strong>作用</strong>：接管整机流量。对于一些不遵循系统代理的浏览器插件、游戏或特定软件非常有用。</li>
-<li><strong>建议</strong>：普通网页浏览不需要开启，仅在某些软件无法正常代理时开启。</li>
-</ul>
-<h3 id="核心选择"><a href="#核心选择" class="headerlink" title="核心选择"></a>核心选择</h3><p>v2rayN 支持切换 Xray-core、sing-box 等核心。目前大部分订阅链接都支持 Xray，保持默认即可。</p>
-<h2 id="常见问题排查-FAQ"><a href="#常见问题排查-FAQ" class="headerlink" title="常见问题排查 FAQ"></a>常见问题排查 FAQ</h2><h3 id="1-软件开启了但无法上网？"><a href="#1-软件开启了但无法上网？" class="headerlink" title="1. 软件开启了但无法上网？"></a>1. 软件开启了但无法上网？</h3><ul>
-<li>检查系统时间是否准确（误差不能超过 90 秒，否则无法连接）。</li>
-<li>确认系统代理是否已设为“自动配置系统代理”。</li>
-<li>尝试更换其他节点进行连接。</li>
-</ul>
-<h3 id="2-点击更新订阅失败？"><a href="#2-点击更新订阅失败？" class="headerlink" title="2. 点击更新订阅失败？"></a>2. 点击更新订阅失败？</h3><ul>
-<li>请确认你的网络能够访问订阅地址，或者尝试更换不同的网络环境。</li>
-<li>确认订阅链接是否过期或被服务商重置。</li>
-</ul>
-]]></content>
-      <categories>
-        <category>软件</category>
-      </categories>
-      <tags>
-        <tag>工具</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>一文带你深入理解MAC地址和IP地址</title>
     <url>/2024/10/14/%E4%B8%80%E6%96%87%E5%B8%A6%E4%BD%A0%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3MAC%E5%9C%B0%E5%9D%80%E5%92%8CIP%E5%9C%B0%E5%9D%80/</url>
     <content><![CDATA[<p>从计算机网络课本的角度来看，MAC地址和IP地址在网络通信中扮演着不同但互补的角色。下面将从更深入的层面对比二者：</p>
@@ -1785,42 +1785,6 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>一文带你深入理解CSMA/CD和CSMA/CA</title>
-    <url>/2024/10/14/%E4%B8%80%E6%96%87%E5%B8%A6%E4%BD%A0%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3CSMA-CD%E5%92%8CCSMA-CA/</url>
-    <content><![CDATA[<p>CSMA&#x2F;CD（Carrier Sense Multiple Access with Collision Detection）和CSMA&#x2F;CA（Carrier Sense Multiple Access with Collision Avoidance）都是网络通信中用来控制多个设备如何共享同一通信介质（比如以太网）的协议。它们都属于CSMA（Carrier Sense Multiple Access）家族，意思是“载波侦听多路访问”，但处理冲突的方式不同。</p>
-<h3 id="CSMA-CD（以太网常用）"><a href="#CSMA-CD（以太网常用）" class="headerlink" title="CSMA&#x2F;CD（以太网常用）"></a>CSMA&#x2F;CD（以太网常用）</h3><p><a href="/images/posts/csma/collision-detection.png"><img src="/images/posts/csma/collision-detection.png" alt="CSMA/CD 中文碰撞检测时序图：信号传播、检测碰撞与停止发送" loading="lazy" style="width:75%;max-width:877px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>通俗解释：</strong><br>想象一下，你在一个嘈杂的咖啡馆里，想要和朋友聊天。你先看看周围（载波侦听），如果没人在说话（没有信号），你就开口说话。但如果你发现有人在说话（检测到信号），你就等他们说完再开口。如果在你说话的时候，你发现有人也在说话（冲突检测），你就停下来，等一会儿再试。</p>
-<p><strong>特点：</strong></p>
-<ul>
-<li><strong>冲突检测：</strong> 如果两个设备同时发送数据，它们会检测到冲突，然后停止发送，等待随机时间后再次尝试。</li>
-<li><strong>使用场景：</strong> 适用于有线网络，如以太网。在有线网络中，电信号的传播速度快，所以即使发生冲突，也能很快检测到并处理。</li>
-</ul>
-<h3 id="CSMA-CA（无线网络常用）"><a href="#CSMA-CA（无线网络常用）" class="headerlink" title="CSMA&#x2F;CA（无线网络常用）"></a>CSMA&#x2F;CA（无线网络常用）</h3><p><a href="/images/posts/csma/csma-ca.svg"><img src="/images/posts/csma/csma-ca.svg" alt="CSMA/CA 矢量流程图：信道侦听、随机退避与 RTS/CTS 交换" loading="lazy" style="width:75%;max-width:680px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>通俗解释：</strong><br>现在想象你在同一个咖啡馆里，但这次你和朋友通过手语交流。在你开始“说话”之前，你先看看周围有没有人也在用手语（载波侦听）。如果没有，你就开始。如果你发现有人开始“说话”了，你就等他们说完（冲突避免）。你不会等到冲突发生后才停止，而是通过一些策略来避免它。</p>
-<p><strong>特点：</strong></p>
-<ul>
-<li><strong>冲突避免：</strong> 在发送数据之前，设备会使用一种称为“退避算法”的机制来避免冲突。如果检测到信道忙，它会等待一段时间再尝试。</li>
-<li><strong>使用场景：</strong> 适用于无线网络，如Wi-Fi。无线信号的传播速度比有线慢，所以冲突检测不太实用。CSMA&#x2F;CA通过避免冲突来提高效率。</li>
-</ul>
-<h3 id="异同点："><a href="#异同点：" class="headerlink" title="异同点："></a>异同点：</h3><ul>
-<li><strong>相同点：</strong> 两者都是CSMA的变体，都需要在发送数据前先检测信道是否空闲。</li>
-<li><strong>不同点：</strong><ul>
-<li><strong>冲突处理：</strong> CSMA&#x2F;CD在冲突发生后处理，而CSMA&#x2F;CA在冲突可能发生前就采取措施避免。</li>
-<li><strong>适用场景：</strong> CSMA&#x2F;CD适用于有线网络，CSMA&#x2F;CA适用于无线网络。</li>
-<li><strong>效率：</strong> 在无线网络中，CSMA&#x2F;CA通常比CSMA&#x2F;CD更有效，因为它减少了因冲突导致的重传。</li>
-</ul>
-</li>
-</ul>
-<p>简单来说，CSMA&#x2F;CD像是在咖啡馆里大声说话，如果撞上了就停下来，等会儿再说；而CSMA&#x2F;CA像是用手语交流，如果看到别人也在“说话”，就等他们说完再说。</p>
-]]></content>
-      <categories>
-        <category>杂谈</category>
-      </categories>
-      <tags>
-        <tag>计算机网络</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>三数之和:排序+双指针</title>
     <url>/2024/07/24/%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C%EF%BC%9A%E6%8E%92%E5%BA%8F+%E5%8F%8C%E6%8C%87%E9%92%88/</url>
     <content><![CDATA[<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p>给你一个整数数组 <code>nums</code> ，判断是否存在三元组 <code>[nums[i], nums[j], nums[k]]</code> 满足 <code>i != j</code>、<code>i != k</code> 且 <code>j != k</code> ，同时还满足 <code>nums[i] + nums[j] + nums[k] == 0</code> 。请你返回所有和为 <code>0</code> 且不重复的三元组。</p>
@@ -1855,6 +1819,42 @@ flowchart LR
         <tag>Python</tag>
         <tag>算法</tag>
         <tag>Java</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>一文带你深入理解CSMA/CD和CSMA/CA</title>
+    <url>/2024/10/14/%E4%B8%80%E6%96%87%E5%B8%A6%E4%BD%A0%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3CSMA-CD%E5%92%8CCSMA-CA/</url>
+    <content><![CDATA[<p>CSMA&#x2F;CD（Carrier Sense Multiple Access with Collision Detection）和CSMA&#x2F;CA（Carrier Sense Multiple Access with Collision Avoidance）都是网络通信中用来控制多个设备如何共享同一通信介质（比如以太网）的协议。它们都属于CSMA（Carrier Sense Multiple Access）家族，意思是“载波侦听多路访问”，但处理冲突的方式不同。</p>
+<h3 id="CSMA-CD（以太网常用）"><a href="#CSMA-CD（以太网常用）" class="headerlink" title="CSMA&#x2F;CD（以太网常用）"></a>CSMA&#x2F;CD（以太网常用）</h3><p><a href="/images/posts/csma/collision-detection.png"><img src="/images/posts/csma/collision-detection.png" alt="CSMA/CD 中文碰撞检测时序图：信号传播、检测碰撞与停止发送" loading="lazy" style="width:75%;max-width:877px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>通俗解释：</strong><br>想象一下，你在一个嘈杂的咖啡馆里，想要和朋友聊天。你先看看周围（载波侦听），如果没人在说话（没有信号），你就开口说话。但如果你发现有人在说话（检测到信号），你就等他们说完再开口。如果在你说话的时候，你发现有人也在说话（冲突检测），你就停下来，等一会儿再试。</p>
+<p><strong>特点：</strong></p>
+<ul>
+<li><strong>冲突检测：</strong> 如果两个设备同时发送数据，它们会检测到冲突，然后停止发送，等待随机时间后再次尝试。</li>
+<li><strong>使用场景：</strong> 适用于有线网络，如以太网。在有线网络中，电信号的传播速度快，所以即使发生冲突，也能很快检测到并处理。</li>
+</ul>
+<h3 id="CSMA-CA（无线网络常用）"><a href="#CSMA-CA（无线网络常用）" class="headerlink" title="CSMA&#x2F;CA（无线网络常用）"></a>CSMA&#x2F;CA（无线网络常用）</h3><p><a href="/images/posts/csma/csma-ca.svg"><img src="/images/posts/csma/csma-ca.svg" alt="CSMA/CA 矢量流程图：信道侦听、随机退避与 RTS/CTS 交换" loading="lazy" style="width:75%;max-width:680px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>通俗解释：</strong><br>现在想象你在同一个咖啡馆里，但这次你和朋友通过手语交流。在你开始“说话”之前，你先看看周围有没有人也在用手语（载波侦听）。如果没有，你就开始。如果你发现有人开始“说话”了，你就等他们说完（冲突避免）。你不会等到冲突发生后才停止，而是通过一些策略来避免它。</p>
+<p><strong>特点：</strong></p>
+<ul>
+<li><strong>冲突避免：</strong> 在发送数据之前，设备会使用一种称为“退避算法”的机制来避免冲突。如果检测到信道忙，它会等待一段时间再尝试。</li>
+<li><strong>使用场景：</strong> 适用于无线网络，如Wi-Fi。无线信号的传播速度比有线慢，所以冲突检测不太实用。CSMA&#x2F;CA通过避免冲突来提高效率。</li>
+</ul>
+<h3 id="异同点："><a href="#异同点：" class="headerlink" title="异同点："></a>异同点：</h3><ul>
+<li><strong>相同点：</strong> 两者都是CSMA的变体，都需要在发送数据前先检测信道是否空闲。</li>
+<li><strong>不同点：</strong><ul>
+<li><strong>冲突处理：</strong> CSMA&#x2F;CD在冲突发生后处理，而CSMA&#x2F;CA在冲突可能发生前就采取措施避免。</li>
+<li><strong>适用场景：</strong> CSMA&#x2F;CD适用于有线网络，CSMA&#x2F;CA适用于无线网络。</li>
+<li><strong>效率：</strong> 在无线网络中，CSMA&#x2F;CA通常比CSMA&#x2F;CD更有效，因为它减少了因冲突导致的重传。</li>
+</ul>
+</li>
+</ul>
+<p>简单来说，CSMA&#x2F;CD像是在咖啡馆里大声说话，如果撞上了就停下来，等会儿再说；而CSMA&#x2F;CA像是用手语交流，如果看到别人也在“说话”，就等他们说完再说。</p>
+]]></content>
+      <categories>
+        <category>杂谈</category>
+      </categories>
+      <tags>
+        <tag>计算机网络</tag>
       </tags>
   </entry>
   <entry>
@@ -1962,6 +1962,26 @@ flowchart LR
       </categories>
   </entry>
   <entry>
+    <title>在废墟上跳舞：论当代青年的生存美学革命</title>
+    <url>/2025/01/07/%E5%9C%A8%E5%BA%9F%E5%A2%9F%E4%B8%8A%E8%B7%B3%E8%88%9E%EF%BC%9A%E8%AE%BA%E5%BD%93%E4%BB%A3%E9%9D%92%E5%B9%B4%E7%9A%84%E7%94%9F%E5%AD%98%E7%BE%8E%E5%AD%A6%E9%9D%A9%E5%91%BD/</url>
+    <content><![CDATA[<p>​	在深圳某科技园区的格子间里，25岁的程序员李明在完成当天第12次代码提交后，平静地关闭了价值两万元的顶配笔记本电脑。这个动作的仪式感不亚于中世纪修士合上羊皮经卷——前者结束的是对数字世界的虔诚侍奉，后者终止的是对神圣彼岸的永恒追求。当996工作制的机械循环成为新时代的苦修，当婚恋市场的估值体系异化为情感交易所的K线图，中国Z世代正在用”躺平”构建抵抗异化的精神堡垒，以”单身”书写拒绝被规训的生命宣言。这不是颓废的溃败，而是一场静默的革命，是后现代语境下青年群体对生命政治最深刻的哲学回应。</p>
+<h3 id="一、规训社会的全景敞视与自我放逐"><a href="#一、规训社会的全景敞视与自我放逐" class="headerlink" title="一、规训社会的全景敞视与自我放逐"></a>一、规训社会的全景敞视与自我放逐</h3><p>​	福柯笔下的”全景敞视监狱”在数字时代获得了终极进化形态。算法推荐系统比任何狱卒都更精于心理操控，社交媒体的点赞机制重构了人的奖赏回路，绩效社会的KPI体系将存在价值量化为Excel表格里的数字。上海某高校调查显示，93%的大学生手机日均使用时间超过8小时，其中67%承认会因未及时回复消息产生焦虑。这种自我规训的完成度，甚至超越了边沁圆形监狱设计者的想象。</p>
+<p>​	当北京五道口的创业咖啡馆里仍在上演”三年上市”的资本神话时，城中村的出租屋里正滋长着新型生活哲学。广州”三和大神”现象绝非简单的堕落叙事，那些日结工资、网吧过夜的青年，用身体实践解构着”勤劳致富”的资本主义伦理。就像本雅明在《历史哲学论纲》中描绘的”新天使”，他们背对未来进步的风暴，凝视着堆积如山的现代性废墟。</p>
+<p>​	深圳”数字游民”社群的出现，标志着抵抗形式从消极逃避转向主动建构。这些精通Python和区块链技术的年轻人，拒绝成为科技巨头的人肉电池，转而用去中心化工具搭建分布式协作网络。他们在GitHub上开源自己的人生代码，用DAO（去中心化自治组织）重构劳动伦理，将马克思的”自由人联合体”构想写入智能合约。</p>
+<h3 id="二、亲密关系的祛魅与孤独美学"><a href="#二、亲密关系的祛魅与孤独美学" class="headerlink" title="二、亲密关系的祛魅与孤独美学"></a>二、亲密关系的祛魅与孤独美学</h3><p><a href="/images/posts/youth-life/shanghai-marriage-market.jpg"><img src="/images/posts/youth-life/shanghai-marriage-market.jpg" alt="上海人民公园相亲角的纪实场景" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p>​	上海人民公园相亲角的价目表，量化着从学区房到生肖属相的婚恋估值体系。当情感被异化为资产负债表上的待合并项目，年轻人开始用”母胎solo”的黑色幽默解构婚恋市场的荒谬。北京某985高校调查显示，68%的95后认为”婚姻不是人生必选项”，这个数字较十年前翻了三倍。这不是爱的消亡，而是对情感商品化的集体罢工。</p>
+<p>​	日本”无缘社会”的预言在中国显影为新型社交图谱。重庆的剧本杀门店里，陌生人通过角色扮演建构临时亲密关系；B站的弹幕池中，孤独的个体用段子代码完成情感共振。这些瞬息即逝的联结，恰似德里达笔下的”延异”游戏——在能指链的滑动中，我们获得的不是稳定的意义，而是在场与缺席的永恒嬉戏。</p>
+<p>​	广州城中村的”一人食”餐厅里，年轻食客们用食物语系重构存在仪式。从《孤独的美食家》到《小森林》，独处美学正在解构”团圆饭”的集体主义叙事。这种对孤独的审美化处理，暗合海德格尔”向死而生”的存在主义哲思——在彻底个体化的生存境遇中，每个灵魂都是自我宇宙的立法者。</p>
+<h3 id="三、意义重构的星丛与游牧主体"><a href="#三、意义重构的星丛与游牧主体" class="headerlink" title="三、意义重构的星丛与游牧主体"></a>三、意义重构的星丛与游牧主体</h3><p>​	当海淀家长还在为”鸡娃”策略争论不休时，大理的数字游民社区正上演着教育革命。区块链技术支持的”分布式大学”里，知识以NFT形式确权，慕课（MOOC）系统演化成DAO治理的学习共同体。这些逃离”内卷”的青年，用Web3.0技术将福柯的”自我技术”推向新维度。他们不再是规训社会的产物，而是成为自己存在的创作者。</p>
+<p>​	西安古城墙下的后备箱市集，流动着后现代消费主义的诗学。手冲咖啡的香气与3D打印机的嗡鸣交织，汉服少女的团扇轻拂过无人机操作屏。这些看似违和的拼贴，实则是本雅明”辩证意象”的当代显形——在商品拜物教的废墟上，青年文化正进行着本真性的考古发掘。</p>
+<p>​	郑州”7·20”暴雨中的”救命文档”，意外揭示了数字原住民的时代精神。这个由95后创建的在线协作表格，在24小时内迭代出487个版本，拯救了无数生命。当技术从异化工具转变为救赎媒介，齐泽克预言的”意识形态崇高客体”获得了革命性反转——云端的比特洪流中，闪耀着共产主义幽灵的当代形态。</p>
+<p>​	在这个加速主义与末日情结并置的时代，中国青年正在发明新的生存语法。他们不是垮掉的一代，而是清醒的漫游者；不是犬儒主义的俘虏，而是辩证法的魔术师。当存在主义危机转化为创造性能量，当原子化个体重组为数字共产主义细胞，这场静默的革命终将在现代性废墟上绽放出异样的花朵。或许正如阿多诺所说，在错误的生活中不存在正确的生活——但总有舞者能在铁屋的阴影里，踩出自由的节拍。</p>
+]]></content>
+      <categories>
+        <category>杂谈</category>
+      </categories>
+  </entry>
+  <entry>
     <title>如果人生是一座牢笼，别把自己也弄丢了</title>
     <url>/2026/12/01/%E5%A6%82%E6%9E%9C%E4%BA%BA%E7%94%9F%E6%98%AF%E4%B8%80%E5%BA%A7%E7%89%A2%E7%AC%BC%EF%BC%8C%E5%88%AB%E6%8A%8A%E8%87%AA%E5%B7%B1%E4%B9%9F%E5%BC%84%E4%B8%A2%E4%BA%86/</url>
     <content><![CDATA[<style>
@@ -1983,26 +2003,6 @@ flowchart LR
 <p>也许人的一生确实很难摆脱所有束缚。我们生在具体的家庭里，生活在具体的时代里，有能力的边界，也有不舍得放下的人。自由很少是一扇推开后就再无烦恼的门，更多时候，它藏在一次次不那么轻易交出去的决定里：这件事我愿不愿意，这个代价我承不承受得起，这样的生活再过几年，我是否还能认得出自己。答案未必总让人满意，但还能认真问一问，就意味着我们没有完全放弃对生活的判断。</p>
 <p>想到最后，我最害怕的，是多年以后终于完成了别人眼中那些重要的事，却已经说不出自己喜欢什么，也记不起上一次由衷地高兴是什么时候。我希望自己能担得起该担的责任，也能在忙碌中察觉自己的疲惫；能认真爱身边的人，也给自己的愿望留一点位置。有些束缚一时挣不开，有些事情终究做不到，但我不想连自己的感受也一并放弃。如果人生真是一座牢笼，我最想守住的，就是里面那个仍然有感觉、有愿望，还愿意好好活着的自己。</p>
 </div>
-]]></content>
-      <categories>
-        <category>杂谈</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>在废墟上跳舞：论当代青年的生存美学革命</title>
-    <url>/2025/01/07/%E5%9C%A8%E5%BA%9F%E5%A2%9F%E4%B8%8A%E8%B7%B3%E8%88%9E%EF%BC%9A%E8%AE%BA%E5%BD%93%E4%BB%A3%E9%9D%92%E5%B9%B4%E7%9A%84%E7%94%9F%E5%AD%98%E7%BE%8E%E5%AD%A6%E9%9D%A9%E5%91%BD/</url>
-    <content><![CDATA[<p>​	在深圳某科技园区的格子间里，25岁的程序员李明在完成当天第12次代码提交后，平静地关闭了价值两万元的顶配笔记本电脑。这个动作的仪式感不亚于中世纪修士合上羊皮经卷——前者结束的是对数字世界的虔诚侍奉，后者终止的是对神圣彼岸的永恒追求。当996工作制的机械循环成为新时代的苦修，当婚恋市场的估值体系异化为情感交易所的K线图，中国Z世代正在用”躺平”构建抵抗异化的精神堡垒，以”单身”书写拒绝被规训的生命宣言。这不是颓废的溃败，而是一场静默的革命，是后现代语境下青年群体对生命政治最深刻的哲学回应。</p>
-<h3 id="一、规训社会的全景敞视与自我放逐"><a href="#一、规训社会的全景敞视与自我放逐" class="headerlink" title="一、规训社会的全景敞视与自我放逐"></a>一、规训社会的全景敞视与自我放逐</h3><p>​	福柯笔下的”全景敞视监狱”在数字时代获得了终极进化形态。算法推荐系统比任何狱卒都更精于心理操控，社交媒体的点赞机制重构了人的奖赏回路，绩效社会的KPI体系将存在价值量化为Excel表格里的数字。上海某高校调查显示，93%的大学生手机日均使用时间超过8小时，其中67%承认会因未及时回复消息产生焦虑。这种自我规训的完成度，甚至超越了边沁圆形监狱设计者的想象。</p>
-<p>​	当北京五道口的创业咖啡馆里仍在上演”三年上市”的资本神话时，城中村的出租屋里正滋长着新型生活哲学。广州”三和大神”现象绝非简单的堕落叙事，那些日结工资、网吧过夜的青年，用身体实践解构着”勤劳致富”的资本主义伦理。就像本雅明在《历史哲学论纲》中描绘的”新天使”，他们背对未来进步的风暴，凝视着堆积如山的现代性废墟。</p>
-<p>​	深圳”数字游民”社群的出现，标志着抵抗形式从消极逃避转向主动建构。这些精通Python和区块链技术的年轻人，拒绝成为科技巨头的人肉电池，转而用去中心化工具搭建分布式协作网络。他们在GitHub上开源自己的人生代码，用DAO（去中心化自治组织）重构劳动伦理，将马克思的”自由人联合体”构想写入智能合约。</p>
-<h3 id="二、亲密关系的祛魅与孤独美学"><a href="#二、亲密关系的祛魅与孤独美学" class="headerlink" title="二、亲密关系的祛魅与孤独美学"></a>二、亲密关系的祛魅与孤独美学</h3><p><a href="/images/posts/youth-life/shanghai-marriage-market.jpg"><img src="/images/posts/youth-life/shanghai-marriage-market.jpg" alt="上海人民公园相亲角的纪实场景" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p>​	上海人民公园相亲角的价目表，量化着从学区房到生肖属相的婚恋估值体系。当情感被异化为资产负债表上的待合并项目，年轻人开始用”母胎solo”的黑色幽默解构婚恋市场的荒谬。北京某985高校调查显示，68%的95后认为”婚姻不是人生必选项”，这个数字较十年前翻了三倍。这不是爱的消亡，而是对情感商品化的集体罢工。</p>
-<p>​	日本”无缘社会”的预言在中国显影为新型社交图谱。重庆的剧本杀门店里，陌生人通过角色扮演建构临时亲密关系；B站的弹幕池中，孤独的个体用段子代码完成情感共振。这些瞬息即逝的联结，恰似德里达笔下的”延异”游戏——在能指链的滑动中，我们获得的不是稳定的意义，而是在场与缺席的永恒嬉戏。</p>
-<p>​	广州城中村的”一人食”餐厅里，年轻食客们用食物语系重构存在仪式。从《孤独的美食家》到《小森林》，独处美学正在解构”团圆饭”的集体主义叙事。这种对孤独的审美化处理，暗合海德格尔”向死而生”的存在主义哲思——在彻底个体化的生存境遇中，每个灵魂都是自我宇宙的立法者。</p>
-<h3 id="三、意义重构的星丛与游牧主体"><a href="#三、意义重构的星丛与游牧主体" class="headerlink" title="三、意义重构的星丛与游牧主体"></a>三、意义重构的星丛与游牧主体</h3><p>​	当海淀家长还在为”鸡娃”策略争论不休时，大理的数字游民社区正上演着教育革命。区块链技术支持的”分布式大学”里，知识以NFT形式确权，慕课（MOOC）系统演化成DAO治理的学习共同体。这些逃离”内卷”的青年，用Web3.0技术将福柯的”自我技术”推向新维度。他们不再是规训社会的产物，而是成为自己存在的创作者。</p>
-<p>​	西安古城墙下的后备箱市集，流动着后现代消费主义的诗学。手冲咖啡的香气与3D打印机的嗡鸣交织，汉服少女的团扇轻拂过无人机操作屏。这些看似违和的拼贴，实则是本雅明”辩证意象”的当代显形——在商品拜物教的废墟上，青年文化正进行着本真性的考古发掘。</p>
-<p>​	郑州”7·20”暴雨中的”救命文档”，意外揭示了数字原住民的时代精神。这个由95后创建的在线协作表格，在24小时内迭代出487个版本，拯救了无数生命。当技术从异化工具转变为救赎媒介，齐泽克预言的”意识形态崇高客体”获得了革命性反转——云端的比特洪流中，闪耀着共产主义幽灵的当代形态。</p>
-<p>​	在这个加速主义与末日情结并置的时代，中国青年正在发明新的生存语法。他们不是垮掉的一代，而是清醒的漫游者；不是犬儒主义的俘虏，而是辩证法的魔术师。当存在主义危机转化为创造性能量，当原子化个体重组为数字共产主义细胞，这场静默的革命终将在现代性废墟上绽放出异样的花朵。或许正如阿多诺所说，在错误的生活中不存在正确的生活——但总有舞者能在铁屋的阴影里，踩出自由的节拍。</p>
 ]]></content>
       <categories>
         <category>杂谈</category>
@@ -2664,6 +2664,40 @@ flowchart LR
       </tags>
   </entry>
   <entry>
+    <title>拜登退选：哈里斯接任，2024年总统大选的新格局</title>
+    <url>/2024/07/23/%E6%8B%9C%E7%99%BB%E9%80%80%E9%80%89%EF%BC%9A%E5%93%88%E9%87%8C%E6%96%AF%E6%8E%A5%E4%BB%BB%EF%BC%8C2024%E5%B9%B4%E6%80%BB%E7%BB%9F%E5%A4%A7%E9%80%89%E7%9A%84%E6%96%B0%E6%A0%BC%E5%B1%80/</url>
+    <content><![CDATA[<p>​	</p>
+<p>​	当地时间7月21日下午，美国总统拜登宣布，他不再谋求连任，并全力支持副总统哈里斯作为民主党总统候选人，参与2024年总统角逐。22日，哈里斯发表声明称，已获得足够支持成为民主党总统候选人。</p>
+<p>​	拜登“主动请辞”，让民主党总算松了口气。然而，临阵换帅怎么说也是兵家大忌。相比拜登，副总统哈里斯尽管有年龄、性别及少数族裔等诸多“优势”加持，但想在未来短短几个月内扭转颓势，给民主党带来好运，恐怕是“不可能完成的任务”。</p>
+<p><a href="/images/posts/us-election-2024/biden-harris-july2024.jpg"><img src="/images/posts/us-election-2024/biden-harris-july2024.jpg" alt="2024 年 7 月 4 日的乔·拜登与卡玛拉·哈里斯" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>临危受命，哈里斯手里有几张牌？</strong></p>
+<p>​	被推上风口浪尖的副总统哈里斯，在拜登宣布支持提名她作为党内总统候选人的第一时间，表达了对拜登的感谢之情，希望自己能够“赢得党内总统候选人的提名”，尽一切努力击败共和党总统候选人特朗普。</p>
+<p>​	临危受命的哈里斯，手里到底握有几张牌？</p>
+<p>​	首先，哈里斯的年龄优势。1964年出生的哈里斯，比拜登整整年轻了22岁，比特朗普年轻19岁，享有巨大的年龄优势。在拜登的年龄、健康状况和认知能力饱受质疑、成为特朗普竞选团队重要攻击把柄的情况下，选择年轻的哈里斯无疑是对特朗普竞选策略的釜底抽薪，让对手无法再将火力集中于民主党总统候选人的年龄和健康状况上。一个朝气蓬勃、充满活力的哈里斯将为民主党沉闷的竞选活动注入新鲜血液，相比之下，特朗普的年龄反而成了劣势和诟病对象。</p>
+<p>​	其次，哈里斯的女性身份。民调显示，特朗普在女性选民中的支持率一直低迷，远低于拜登在女性中的支持率。特朗普私生活的不检点和在堕胎问题上的首鼠两端立场，让很多女性选民对他望而却步。然而，拜登由于年龄、健康问题以及在堕胎问题上的不坚定立场，也无法激起女性选民、特别是年轻女性选民的热情。哈里斯在堕胎问题上“支持选择权”（支持女性有堕胎权利和自由）的坚定立场和对女性权利的坚强捍卫，无疑在情感上与女性、特别是年轻女性更能产生共鸣。特别是在面对特朗普时，哈里斯的女性身份和女权立场，更能赢得女性选民支持。</p>
+<p>​	再次，哈里斯的少数族裔身份。哈里斯的父母分别来自印度和牙买加，拥有亚裔和非裔双重少数族裔身份。这两大少数族裔身份的加持，相对于特朗普，哈里斯更能获得非裔和亚裔少数族裔的共情与共鸣。特朗普在对哈里斯进行“攻击”时，更可能投鼠忌器，担心一不小心被扣上种族主义的帽子。在拉美裔、非裔等少数族裔对拜登日益不满的节骨眼，作为少数族裔的哈里斯“出征”，或许能扭转不利于民主党的选情变化，逐步赢得少数族裔支持。</p>
+<p>​	最后，哈里斯担任检察官的经历。在进入华盛顿政坛以前，哈里斯长期在加州政治圈耕耘，先后在县检察官办公室和旧金山地方检察官办公室工作，并历任旧金山地区检察官和加州总检察长。长期担任检察官的经历，让哈里斯熟稔法律，思维敏捷，长于辩论，并善于抓住对手漏洞穷追猛打。哈里斯担任参议员期间，曾在司法部长塞申斯和联邦最高法院大法官卡瓦纳任命听证会上对其进行刨根问底式的“灵魂拷问”，给观众留下深刻印象。哈里斯的这些经历及雄辩口才，与拜登辩论时的卡壳、口吃和不知所云，将形成强烈反差，特朗普将遇到一个强劲的辩论对手。特别是，特朗普被定罪与哈里斯作为“检察官”的履历，如果进行辩论，很容易让人浮现起检察官“审判”犯人的画面。</p>
+<p><a href="/images/posts/us-election-2024/harris-portrait.jpg"><img src="/images/posts/us-election-2024/harris-portrait.jpg" alt="卡玛拉·哈里斯担任美国副总统时的官方肖像" loading="lazy" style="width:75%;max-width:440px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>哈里斯锁定党内提名已无悬念</strong></p>
+<p>​	哈里斯虽然得到拜登的全力支持，但是到目前为止，民主党内大佬、前总统奥巴马还没有明确表态。奥巴马在拜登退选后的一份声明中表示：“在接下来的几天里，我们将在未知的水域前行。但我非常有信心，我们党的领导人将能组织一个产生一位杰出候选人的过程。”显然，奥巴马对哈里斯并不满意。</p>
+<p>​	不过，好消息是，自拜登周日宣布退选后，民主党已经迅速集结在哈里斯周围，哈里斯也已获得了拜登的竞选资金，准备全力迎战特朗普。特别是没有在第一时间表态的民主党重量级人物——前议长佩洛西、参议院民主党领袖舒默和众议院民主党领袖杰弗里斯，已经在当地时间周一表态支持哈里斯。此外，所有民主党州长都已经表态支持哈里斯，密歇根州长惠特曼还自告奋勇担任哈里斯竞选团队的共同主席。</p>
+<p>​	鉴于民主党全国代表大会召开在即，留给民主党的时间已经不多了。特别是，俄亥俄州最早9月份就开始大选投票。根据该州法律，两党必须在8月7日前提交总统候选人名单。因此，民主党几乎没有时间就总统候选人进行内部详细讨论和公开角逐。果然，当地时间7月22日，哈里斯发表声明称已获得足够支持成为民主党总统候选人。</p>
+<p><strong>哈里斯能否挽回民主党颓势？</strong></p>
+<p>​	哈里斯锁定党内总统候选人提名几无悬念，但是能否扭转民主党选举颓势，将是一个巨大的问号。实际上，从目前情况看，这似乎是一个无法完成的任务。</p>
+<p>​	首先，临阵换帅是兵家大忌。在距民主党全国代表大会召开不到一个月，距大选投票不足4个月之际，通过“逼宫”方式，迫使现任总统和党内总统候选人退选，无异于一场不流血的“政变”。这至少说明：第一，民主党对赢得此次大选几乎失去了信心，否则也不会铤而走险，出此下策。第二，民主党担心的不仅仅是失去白宫，更担心可能失去国会参议院多数席位及两院的控制权。</p>
+<p>​	逼退现任总统候选人，还会留下诸多“后遗症”。一是影响民主党内部团结。拜登在宣布退选的前一天还坚持不会退选，退选时声称是出于党派利益和国家利益退选，并对奥巴马等“幕后主使”心怀怨愤。奥巴马在拜登退选后特意没有选择公开支持哈里斯，以及佩洛西、舒默等人姗姗来迟的支持，都凸显民主党内部在这一问题上的分歧与矛盾。二是留给哈里斯的时间不多。哈里斯尽管位居副总统，但普遍认为她不在拜登的决策核心圈。哈里斯仓促上位，在短时间内团结本党、凝聚共识，组建竞选团队，提出竞选纲领，迎战特朗普，扭转民主党颓势，可谓时间紧、任务重，困难重重。</p>
+<p>​	其次，哈里斯是“矮子里面拔将军”。哈里斯近四年的副总统履历，并没有成为她的政治加分项，相反可能是负资产。哈里斯担任副总统期间，几乎没有拿得出手、哪怕是一项让美国民众能够印象深刻的政绩。相反，在美国民众的记忆里，满是哈里斯在公开场合不合时宜的“傻笑”、面对边境非法移民激增时的手足无措以及副总统办公室内“宫斗”的丑闻。就像特朗普在竞选集会上嘲讽的，近四年时间里，拜登只让哈里斯专注一件事，即应对边境非法移民问题，但她却完全搞砸了，非法移民长驱直入，让美国边境形同虚设。拿着这张成绩单的哈里斯，能否成为特朗普的“克星”和民主党的“救星”，让人捏把汗。</p>
+<p>​	最后，特朗普风头正健。至少自去年底以来，无论是全国性民调，还是在6-7个关键摇摆州的民调，特朗普都稳定领先拜登。特别是今年4月以来美国大学校园抗议运动、6月27日拜登与特朗普的首场大选电视辩论以及7月13日特朗普在竞选中的遇刺事件，更是进一步拖累了拜登的人气，让民主党忧心如焚。特朗普遇刺后的诸多民调显示，人们对特朗普的正面印象有了较大幅度提升。据美国广播公司新闻和益普索的民调，在未遂暗杀和共和党全国代表大会之后，特朗普的支持率稳步上升，达到40%，创下了该机构四年来民意调查的最高支持率，而大多数美国人则希望总统拜登退出竞选。很多美国政治评论家甚至认为，特朗普在竞选中遇袭，已经将特朗普变成了一种政治符号，完成了对他选举的“加冕仪式”。尽管有些夸张，但特朗普遇袭及遇袭后特朗普在特勤人员簇拥下高举拳头、高呼“战斗”的“定型照”，无疑是今年大选最具冲击力的画面。</p>
+<p>​	哈里斯要挽回民主党选情颓势，可能难于上青天。但是，这并不意味着哈里斯就无计可施。如果哈里斯将矛头对准特朗普的人品、集中于特朗普的道德瑕疵，聚焦特朗普对美国选举制度和法治的践踏与不尊重，强调特朗普代表了富人和大公司的利益，把大选再次变成对特朗普的“公投”，或许还能给特朗普竞选造成一定干扰，给民主党赢得一些喘息空间。</p>
+]]></content>
+      <categories>
+        <category>杂谈</category>
+      </categories>
+      <tags>
+        <tag>时政</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>提升效率与稳定性:深入掌握conda环境与包管理</title>
     <url>/2024/08/11/%E6%8F%90%E5%8D%87%E6%95%88%E7%8E%87%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%EF%BC%9A%E6%B7%B1%E5%85%A5%E6%8E%8C%E6%8F%A1conda%E7%8E%AF%E5%A2%83%E4%B8%8E%E5%8C%85%E7%AE%A1%E7%90%86/</url>
     <content><![CDATA[<p><a href="/images/posts/conda/conda-logo.svg"><img src="/images/posts/conda/conda-logo.svg" alt="Conda 官方标志" loading="lazy" style="width:75%;max-width:420px;height:auto;display:block;margin:1.5em auto;"></a></p>
@@ -2707,37 +2741,25 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>拜登退选：哈里斯接任，2024年总统大选的新格局</title>
-    <url>/2024/07/23/%E6%8B%9C%E7%99%BB%E9%80%80%E9%80%89%EF%BC%9A%E5%93%88%E9%87%8C%E6%96%AF%E6%8E%A5%E4%BB%BB%EF%BC%8C2024%E5%B9%B4%E6%80%BB%E7%BB%9F%E5%A4%A7%E9%80%89%E7%9A%84%E6%96%B0%E6%A0%BC%E5%B1%80/</url>
-    <content><![CDATA[<p>​	</p>
-<p>​	当地时间7月21日下午，美国总统拜登宣布，他不再谋求连任，并全力支持副总统哈里斯作为民主党总统候选人，参与2024年总统角逐。22日，哈里斯发表声明称，已获得足够支持成为民主党总统候选人。</p>
-<p>​	拜登“主动请辞”，让民主党总算松了口气。然而，临阵换帅怎么说也是兵家大忌。相比拜登，副总统哈里斯尽管有年龄、性别及少数族裔等诸多“优势”加持，但想在未来短短几个月内扭转颓势，给民主党带来好运，恐怕是“不可能完成的任务”。</p>
-<p><a href="/images/posts/us-election-2024/biden-harris-july2024.jpg"><img src="/images/posts/us-election-2024/biden-harris-july2024.jpg" alt="2024 年 7 月 4 日的乔·拜登与卡玛拉·哈里斯" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>临危受命，哈里斯手里有几张牌？</strong></p>
-<p>​	被推上风口浪尖的副总统哈里斯，在拜登宣布支持提名她作为党内总统候选人的第一时间，表达了对拜登的感谢之情，希望自己能够“赢得党内总统候选人的提名”，尽一切努力击败共和党总统候选人特朗普。</p>
-<p>​	临危受命的哈里斯，手里到底握有几张牌？</p>
-<p>​	首先，哈里斯的年龄优势。1964年出生的哈里斯，比拜登整整年轻了22岁，比特朗普年轻19岁，享有巨大的年龄优势。在拜登的年龄、健康状况和认知能力饱受质疑、成为特朗普竞选团队重要攻击把柄的情况下，选择年轻的哈里斯无疑是对特朗普竞选策略的釜底抽薪，让对手无法再将火力集中于民主党总统候选人的年龄和健康状况上。一个朝气蓬勃、充满活力的哈里斯将为民主党沉闷的竞选活动注入新鲜血液，相比之下，特朗普的年龄反而成了劣势和诟病对象。</p>
-<p>​	其次，哈里斯的女性身份。民调显示，特朗普在女性选民中的支持率一直低迷，远低于拜登在女性中的支持率。特朗普私生活的不检点和在堕胎问题上的首鼠两端立场，让很多女性选民对他望而却步。然而，拜登由于年龄、健康问题以及在堕胎问题上的不坚定立场，也无法激起女性选民、特别是年轻女性选民的热情。哈里斯在堕胎问题上“支持选择权”（支持女性有堕胎权利和自由）的坚定立场和对女性权利的坚强捍卫，无疑在情感上与女性、特别是年轻女性更能产生共鸣。特别是在面对特朗普时，哈里斯的女性身份和女权立场，更能赢得女性选民支持。</p>
-<p>​	再次，哈里斯的少数族裔身份。哈里斯的父母分别来自印度和牙买加，拥有亚裔和非裔双重少数族裔身份。这两大少数族裔身份的加持，相对于特朗普，哈里斯更能获得非裔和亚裔少数族裔的共情与共鸣。特朗普在对哈里斯进行“攻击”时，更可能投鼠忌器，担心一不小心被扣上种族主义的帽子。在拉美裔、非裔等少数族裔对拜登日益不满的节骨眼，作为少数族裔的哈里斯“出征”，或许能扭转不利于民主党的选情变化，逐步赢得少数族裔支持。</p>
-<p>​	最后，哈里斯担任检察官的经历。在进入华盛顿政坛以前，哈里斯长期在加州政治圈耕耘，先后在县检察官办公室和旧金山地方检察官办公室工作，并历任旧金山地区检察官和加州总检察长。长期担任检察官的经历，让哈里斯熟稔法律，思维敏捷，长于辩论，并善于抓住对手漏洞穷追猛打。哈里斯担任参议员期间，曾在司法部长塞申斯和联邦最高法院大法官卡瓦纳任命听证会上对其进行刨根问底式的“灵魂拷问”，给观众留下深刻印象。哈里斯的这些经历及雄辩口才，与拜登辩论时的卡壳、口吃和不知所云，将形成强烈反差，特朗普将遇到一个强劲的辩论对手。特别是，特朗普被定罪与哈里斯作为“检察官”的履历，如果进行辩论，很容易让人浮现起检察官“审判”犯人的画面。</p>
-<p><a href="/images/posts/us-election-2024/harris-portrait.jpg"><img src="/images/posts/us-election-2024/harris-portrait.jpg" alt="卡玛拉·哈里斯担任美国副总统时的官方肖像" loading="lazy" style="width:75%;max-width:440px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>哈里斯锁定党内提名已无悬念</strong></p>
-<p>​	哈里斯虽然得到拜登的全力支持，但是到目前为止，民主党内大佬、前总统奥巴马还没有明确表态。奥巴马在拜登退选后的一份声明中表示：“在接下来的几天里，我们将在未知的水域前行。但我非常有信心，我们党的领导人将能组织一个产生一位杰出候选人的过程。”显然，奥巴马对哈里斯并不满意。</p>
-<p>​	不过，好消息是，自拜登周日宣布退选后，民主党已经迅速集结在哈里斯周围，哈里斯也已获得了拜登的竞选资金，准备全力迎战特朗普。特别是没有在第一时间表态的民主党重量级人物——前议长佩洛西、参议院民主党领袖舒默和众议院民主党领袖杰弗里斯，已经在当地时间周一表态支持哈里斯。此外，所有民主党州长都已经表态支持哈里斯，密歇根州长惠特曼还自告奋勇担任哈里斯竞选团队的共同主席。</p>
-<p>​	鉴于民主党全国代表大会召开在即，留给民主党的时间已经不多了。特别是，俄亥俄州最早9月份就开始大选投票。根据该州法律，两党必须在8月7日前提交总统候选人名单。因此，民主党几乎没有时间就总统候选人进行内部详细讨论和公开角逐。果然，当地时间7月22日，哈里斯发表声明称已获得足够支持成为民主党总统候选人。</p>
-<p><strong>哈里斯能否挽回民主党颓势？</strong></p>
-<p>​	哈里斯锁定党内总统候选人提名几无悬念，但是能否扭转民主党选举颓势，将是一个巨大的问号。实际上，从目前情况看，这似乎是一个无法完成的任务。</p>
-<p>​	首先，临阵换帅是兵家大忌。在距民主党全国代表大会召开不到一个月，距大选投票不足4个月之际，通过“逼宫”方式，迫使现任总统和党内总统候选人退选，无异于一场不流血的“政变”。这至少说明：第一，民主党对赢得此次大选几乎失去了信心，否则也不会铤而走险，出此下策。第二，民主党担心的不仅仅是失去白宫，更担心可能失去国会参议院多数席位及两院的控制权。</p>
-<p>​	逼退现任总统候选人，还会留下诸多“后遗症”。一是影响民主党内部团结。拜登在宣布退选的前一天还坚持不会退选，退选时声称是出于党派利益和国家利益退选，并对奥巴马等“幕后主使”心怀怨愤。奥巴马在拜登退选后特意没有选择公开支持哈里斯，以及佩洛西、舒默等人姗姗来迟的支持，都凸显民主党内部在这一问题上的分歧与矛盾。二是留给哈里斯的时间不多。哈里斯尽管位居副总统，但普遍认为她不在拜登的决策核心圈。哈里斯仓促上位，在短时间内团结本党、凝聚共识，组建竞选团队，提出竞选纲领，迎战特朗普，扭转民主党颓势，可谓时间紧、任务重，困难重重。</p>
-<p>​	其次，哈里斯是“矮子里面拔将军”。哈里斯近四年的副总统履历，并没有成为她的政治加分项，相反可能是负资产。哈里斯担任副总统期间，几乎没有拿得出手、哪怕是一项让美国民众能够印象深刻的政绩。相反，在美国民众的记忆里，满是哈里斯在公开场合不合时宜的“傻笑”、面对边境非法移民激增时的手足无措以及副总统办公室内“宫斗”的丑闻。就像特朗普在竞选集会上嘲讽的，近四年时间里，拜登只让哈里斯专注一件事，即应对边境非法移民问题，但她却完全搞砸了，非法移民长驱直入，让美国边境形同虚设。拿着这张成绩单的哈里斯，能否成为特朗普的“克星”和民主党的“救星”，让人捏把汗。</p>
-<p>​	最后，特朗普风头正健。至少自去年底以来，无论是全国性民调，还是在6-7个关键摇摆州的民调，特朗普都稳定领先拜登。特别是今年4月以来美国大学校园抗议运动、6月27日拜登与特朗普的首场大选电视辩论以及7月13日特朗普在竞选中的遇刺事件，更是进一步拖累了拜登的人气，让民主党忧心如焚。特朗普遇刺后的诸多民调显示，人们对特朗普的正面印象有了较大幅度提升。据美国广播公司新闻和益普索的民调，在未遂暗杀和共和党全国代表大会之后，特朗普的支持率稳步上升，达到40%，创下了该机构四年来民意调查的最高支持率，而大多数美国人则希望总统拜登退出竞选。很多美国政治评论家甚至认为，特朗普在竞选中遇袭，已经将特朗普变成了一种政治符号，完成了对他选举的“加冕仪式”。尽管有些夸张，但特朗普遇袭及遇袭后特朗普在特勤人员簇拥下高举拳头、高呼“战斗”的“定型照”，无疑是今年大选最具冲击力的画面。</p>
-<p>​	哈里斯要挽回民主党选情颓势，可能难于上青天。但是，这并不意味着哈里斯就无计可施。如果哈里斯将矛头对准特朗普的人品、集中于特朗普的道德瑕疵，聚焦特朗普对美国选举制度和法治的践踏与不尊重，强调特朗普代表了富人和大公司的利益，把大选再次变成对特朗普的“公投”，或许还能给特朗普竞选造成一定干扰，给民主党赢得一些喘息空间。</p>
+    <title>搜索引擎搜索技巧</title>
+    <url>/2024/07/23/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E6%90%9C%E7%B4%A2%E6%8A%80%E5%B7%A7/</url>
+    <content><![CDATA[<p><a href="/images/posts/search-tips/google-search.png"><img src="/images/posts/search-tips/google-search.png" alt="Google 中文搜索实测：site 限定 Python 官方文档，并用双引号匹配内置函数关键词" loading="lazy" style="width:75%;max-width:1000px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<ol>
+<li>限定关键词：<code>&quot;搜索内容&quot;</code> <strong>保证关键词是连续出现</strong></li>
+<li>限定标题：<code>intitle:标题内容</code></li>
+<li>限定多个关键词：<code>allintitle:标题内容1 标题内容2</code></li>
+<li>限定内容关键词：<code>intext:内容关键词</code></li>
+<li>限定网址：<code>inurl:包含的url</code> 如包含cctv</li>
+<li>限定网址搜索来源：<code>site:具体的网址</code></li>
+<li>限定文件格式：<code>文件内容 filetype:文件格式</code> 如 毕业论文 filetype:pdf</li>
+</ol>
 ]]></content>
       <categories>
-        <category>杂谈</category>
+        <category>方法</category>
       </categories>
       <tags>
-        <tag>时政</tag>
+        <tag>工具</tag>
+        <tag>浏览器</tag>
       </tags>
   </entry>
   <entry>
@@ -2804,28 +2826,6 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>搜索引擎搜索技巧</title>
-    <url>/2024/07/23/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E6%90%9C%E7%B4%A2%E6%8A%80%E5%B7%A7/</url>
-    <content><![CDATA[<p><a href="/images/posts/search-tips/google-search.png"><img src="/images/posts/search-tips/google-search.png" alt="Google 中文搜索实测：site 限定 Python 官方文档，并用双引号匹配内置函数关键词" loading="lazy" style="width:75%;max-width:1000px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<ol>
-<li>限定关键词：<code>&quot;搜索内容&quot;</code> <strong>保证关键词是连续出现</strong></li>
-<li>限定标题：<code>intitle:标题内容</code></li>
-<li>限定多个关键词：<code>allintitle:标题内容1 标题内容2</code></li>
-<li>限定内容关键词：<code>intext:内容关键词</code></li>
-<li>限定网址：<code>inurl:包含的url</code> 如包含cctv</li>
-<li>限定网址搜索来源：<code>site:具体的网址</code></li>
-<li>限定文件格式：<code>文件内容 filetype:文件格式</code> 如 毕业论文 filetype:pdf</li>
-</ol>
-]]></content>
-      <categories>
-        <category>方法</category>
-      </categories>
-      <tags>
-        <tag>工具</tag>
-        <tag>浏览器</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>本地部署Llama3.1最强开源大模型！支持Windows、MacOS</title>
     <url>/2024/08/07/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2Llama3.1%E6%9C%80%E5%BC%BA%E5%BC%80%E6%BA%90%E5%A4%A7%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%94%AF%E6%8C%81Windows%E3%80%81MacOS/</url>
     <content><![CDATA[<p><a href="/images/posts/llama31/llama31-models.png"><img src="/images/posts/llama31/llama31-models.png" alt="Llama 3.1 官方模型系列介绍：8B、70B 与 405B" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
@@ -2853,67 +2853,6 @@ flowchart LR
       </categories>
       <tags>
         <tag>AI</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>自建Bitwarden密码管理器</title>
-    <url>/2026/02/11/%E8%87%AA%E5%BB%BABitwarden%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/</url>
-    <content><![CDATA[<p><strong>自建Bitwarden密码管理，推荐选择开源项目：<a href="https://github.com/dani-garcia/vaultwarden">Vaultwarden</a>，轻量级、开源且免费，适合个人用户和小团队使用，部署简单，资源占用少。对于大多数用户来说，足以满足密码管理需求。</strong></p>
-<p>部署非常简单，尤其是通过Docker，只需少量的配置就可以启动服务，安全稳定又可靠。而且 Bitwarden 大部分高级付费功能可以通过手动配置或第三方集成来免费实现。</p>
-<h2 id="安装教程："><a href="#安装教程：" class="headerlink" title="安装教程："></a>安装教程：</h2><h3 id="步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。"><a href="#步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。" class="headerlink" title="步骤 1：获取一台轻量级的VPS 【点击前往】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。"></a>步骤 1：获取一台轻量级的VPS 【<a href="https://www.vultr.com/?ref=7045490">点击前往</a>】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。</h3><p>SSH远程连接工具，可以选择开源的WindTerm 【<a href="https://github.com/kingToolbox/WindTerm">点击下载</a>】  </p>
-<h3 id="步骤-2-更新系统"><a href="#步骤-2-更新系统" class="headerlink" title="步骤 2: 更新系统"></a>步骤 2: 更新系统</h3><p>首先，更新你的系统以确保所有软件包都是最新的：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y</span><br></pre></td></tr></table></figure>
-
-<h3 id="步骤-3-安装-Docker-和-Docker-Compose"><a href="#步骤-3-安装-Docker-和-Docker-Compose" class="headerlink" title="步骤 3: 安装 Docker 和 Docker Compose"></a>步骤 3: 安装 Docker 和 Docker Compose</h3><p>Vaultwarden使用Docker来运行，因此我们需要安装Docker和Docker Compose。</p>
-<ol>
-<li>安装Docker 和 Docker Compose 命令：</li>
-</ol>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://get.docker.com  | bash &amp;&amp; <span class="built_in">sudo</span> curl -L <span class="string">&quot;https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-<span class="subst">$(uname  -s)</span>-<span class="subst">$(uname -m)</span>&quot;</span> -o /usr/local/bin/docker-compose &amp;&amp; <span class="built_in">sudo</span> <span class="built_in">chmod</span> +x /usr/local/bin/docker-compose &amp;&amp; docker-compose --version</span><br></pre></td></tr></table></figure>
-
-<p><strong>完成安装后：</strong></p>
-<p>Docker和Docker Compose就都安装好了，你可以通过以下命令验证安装：</p>
-<ul>
-<li><strong>Docker版本检查</strong>：<code>docker --version</code></li>
-<li><strong>Docker Compose版本检查</strong>：<code>docker-compose --version</code></li>
-</ul>
-<h3 id="步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口"><a href="#步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口" class="headerlink" title="步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口"></a>步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d --name vaultwarden -v /vw-data/:/data/ --restart unless-stopped -p 8080:80 -p 3012:3012 vaultwarden/server:latest</span><br></pre></td></tr></table></figure>
-
-<p>安装以后，就可以通过ip:8080 访问你的 Bitwarden密码管理面板，ip:3012 是你的 WebSocket 通信链接 ,但现在它是http协议，为了更安全，我们需要部署下HTTPS加密的访问协议。 我们可以通过Nginx Proxy Manager进行配置SSL和Nginx反代</p>
-<h3 id="步骤-4：一键安装-Nginx-Proxy-Manager"><a href="#步骤-4：一键安装-Nginx-Proxy-Manager" class="headerlink" title="步骤 4：一键安装 Nginx Proxy Manager"></a>步骤 4：一键安装 Nginx Proxy Manager</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name=npm \</span><br><span class="line">  -p 81:81 \</span><br><span class="line">  -p 443:443 \</span><br><span class="line">  -v /home/npm/data:/data \</span><br><span class="line">  -v /home/npm/letsencrypt:/etc/letsencrypt \</span><br><span class="line">  --restart=always \</span><br><span class="line">  jc21/nginx-proxy-manager:latest</span><br></pre></td></tr></table></figure>
-
-<p>安装成功后进入<strong>Nginx Proxy Manager 管理界面：<code>http://&lt;你的服务器IP&gt;:81</code></strong></p>
-<p>用户：<a href="mailto:&#97;&#100;&#x6d;&#105;&#110;&#x40;&#101;&#120;&#x61;&#109;&#x70;&#x6c;&#101;&#46;&#99;&#111;&#109;">&#97;&#100;&#x6d;&#105;&#110;&#x40;&#101;&#120;&#x61;&#109;&#x70;&#x6c;&#101;&#46;&#99;&#111;&#109;</a></p>
-<p>密码：admin</p>
-<p>登入后记得先修改密码！然后在里面绑定你自己的域名并安装SSL证书，都是可视化操作，非常简单，可以看零度的视频教程演示！记得开放下端口：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow 80/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 443/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 8080/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 3012/tcp</span><br></pre></td></tr></table></figure>
-
-<p><a href="/images/posts/bitwarden/web-vault.png"><img src="/images/posts/bitwarden/web-vault.png" alt="Bitwarden 官方 Web 密码库界面截图，展示保管库列表与登录条目" loading="lazy" style="width:75%;max-width:1162px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h3 id="步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件："><a href="#步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件：" class="headerlink" title="步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 Bitwarden 的官方客户端和浏览器插件："></a>步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 <strong>Bitwarden</strong> 的官方客户端和浏览器插件：</h3><h4 id="1-Bitwarden-桌面客户端"><a href="#1-Bitwarden-桌面客户端" class="headerlink" title="1. Bitwarden 桌面客户端"></a>1. <strong>Bitwarden 桌面客户端</strong></h4><ul>
-<li><strong>Windows</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a> </li>
-<li><strong>macOS</strong>: <a href="https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12&browser=macos">点击下载</a> </li>
-<li><strong>Linux</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a></li>
-</ul>
-<h4 id="2-Bitwarden-移动客户端"><a href="#2-Bitwarden-移动客户端" class="headerlink" title="2. Bitwarden 移动客户端"></a>2. <strong>Bitwarden 移动客户端</strong></h4><ul>
-<li><strong>iOS（App Store）</strong>: <a href="https://apps.apple.com/us/app/bitwarden-password-manager/id1137397744">点击下载</a> </li>
-<li><strong>Android（Google Play）</strong>: <a href="https://play.google.com/store/apps/details?id=com.x8bit.bitwarden&pli=1">点击下载</a></li>
-</ul>
-<h4 id="3-Bitwarden-浏览器插件"><a href="#3-Bitwarden-浏览器插件" class="headerlink" title="3. Bitwarden 浏览器插件"></a>3. <strong>Bitwarden 浏览器插件</strong></h4><ul>
-<li><strong>Chrome</strong>: <a href="https://chromewebstore.google.com/detail/bitwarden-%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/nngceckbapebfimnlniiiahkandclblb?browser=chrome">点击下载</a> </li>
-<li><strong>Firefox</strong>: <a href="https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/?browser=firefox">点击下载</a> </li>
-<li><strong>Microsoft Edge</strong>: <a href="https://microsoftedge.microsoft.com/addons/detail/bitwarden-free-password-ma/cnjalbhlkpghadgdpnddpjlldadblomo">点击下载</a> </li>
-<li><strong>其它浏览器</strong>: <a href="https://bitwarden.com/download/#downloads-web-browser">点击下载</a></li>
-</ul>
-<h4 id="4-Bitwarden-命令行工具-CLI"><a href="#4-Bitwarden-命令行工具-CLI" class="headerlink" title="4. Bitwarden 命令行工具 (CLI)"></a>4. <strong>Bitwarden 命令行工具 (CLI)</strong></h4><ul>
-<li><strong>CLI 下载</strong>: <a href="https://bitwarden.com/download/#downloads-command-line-interface">点击下载</a></li>
-</ul>
-<p>你可以根据你的设备和浏览器选择相应的版本下载并安装。所有这些链接均为官方提供的下载链接，确保软件的安全和可靠性。</p>
-]]></content>
-      <categories>
-        <category>软件</category>
-      </categories>
-      <tags>
-        <tag>Linux</tag>
-        <tag>Github</tag>
       </tags>
   </entry>
   <entry>
@@ -3983,35 +3922,6 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>虚拟局域网VLAN</title>
-    <url>/2024/10/13/%E8%99%9A%E6%8B%9F%E5%B1%80%E5%9F%9F%E7%BD%91VLAN/</url>
-    <content><![CDATA[<p>VLAN（Virtual Local Area Network，虚拟局域网）技术在现代网络中扮演着重要的角色，它提供了一种灵活的方式来划分网络，提高安全性和网络性能。以下是VLAN的一些优缺点：</p>
-<p><a href="/images/posts/vlan/vlan-network.png"><img src="/images/posts/vlan/vlan-network.png" alt="同一物理网络中划分多个逻辑 VLAN 的结构示意" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h3 id="VLAN的优点："><a href="#VLAN的优点：" class="headerlink" title="VLAN的优点："></a>VLAN的优点：</h3><ol>
-<li><strong>提高安全性</strong>：VLAN可以将网络划分为多个逻辑上的广播域，限制了不同VLAN间的直接通信，从而增强了网络的安全性。</li>
-<li><strong>减少广播流量</strong>：通过将大型的广播域划分为更小的部分，VLAN可以减少网络上的广播流量，提高网络效率。</li>
-<li><strong>网络管理更加灵活</strong>：VLAN允许网络管理员根据功能、部门或应用需求来组织网络，而不受物理位置的限制，使得网络管理更加灵活和高效。</li>
-<li><strong>成本节约</strong>：VLAN减少了对昂贵网络升级的需求，提高了现有带宽和上行链路的利用率，从而节约了成本。</li>
-<li><strong>提高网络性能</strong>：通过分割网络为多个逻辑工作组，VLAN可以减少网络上不必要的流量，提高网络性能。</li>
-<li><strong>灵活性和可扩展性</strong>：VLAN技术具有灵活性和可扩展性，方便网络维护和管理，适应网络规模和业务需求的变化。</li>
-</ol>
-<h3 id="VLAN的缺点："><a href="#VLAN的缺点：" class="headerlink" title="VLAN的缺点："></a>VLAN的缺点：</h3><ol>
-<li><strong>管理复杂性</strong>：VLAN需要进行复杂的设置和管理，网络管理员必须精确地配置VLAN，以确保正确地分割广播域、引导数据流量、保持跨网络的通信并确保安全性。</li>
-<li><strong>配置错误可能导致安全风险</strong>：如果VLAN配置不当，可能会引起安全隐患，例如未授权的设备可能会接入到VLAN中，导致网络安全泄漏。</li>
-<li><strong>数据包延迟</strong>：使用VLAN可能会增加数据包的处理时间，从而增加延迟，因为每个数据包必须经过交换机上的额外处理。</li>
-<li><strong>对设备要求较高</strong>：尤其是在动态VLAN的配置中，对网络设备的要求较高，可能需要更多的处理能力和内存来维护VLAN信息。</li>
-<li><strong>VLAN数量限制</strong>：在标准定义中VLAN的数量只有4096个，无法满足大型数据中心的租户间隔离需求。</li>
-</ol>
-<p>总的来说，VLAN技术在提高网络的安全性、灵活性和性能方面提供了显著的优势，但也带来了一定的管理复杂性和潜在的配置挑战。网络管理员需要仔细规划和配置VLAN，以确保网络的高效和安全运行。</p>
-]]></content>
-      <categories>
-        <category>杂谈</category>
-      </categories>
-      <tags>
-        <tag>计算机网络</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>详尽指南：在VMware中安装和配置Ubuntu</title>
     <url>/2024/08/02/%E8%AF%A6%E5%B0%BD%E6%8C%87%E5%8D%97%EF%BC%9A%E5%9C%A8VMware%E4%B8%AD%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AEUbuntu/</url>
     <content><![CDATA[<p><a href="/images/posts/vmware-ubuntu/ubuntu-logo.svg"><img src="/images/posts/vmware-ubuntu/ubuntu-logo.svg" alt="Ubuntu 标志" loading="lazy" style="width:75%;max-width:360px;height:auto;display:block;margin:1.5em auto;"></a></p>
@@ -4174,6 +4084,96 @@ flowchart LR
       </categories>
       <tags>
         <tag>Linux</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>虚拟局域网VLAN</title>
+    <url>/2024/10/13/%E8%99%9A%E6%8B%9F%E5%B1%80%E5%9F%9F%E7%BD%91VLAN/</url>
+    <content><![CDATA[<p>VLAN（Virtual Local Area Network，虚拟局域网）技术在现代网络中扮演着重要的角色，它提供了一种灵活的方式来划分网络，提高安全性和网络性能。以下是VLAN的一些优缺点：</p>
+<p><a href="/images/posts/vlan/vlan-network.png"><img src="/images/posts/vlan/vlan-network.png" alt="同一物理网络中划分多个逻辑 VLAN 的结构示意" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h3 id="VLAN的优点："><a href="#VLAN的优点：" class="headerlink" title="VLAN的优点："></a>VLAN的优点：</h3><ol>
+<li><strong>提高安全性</strong>：VLAN可以将网络划分为多个逻辑上的广播域，限制了不同VLAN间的直接通信，从而增强了网络的安全性。</li>
+<li><strong>减少广播流量</strong>：通过将大型的广播域划分为更小的部分，VLAN可以减少网络上的广播流量，提高网络效率。</li>
+<li><strong>网络管理更加灵活</strong>：VLAN允许网络管理员根据功能、部门或应用需求来组织网络，而不受物理位置的限制，使得网络管理更加灵活和高效。</li>
+<li><strong>成本节约</strong>：VLAN减少了对昂贵网络升级的需求，提高了现有带宽和上行链路的利用率，从而节约了成本。</li>
+<li><strong>提高网络性能</strong>：通过分割网络为多个逻辑工作组，VLAN可以减少网络上不必要的流量，提高网络性能。</li>
+<li><strong>灵活性和可扩展性</strong>：VLAN技术具有灵活性和可扩展性，方便网络维护和管理，适应网络规模和业务需求的变化。</li>
+</ol>
+<h3 id="VLAN的缺点："><a href="#VLAN的缺点：" class="headerlink" title="VLAN的缺点："></a>VLAN的缺点：</h3><ol>
+<li><strong>管理复杂性</strong>：VLAN需要进行复杂的设置和管理，网络管理员必须精确地配置VLAN，以确保正确地分割广播域、引导数据流量、保持跨网络的通信并确保安全性。</li>
+<li><strong>配置错误可能导致安全风险</strong>：如果VLAN配置不当，可能会引起安全隐患，例如未授权的设备可能会接入到VLAN中，导致网络安全泄漏。</li>
+<li><strong>数据包延迟</strong>：使用VLAN可能会增加数据包的处理时间，从而增加延迟，因为每个数据包必须经过交换机上的额外处理。</li>
+<li><strong>对设备要求较高</strong>：尤其是在动态VLAN的配置中，对网络设备的要求较高，可能需要更多的处理能力和内存来维护VLAN信息。</li>
+<li><strong>VLAN数量限制</strong>：在标准定义中VLAN的数量只有4096个，无法满足大型数据中心的租户间隔离需求。</li>
+</ol>
+<p>总的来说，VLAN技术在提高网络的安全性、灵活性和性能方面提供了显著的优势，但也带来了一定的管理复杂性和潜在的配置挑战。网络管理员需要仔细规划和配置VLAN，以确保网络的高效和安全运行。</p>
+]]></content>
+      <categories>
+        <category>杂谈</category>
+      </categories>
+      <tags>
+        <tag>计算机网络</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>自建Bitwarden密码管理器</title>
+    <url>/2026/02/11/%E8%87%AA%E5%BB%BABitwarden%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/</url>
+    <content><![CDATA[<p><strong>自建Bitwarden密码管理，推荐选择开源项目：<a href="https://github.com/dani-garcia/vaultwarden">Vaultwarden</a>，轻量级、开源且免费，适合个人用户和小团队使用，部署简单，资源占用少。对于大多数用户来说，足以满足密码管理需求。</strong></p>
+<p>部署非常简单，尤其是通过Docker，只需少量的配置就可以启动服务，安全稳定又可靠。而且 Bitwarden 大部分高级付费功能可以通过手动配置或第三方集成来免费实现。</p>
+<h2 id="安装教程："><a href="#安装教程：" class="headerlink" title="安装教程："></a>安装教程：</h2><h3 id="步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。"><a href="#步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。" class="headerlink" title="步骤 1：获取一台轻量级的VPS 【点击前往】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。"></a>步骤 1：获取一台轻量级的VPS 【<a href="https://www.vultr.com/?ref=7045490">点击前往</a>】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。</h3><p>SSH远程连接工具，可以选择开源的WindTerm 【<a href="https://github.com/kingToolbox/WindTerm">点击下载</a>】  </p>
+<h3 id="步骤-2-更新系统"><a href="#步骤-2-更新系统" class="headerlink" title="步骤 2: 更新系统"></a>步骤 2: 更新系统</h3><p>首先，更新你的系统以确保所有软件包都是最新的：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y</span><br></pre></td></tr></table></figure>
+
+<h3 id="步骤-3-安装-Docker-和-Docker-Compose"><a href="#步骤-3-安装-Docker-和-Docker-Compose" class="headerlink" title="步骤 3: 安装 Docker 和 Docker Compose"></a>步骤 3: 安装 Docker 和 Docker Compose</h3><p>Vaultwarden使用Docker来运行，因此我们需要安装Docker和Docker Compose。</p>
+<ol>
+<li>安装Docker 和 Docker Compose 命令：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://get.docker.com  | bash &amp;&amp; <span class="built_in">sudo</span> curl -L <span class="string">&quot;https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-<span class="subst">$(uname  -s)</span>-<span class="subst">$(uname -m)</span>&quot;</span> -o /usr/local/bin/docker-compose &amp;&amp; <span class="built_in">sudo</span> <span class="built_in">chmod</span> +x /usr/local/bin/docker-compose &amp;&amp; docker-compose --version</span><br></pre></td></tr></table></figure>
+
+<p><strong>完成安装后：</strong></p>
+<p>Docker和Docker Compose就都安装好了，你可以通过以下命令验证安装：</p>
+<ul>
+<li><strong>Docker版本检查</strong>：<code>docker --version</code></li>
+<li><strong>Docker Compose版本检查</strong>：<code>docker-compose --version</code></li>
+</ul>
+<h3 id="步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口"><a href="#步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口" class="headerlink" title="步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口"></a>步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d --name vaultwarden -v /vw-data/:/data/ --restart unless-stopped -p 8080:80 -p 3012:3012 vaultwarden/server:latest</span><br></pre></td></tr></table></figure>
+
+<p>安装以后，就可以通过ip:8080 访问你的 Bitwarden密码管理面板，ip:3012 是你的 WebSocket 通信链接 ,但现在它是http协议，为了更安全，我们需要部署下HTTPS加密的访问协议。 我们可以通过Nginx Proxy Manager进行配置SSL和Nginx反代</p>
+<h3 id="步骤-4：一键安装-Nginx-Proxy-Manager"><a href="#步骤-4：一键安装-Nginx-Proxy-Manager" class="headerlink" title="步骤 4：一键安装 Nginx Proxy Manager"></a>步骤 4：一键安装 Nginx Proxy Manager</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name=npm \</span><br><span class="line">  -p 81:81 \</span><br><span class="line">  -p 443:443 \</span><br><span class="line">  -v /home/npm/data:/data \</span><br><span class="line">  -v /home/npm/letsencrypt:/etc/letsencrypt \</span><br><span class="line">  --restart=always \</span><br><span class="line">  jc21/nginx-proxy-manager:latest</span><br></pre></td></tr></table></figure>
+
+<p>安装成功后进入<strong>Nginx Proxy Manager 管理界面：<code>http://&lt;你的服务器IP&gt;:81</code></strong></p>
+<p>用户：<a href="mailto:&#x61;&#x64;&#109;&#105;&#x6e;&#64;&#x65;&#120;&#97;&#109;&#x70;&#108;&#101;&#x2e;&#99;&#x6f;&#109;">&#x61;&#x64;&#109;&#105;&#x6e;&#64;&#x65;&#120;&#97;&#109;&#x70;&#108;&#101;&#x2e;&#99;&#x6f;&#109;</a></p>
+<p>密码：admin</p>
+<p>登入后记得先修改密码！然后在里面绑定你自己的域名并安装SSL证书，都是可视化操作，非常简单，可以看零度的视频教程演示！记得开放下端口：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow 80/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 443/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 8080/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 3012/tcp</span><br></pre></td></tr></table></figure>
+
+<p><a href="/images/posts/bitwarden/web-vault.png"><img src="/images/posts/bitwarden/web-vault.png" alt="Bitwarden 官方 Web 密码库界面截图，展示保管库列表与登录条目" loading="lazy" style="width:75%;max-width:1162px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h3 id="步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件："><a href="#步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件：" class="headerlink" title="步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 Bitwarden 的官方客户端和浏览器插件："></a>步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 <strong>Bitwarden</strong> 的官方客户端和浏览器插件：</h3><h4 id="1-Bitwarden-桌面客户端"><a href="#1-Bitwarden-桌面客户端" class="headerlink" title="1. Bitwarden 桌面客户端"></a>1. <strong>Bitwarden 桌面客户端</strong></h4><ul>
+<li><strong>Windows</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a> </li>
+<li><strong>macOS</strong>: <a href="https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12&browser=macos">点击下载</a> </li>
+<li><strong>Linux</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a></li>
+</ul>
+<h4 id="2-Bitwarden-移动客户端"><a href="#2-Bitwarden-移动客户端" class="headerlink" title="2. Bitwarden 移动客户端"></a>2. <strong>Bitwarden 移动客户端</strong></h4><ul>
+<li><strong>iOS（App Store）</strong>: <a href="https://apps.apple.com/us/app/bitwarden-password-manager/id1137397744">点击下载</a> </li>
+<li><strong>Android（Google Play）</strong>: <a href="https://play.google.com/store/apps/details?id=com.x8bit.bitwarden&pli=1">点击下载</a></li>
+</ul>
+<h4 id="3-Bitwarden-浏览器插件"><a href="#3-Bitwarden-浏览器插件" class="headerlink" title="3. Bitwarden 浏览器插件"></a>3. <strong>Bitwarden 浏览器插件</strong></h4><ul>
+<li><strong>Chrome</strong>: <a href="https://chromewebstore.google.com/detail/bitwarden-%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/nngceckbapebfimnlniiiahkandclblb?browser=chrome">点击下载</a> </li>
+<li><strong>Firefox</strong>: <a href="https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/?browser=firefox">点击下载</a> </li>
+<li><strong>Microsoft Edge</strong>: <a href="https://microsoftedge.microsoft.com/addons/detail/bitwarden-free-password-ma/cnjalbhlkpghadgdpnddpjlldadblomo">点击下载</a> </li>
+<li><strong>其它浏览器</strong>: <a href="https://bitwarden.com/download/#downloads-web-browser">点击下载</a></li>
+</ul>
+<h4 id="4-Bitwarden-命令行工具-CLI"><a href="#4-Bitwarden-命令行工具-CLI" class="headerlink" title="4. Bitwarden 命令行工具 (CLI)"></a>4. <strong>Bitwarden 命令行工具 (CLI)</strong></h4><ul>
+<li><strong>CLI 下载</strong>: <a href="https://bitwarden.com/download/#downloads-command-line-interface">点击下载</a></li>
+</ul>
+<p>你可以根据你的设备和浏览器选择相应的版本下载并安装。所有这些链接均为官方提供的下载链接，确保软件的安全和可靠性。</p>
+]]></content>
+      <categories>
+        <category>软件</category>
+      </categories>
+      <tags>
+        <tag>Linux</tag>
+        <tag>Github</tag>
       </tags>
   </entry>
   <entry>
