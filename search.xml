@@ -57,24 +57,6 @@
       </tags>
   </entry>
   <entry>
-    <title>IDM直装注册版（完美，不反弹！）</title>
-    <url>/2024/07/26/IDM%E7%9B%B4%E8%A3%85%E6%B3%A8%E5%86%8C%E7%89%88%EF%BC%88%E5%AE%8C%E7%BE%8E%EF%BC%8C%E4%B8%8D%E5%8F%8D%E5%BC%B9%EF%BC%81%EF%BC%89/</url>
-    <content><![CDATA[<p><a href="/images/posts/idm/idm-box.png"><img src="/images/posts/idm/idm-box.png" alt="Internet Download Manager 官方软件包装图" loading="lazy" style="width:75%;max-width:200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>Internet Download Manager v6.38.15.2</strong></p>
-<p><strong>中文绿色特别版：【<a href="https://www.mediafire.com/file/lk9opo8bhcak3to/Inet.Download.Manager.v6.38.15.2.rar/file">点击下载</a>】</strong></p>
-<p><strong>一定要安装IDM的浏览器插件，才可以自动调用下载！</strong></p>
-<p><strong>浏览器插件：</strong>【<a href="https://chrome.google.com/webstore/detail/idm-integration-module/ngpampappnmepgilojfohadhhmbhlaek/related">进入安装</a>】</p>
-<p>再华丽的语言也无法表达IDM的牛C！</p>
-]]></content>
-      <categories>
-        <category>软件</category>
-      </categories>
-      <tags>
-        <tag>工具</tag>
-        <tag>浏览器</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>AI人的日常</title>
     <url>/2026/11/14/AI%E4%BA%BA%E7%9A%84%E6%97%A5%E5%B8%B8/</url>
     <content><![CDATA[<p><a href="/images/posts/ai-daily/indoor-group.jpg"><img src="/images/posts/ai-daily/indoor-group.jpg" alt="室内场景中的五位动漫角色合影" style="width:75%;height:auto;display:block;margin:0 auto;"></a></p>
@@ -116,247 +98,53 @@
       </tags>
   </entry>
   <entry>
-    <title>Git的使用(2026修订版)</title>
-    <url>/2026/10/13/Git%E7%9A%84%E4%BD%BF%E7%94%A8/</url>
-    <content><![CDATA[<p><a href="/images/posts/git/git-guide.png"><img src="/images/posts/git/git-guide.png" alt="Git 入门小课堂：初始化仓库、三区协作流程与分支合并" style="width:75%;height:auto;display:block;margin:0 auto;"></a></p>
-<h1 id="Git-与-GitHub"><a href="#Git-与-GitHub" class="headerlink" title="Git 与 GitHub"></a>Git 与 GitHub</h1><h2 id="Git-的起源"><a href="#Git-的起源" class="headerlink" title="Git 的起源"></a>Git 的起源</h2><h4 id="“自由主义-开源-教皇”-林纳斯·托瓦兹"><a href="#“自由主义-开源-教皇”-林纳斯·托瓦兹" class="headerlink" title="“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹"></a>“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹</h4><ul>
-<li>Linux</li>
-<li>Git</li>
-</ul>
-<h4 id="Git-是什么？"><a href="#Git-是什么？" class="headerlink" title="Git 是什么？"></a>Git 是什么？</h4><ul>
-<li>Git 是目前世界上最先进的<font color='red'>分布式</font>版本控制工具( 没有之一 )</li>
-</ul>
-<h2 id="Git-的使用"><a href="#Git-的使用" class="headerlink" title="Git 的使用"></a>Git 的使用</h2><h4 id="Git-的安装"><a href="#Git-的安装" class="headerlink" title="Git 的安装"></a>Git 的安装</h4><ul>
-<li><p>Windows git 下载地址 :</p>
-<ol>
-<li><a href="https://git-scm.com/download/win">Git - Downloading Package (git-scm.com)</a></li>
-<li>下载 -&gt; 默认选项安装</li>
-<li>桌面右键 点击 <code>Git Bash Here</code>  即可看到一个终端窗口</li>
-<li>在终端内输入 git –version 如果看到版本信息即安装成功</li>
-</ol>
-</li>
-<li><p>安装完成后，需要最后一步设置，在终端内输入(<font color='red'><strong>不要复制 英文输入法下手打</strong></font>)</p>
-<ol>
-<li><p><font color ='blue'><strong>git config –global user.name</strong></font>“<font color = 'red'><strong>Your Name</strong></font>“</p>
-</li>
-<li><p><font color= 'blue'><strong>git config –global user.email</strong></font>“<font color = 'red'><strong><a href="mailto:&#101;&#109;&#x61;&#105;&#108;&#x40;&#120;&#120;&#x78;&#46;&#x63;&#x6f;&#109;">&#101;&#109;&#x61;&#105;&#108;&#x40;&#120;&#120;&#x78;&#46;&#x63;&#x6f;&#109;</a></strong></font>“</p>
-<p> <strong>备注：</strong>以上二步的姓名和邮箱可以随意更改，建议使用自己的</p>
-</li>
-<li><p><font color='blue'><strong>git config user.name</strong></font> 用于查看配置的姓名</p>
-</li>
-<li><p><font color='blue'><strong>git config user.email</strong></font> 用于查看配置的邮箱</p>
-</li>
-<li><p>因为 Git 是分布式版本控制系统，所以每个机器必须配置：用户名和email地址</p>
-</li>
-</ol>
-</li>
-</ul>
-<h4 id="常用-Linux命令-部分"><a href="#常用-Linux命令-部分" class="headerlink" title="常用 Linux命令( 部分 )"></a>常用 Linux命令( 部分 )</h4><ul>
-<li>mkdir xxx 新建文件夹</li>
-<li>vi x.txt 新建&#x2F;编辑一个名为 x 的 txt 文件<ul>
-<li>输入 i 进入编辑模式</li>
-<li>Esc + : +wq    保存并退出</li>
-<li>Esc + : + q!     不保存退出</li>
-</ul>
-</li>
-<li>cd xxx 进入一个名为 xxx 的文件夹</li>
-<li>cd .. 返回上一级目录</li>
-<li>ls 列出当前文件夹所有的文件</li>
-<li>pwd 显示当前目录</li>
-<li>cat x.txt 显示 名为 x 的 txt 文件的内容</li>
-<li>clear 清屏( 需要注意 : cmd 控制台中 cls 为清屏  )</li>
-</ul>
-<h4 id="工作区-版本区-暂存区"><a href="#工作区-版本区-暂存区" class="headerlink" title="工作区+版本区+暂存区"></a>工作区+版本区+暂存区</h4><ul>
-<li>工作区 ( working Directory ) : 简单的理解 —— 你在电脑中能看到的目录</li>
-<li>暂存区 ( stage ) : 介于 工作区 和 版本区 中间，是工作区到版本区的必经之路</li>
-<li>版本库 ( Repository ) : 工作区有一个隐藏目录 .git ,这个文件夹不算工作区，而是 Git 的版本库<ul>
-<li>第一步 : git add   把文件添加进暂存区</li>
-<li>第二步 : git commit  把暂存区的所有内容提交到当前版本库</li>
-</ul>
-</li>
-</ul>
-<h4 id="创建版本库"><a href="#创建版本库" class="headerlink" title="创建版本库"></a>创建版本库</h4><ul>
-<li><p><font color='pink' ><strong>git init</strong> </font>命令 : 初始化版本库</p>
-<ul>
-<li>创建成功会提示 : <font color='yellowgreen'><strong>Initialized empty Git repository in C:&#x2F;Users&#x2F;31195&#x2F;Desktop&#x2F;xxx&#x2F;.git&#x2F;</strong></font></li>
-<li>目录上会多一个 .git 的文件夹( 没有显示的请打开 显示隐藏文件 )，这个文件夹是 Git 来跟踪管理版本库的，不要去修改&#x2F;删除里面的内容</li>
-</ul>
-</li>
-<li><p><font color = 'pink'><strong>git add x.xx</strong></font> 命令 : 添加指定文件到暂存区</p>
-<ul>
-<li>没有任何提示，代表提交成功( Linux的设计理念 )</li>
-<li>若未初始化，则会提示: <font color='red'><strong>fatal: not a git repository (or any of the parent directories): .git</strong></font></li>
-<li>失败则会提示 : <font color='red'><strong>fatal: pathspec ‘x.xx’ did not match any files</strong></font></li>
-<li>可能出现：<font color='red'><strong>warning: LF will be replaced by CRLF in xxxx</strong></font><ul>
-<li>原因 : Linux和Windows的换行符不一致导致</li>
-<li>解决方法 :执行 <font color='blue'><strong>git config –global core.autocrlf false</strong></font></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p>怎么查看文件有没有添加成功</p>
-<ul>
-<li><font color='blue'><strong>git status</strong></font><ul>
-<li>显示<font color='red'> 红色 </font>则未提交到暂存区</li>
-<li>显示<font color='green'> 绿色 </font>则已经提交到暂存区</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p><font color='pink'><strong>git commit -m ‘对本次提交的描述’</strong></font></p>
-<ul>
-<li><p>显示则代表 已经成功提交到版本库中</p>
-</li>
-<li><p>如果只输入<font color='red'><strong>git commit</strong></font>会出问题，这时需要 ESC + : + q! 退出即可</p>
-</li>
-</ul>
-</li>
-</ul>
-<h4 id="差异对比"><a href="#差异对比" class="headerlink" title="差异对比"></a>差异对比</h4><ul>
-<li><p><font color='pink'><strong>git diff</strong></font> : 比较暂存区和工作区</p>
-</li>
-<li><p><font color='pink'><strong>git diff –cached</strong></font> : 比较版本库与暂存区 </p>
-</li>
-<li><p><font color='pink'><strong>git diff master</strong></font> : 比较版本库和工作区</p>
-</li>
-</ul>
-<h4 id="日志-版本号"><a href="#日志-版本号" class="headerlink" title="日志 + 版本号"></a>日志 + 版本号</h4><ul>
-<li><p><font color='pink'><strong>git log</strong></font> : 显示从最近到最远的所有提交日志</p>
-</li>
-<li><p><font color='pink'><strong>git reflog</strong></font> : 显示每次提交 ( commit ) 的 commit id</p>
-</li>
-</ul>
-<h4 id="版本回退-版本穿梭-版本撤销"><a href="#版本回退-版本穿梭-版本撤销" class="headerlink" title="版本回退 + 版本穿梭 + 版本撤销"></a>版本回退 + 版本穿梭 + 版本撤销</h4><ul>
-<li><p><font color='pink'><strong>git reset –hard HEAD^</strong></font> 	版本回退( 回退一次提交 )</p>
-</li>
-<li><p><font color='pink'><strong>git reset –hard 版本号</strong></font>	回退到指定<font color='red'>版本号</font>的 commit id 版本</p>
-</li>
-<li><p><font color='pink'><strong>git reset HEAD</strong></font> 	用<code>版本库</code>中的文件去替换<code>暂存区</code>的全部文件</p>
-</li>
-<li><p><font color='pink'><strong>git checkout –x.xxx</strong></font>	用<code>暂存区的指定文件</code>去替换<code>工作区的指定文件</code>		<font color ='red'><strong>危险</strong></font></p>
-</li>
-<li><p><font color='pink'><strong>git checkout HEAD x.xxx</strong></font>	用<code>版本库中的文件</code>替换<code>暂存区</code>和<code>工作区</code>的文件		<font color ='red'><strong>危险</strong></font></p>
-</li>
-<li><p><font color='pink'><strong>git rm –cached x.xxx</strong></font>	从<code>暂存区</code>删除文件</p>
-</li>
-</ul>
-<h4 id="删除文件"><a href="#删除文件" class="headerlink" title="删除文件"></a>删除文件</h4><ul>
-<li><font color ='pink'><strong>git rm x.xxx</strong></font> 删除文件</li>
-<li><font color ='pink'><strong>git rm -r xxxx</strong></font> 删除文件夹</li>
-<li><strong>常见问题</strong></li>
-</ul>
-<h4 id="分支"><a href="#分支" class="headerlink" title="分支"></a>分支</h4><ul>
-<li><font color='pink'><strong>git checkout -b dev</strong></font> 		创建 dev 分支，并切换到 dev 分支</li>
-<li><font color='pink'><strong>git branch</strong></font> 		查看当前分支</li>
-<li><font color='pink'><strong>git checkout master</strong></font>		切换到主分支</li>
-<li><font color='pink'><strong>git merge dev</strong></font>		合并 dev 分支到当前分支</li>
-<li><font color='pink'><strong>git branch -d dev</strong></font>		删除指定分支</li>
-<li><font color='pink'><strong>git diff 分支1 分支2</strong></font>		显示出两个分支之间所有差异文件的详细差异</li>
-<li><font color='pink'><strong>git diff 分支1 分支2 –stat</strong></font>		显示出两个分支之间所有差异文件列表</li>
-<li><font color='pink'><strong>git diff 分支1 分支2 x.xxx</strong></font>		显示指定文件的详细差异</li>
-</ul>
-<h4 id="版本冲突"><a href="#版本冲突" class="headerlink" title="版本冲突"></a>版本冲突</h4><ul>
-<li>合并分支时，如果在<font color ='red'>同一个文件的同一个地方，都修改了或新增内容</font>会引起版本冲突</li>
-<li>解决版本冲突最好的办法是借助 Webstorm ( 或 VS Code ) 解决，简单且高效</li>
-</ul>
-<h2 id="GitHub"><a href="#GitHub" class="headerlink" title="GitHub"></a>GitHub</h2><h4 id="GitHub-是什么？"><a href="#GitHub-是什么？" class="headerlink" title="GitHub 是什么？"></a>GitHub 是什么？</h4><ul>
-<li>GitHub 是一个 Git 项目托管网站</li>
-</ul>
-<h4 id="GitHub-能做什么？"><a href="#GitHub-能做什么？" class="headerlink" title="GitHub 能做什么？"></a>GitHub 能做什么？</h4><ul>
-<li><p>能够分享你的代码或其他开发人员配合一起开发</p>
-</li>
-<li><p>GitHub 是一个基于 Git 的代码托管平台，Git 并不像 SVN 那样有一个中心服务器。目前我们使用到的 Git 命令都是在本地执行，需要将数据放到一台其他开发人员能够连接的服务器上</p>
-</li>
-</ul>
-<h4 id="GitHub-远程仓库的使用"><a href="#GitHub-远程仓库的使用" class="headerlink" title="GitHub 远程仓库的使用"></a>GitHub 远程仓库的使用</h4><h6 id="关联-本地有仓库，要和远程仓库做关联"><a href="#关联-本地有仓库，要和远程仓库做关联" class="headerlink" title="关联 : 本地有仓库，要和远程仓库做关联"></a>关联 : 本地有仓库，要和远程仓库做关联</h6><ul>
-<li><font color ='pink'><strong>git init</strong></font>	</li>
-<li><font color ='pink'>**git add ***</font></li>
-<li><font color ='pink'><strong>git commit -m ‘this is NO.1 commit’</strong></font></li>
-<li><font color ='pink'><strong>在 GitHub 上创建一个远程仓库</strong></font></li>
-<li><font color ='purple'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt;</strong></font></li>
-</ul>
-<h6 id="推送-本地有仓库有内容，要推送给远程库"><a href="#推送-本地有仓库有内容，要推送给远程库" class="headerlink" title="推送 : 本地有仓库有内容，要推送给远程库"></a>推送 : 本地有仓库有内容，要推送给远程库</h6><ul>
-<li><font color ='pink'><strong>git push -u origin master</strong></font></li>
-<li>第一次推送的时候 需要加上 -u 参数，Git 不但会把本地的 master 分支内容推送到远程新的 master 分支，还会把本地 master 分支和远程的 master 分支关联起来，在以后推送时可以简化命令 <font color='pink'><strong>git push origin master</strong></font></li>
-<li><strong>备注</strong> :  正常情况下，成功推送一次后，电脑会记住相关信息。下次推送时不会再提示输入。若电脑不能自动记住相关信息，需要执行命令 : <font color='blue'><strong>git config –global credential.helper store</strong></font></li>
-</ul>
-<h6 id="拉取-本地仓库有内容，获取远程库的新内容"><a href="#拉取-本地仓库有内容，获取远程库的新内容" class="headerlink" title="拉取 : 本地仓库有内容，获取远程库的新内容"></a>拉取 : 本地仓库有内容，获取远程库的新内容</h6><ul>
-<li><font color='pink'><strong>git pull origin master</strong></font>		将远程仓库的 master 分支上的代码版本复制&#x2F;合并到本地 master 分支上</li>
-<li><font color='pink'><strong>git fetch origin master:tmp</strong></font>		新建一个tmp分支，将远程仓库的 master 分支上代码版本复制到本地 tmp 分支上，不会自动合并</li>
-</ul>
-<h6 id="克隆-本地无仓库，要获取一个完整的远程库"><a href="#克隆-本地无仓库，要获取一个完整的远程库" class="headerlink" title="克隆 : 本地无仓库，要获取一个完整的远程库"></a>克隆 : 本地无仓库，要获取一个完整的远程库</h6><ul>
-<li><p><font color ='pink'><strong>git clone 远程仓库地址</strong></font></p>
-</li>
-<li><p><strong>备注：</strong>只在第一次获取远程库时，才需要克隆</p>
-</li>
-</ul>
-<h1 id="Git-常用命令总结"><a href="#Git-常用命令总结" class="headerlink" title="Git 常用命令总结"></a>Git 常用命令总结</h1><ul>
-<li><p><strong>mkdir XXX		创建一个空目录  XXX指目录名</strong>		</p>
-</li>
-<li><p><strong>pwd		显示当前目录的路径</strong></p>
-</li>
-<li><p><strong>cat xxx		查看xxx文件内容</strong></p>
-</li>
-<li><p><font color='red'><strong>git init		把当前的目录变成可以管理的 git 仓库，生成隐藏的.git 文件夹</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git add xxx		把xxx文件添加到暂存区</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git commit -m ‘xxx’		提交文件 -m后面是注释 必须写</strong></font></p>
-</li>
-<li><p><strong>git status		查看仓库状态</strong></p>
-</li>
-<li><p><strong>git log		查看提交历史记录</strong></p>
-</li>
-<li><p><strong>git reset –hard HEAD^		往上回退一个版本</strong></p>
-</li>
-<li><p><strong>git reflog		查看提交历史记录的版本号id</strong></p>
-</li>
-<li><p><strong>git checkout –xxx		把xxx文件在工作区的修改全部撤销</strong></p>
-</li>
-<li><p><strong>git rm xxx		删除xxx文件</strong></p>
-</li>
-<li><p><font color='red'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt; 		关联一个远程库</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git push -u ( 第一次加上 -u ，以后不用 ) origin master		把当前master分支推送到远程库</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git clone 远程仓库地址		从远程库克隆</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git checkout -b dev		创建dev分支，并切换到dev分支</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git branch		查看当前所有的分支</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git checkout master		切换回master分支</strong></font></p>
-</li>
-<li><p><font color='red'><strong>git merge dev		在当前分支合并dev分支</strong></font></p>
-</li>
-<li><p><strong>git branch -d dev		删除dev分支</strong></p>
-</li>
-<li><p><font color='red'><strong>git branch xxx		创建分支xxx</strong></font></p>
-</li>
-<li><p><strong>git remote		查看远程库信息</strong></p>
-</li>
-<li><p><strong>git remote -v		查看远程库的详细信息</strong></p>
-</li>
-<li><p><font color='red'><strong>git pull origin master		将远程库的更新拉取到本地并自动合并</strong></font></p>
-</li>
-</ul>
-<h1 id="提交代码的规范"><a href="#提交代码的规范" class="headerlink" title="提交代码的规范"></a>提交代码的规范</h1><ul>
-<li><strong>每次提交之前：先更新，再提交</strong></li>
-<li><strong>敏感时间点，一定要及时更新文件</strong></li>
-<li><strong>多提交，避免 “只关注写代码，不关注提交” 的现象</strong></li>
-<li><strong>每次提交必须写清晰明了的提交说明</strong></li>
-<li><strong>不要提交不能通过编译的代码</strong></li>
-<li><strong>不要提交自己不明白的代码</strong></li>
-<li><strong>慎用锁定功能( 尽量避免使用锁，不轻易解锁已上锁的文件 )</strong></li>
-<li><strong>不要提交本地自动生成的文件、文件夹</strong></li>
-</ul>
+    <title>IDM直装注册版（完美，不反弹！）</title>
+    <url>/2024/07/26/IDM%E7%9B%B4%E8%A3%85%E6%B3%A8%E5%86%8C%E7%89%88%EF%BC%88%E5%AE%8C%E7%BE%8E%EF%BC%8C%E4%B8%8D%E5%8F%8D%E5%BC%B9%EF%BC%81%EF%BC%89/</url>
+    <content><![CDATA[<p><a href="/images/posts/idm/idm-box.png"><img src="/images/posts/idm/idm-box.png" alt="Internet Download Manager 官方软件包装图" loading="lazy" style="width:75%;max-width:200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>Internet Download Manager v6.38.15.2</strong></p>
+<p><strong>中文绿色特别版：【<a href="https://www.mediafire.com/file/lk9opo8bhcak3to/Inet.Download.Manager.v6.38.15.2.rar/file">点击下载</a>】</strong></p>
+<p><strong>一定要安装IDM的浏览器插件，才可以自动调用下载！</strong></p>
+<p><strong>浏览器插件：</strong>【<a href="https://chrome.google.com/webstore/detail/idm-integration-module/ngpampappnmepgilojfohadhhmbhlaek/related">进入安装</a>】</p>
+<p>再华丽的语言也无法表达IDM的牛C！</p>
 ]]></content>
       <categories>
-        <category>笔记</category>
+        <category>软件</category>
+      </categories>
+      <tags>
+        <tag>工具</tag>
+        <tag>浏览器</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Omakub专为开发者设计的Ubuntu环境配置项目</title>
+    <url>/2024/10/28/Omakub%E4%B8%93%E4%B8%BA%E5%BC%80%E5%8F%91%E8%80%85%E8%AE%BE%E8%AE%A1%E7%9A%84Ubuntu%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE/</url>
+    <content><![CDATA[<p><a href="/images/posts/omakub/ubuntu-logo.svg"><img src="/images/posts/omakub/ubuntu-logo.svg" alt="Ubuntu 标志" loading="lazy" style="width:75%;max-width:360px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p>Omakub 是一个专为开发者设计的 Ubuntu 环境配置项目，由 Ruby on Rails 的创造者 David Heinemeier Hansson（DHH）发起。其目标是通过一条命令将全新的 Ubuntu 系统转化为一个配置完备、美观且现代化的 Web 开发系统，简化开发环境的搭建过程。</p>
+<p>提供一键式配置，集成了大量流行的开发工具和应用程序，如 Chrome、Firefox、Alacritty 终端、Neovim 和 VSCode 编辑器等。它不仅适用于新手，也为那些希望快速搭建开发环境的开发者提供了便利。Omakub 还对 Ubuntu 的 UI 进行了优化，适应键盘优先和窗口平铺的工作流程。</p>
+<h4 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h4><ol>
+<li>一键式配置：通过一条命令即可完成所有配置。</li>
+<li>预装工具：包括浏览器、终端、编辑器、通讯工具（如 WhatsApp、Signal、Spotify、Zoom、1Password）等。</li>
+<li>版本控制：内置 GitHub CLI，方便进行版本控制和代码管理。</li>
+<li>容器管理：预配置 MySQL 和 Redis 容器，提供 lazydocker 工具简化管理。</li>
+<li>语言管理：使用 mise 工具管理 Ruby、Node.js、Python、Go、Java 等多种编程语言。</li>
+<li>系统优化：调整 Ubuntu UI，提供快捷键操作和窗口平铺功能。</li>
+</ol>
+<h4 id="安装指南"><a href="#安装指南" class="headerlink" title="安装指南"></a>安装指南</h4><p>安装 Omakub 只需以下步骤：</p>
+<ol>
+<li><p>在计算机上安装 Ubuntu 24.04+。</p>
+</li>
+<li><p>打开终端（Ctrl+Alt+T），运行以下命令：</p>
+ <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget -qO- https://omakub.org/install | bash</span><br></pre></td></tr></table></figure>
+
+<p> 整个安装过程大约需要 30 分钟，具体时间取决于网络状况。安装完成后，系统会自动配置所有工具和设置。</p>
+</li>
+</ol>
+]]></content>
+      <categories>
+        <category>软件</category>
       </categories>
       <tags>
         <tag>Linux</tag>
-        <tag>Github</tag>
       </tags>
   </entry>
   <entry>
@@ -591,35 +379,282 @@
       </tags>
   </entry>
   <entry>
-    <title>Omakub专为开发者设计的Ubuntu环境配置项目</title>
-    <url>/2024/10/28/Omakub%E4%B8%93%E4%B8%BA%E5%BC%80%E5%8F%91%E8%80%85%E8%AE%BE%E8%AE%A1%E7%9A%84Ubuntu%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE/</url>
-    <content><![CDATA[<p><a href="/images/posts/omakub/ubuntu-logo.svg"><img src="/images/posts/omakub/ubuntu-logo.svg" alt="Ubuntu 标志" loading="lazy" style="width:75%;max-width:360px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p>Omakub 是一个专为开发者设计的 Ubuntu 环境配置项目，由 Ruby on Rails 的创造者 David Heinemeier Hansson（DHH）发起。其目标是通过一条命令将全新的 Ubuntu 系统转化为一个配置完备、美观且现代化的 Web 开发系统，简化开发环境的搭建过程。</p>
-<p>提供一键式配置，集成了大量流行的开发工具和应用程序，如 Chrome、Firefox、Alacritty 终端、Neovim 和 VSCode 编辑器等。它不仅适用于新手，也为那些希望快速搭建开发环境的开发者提供了便利。Omakub 还对 Ubuntu 的 UI 进行了优化，适应键盘优先和窗口平铺的工作流程。</p>
-<h4 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h4><ol>
-<li>一键式配置：通过一条命令即可完成所有配置。</li>
-<li>预装工具：包括浏览器、终端、编辑器、通讯工具（如 WhatsApp、Signal、Spotify、Zoom、1Password）等。</li>
-<li>版本控制：内置 GitHub CLI，方便进行版本控制和代码管理。</li>
-<li>容器管理：预配置 MySQL 和 Redis 容器，提供 lazydocker 工具简化管理。</li>
-<li>语言管理：使用 mise 工具管理 Ruby、Node.js、Python、Go、Java 等多种编程语言。</li>
-<li>系统优化：调整 Ubuntu UI，提供快捷键操作和窗口平铺功能。</li>
-</ol>
-<h4 id="安装指南"><a href="#安装指南" class="headerlink" title="安装指南"></a>安装指南</h4><p>安装 Omakub 只需以下步骤：</p>
+    <title>Git的使用(2026修订版)</title>
+    <url>/2026/10/13/Git%E7%9A%84%E4%BD%BF%E7%94%A8/</url>
+    <content><![CDATA[<p><a href="/images/posts/git/git-guide.png"><img src="/images/posts/git/git-guide.png" alt="Git 入门小课堂：初始化仓库、三区协作流程与分支合并" style="width:75%;height:auto;display:block;margin:0 auto;"></a></p>
+<h1 id="Git-与-GitHub"><a href="#Git-与-GitHub" class="headerlink" title="Git 与 GitHub"></a>Git 与 GitHub</h1><h2 id="Git-的起源"><a href="#Git-的起源" class="headerlink" title="Git 的起源"></a>Git 的起源</h2><h4 id="“自由主义-开源-教皇”-林纳斯·托瓦兹"><a href="#“自由主义-开源-教皇”-林纳斯·托瓦兹" class="headerlink" title="“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹"></a>“自由主义( 开源 ) 教皇” 林纳斯·托瓦兹</h4><ul>
+<li>Linux</li>
+<li>Git</li>
+</ul>
+<h4 id="Git-是什么？"><a href="#Git-是什么？" class="headerlink" title="Git 是什么？"></a>Git 是什么？</h4><ul>
+<li>Git 是目前世界上最先进的<font color='red'>分布式</font>版本控制工具( 没有之一 )</li>
+</ul>
+<h2 id="Git-的使用"><a href="#Git-的使用" class="headerlink" title="Git 的使用"></a>Git 的使用</h2><h4 id="Git-的安装"><a href="#Git-的安装" class="headerlink" title="Git 的安装"></a>Git 的安装</h4><ul>
+<li><p>Windows git 下载地址 :</p>
 <ol>
-<li><p>在计算机上安装 Ubuntu 24.04+。</p>
+<li><a href="https://git-scm.com/download/win">Git - Downloading Package (git-scm.com)</a></li>
+<li>下载 -&gt; 默认选项安装</li>
+<li>桌面右键 点击 <code>Git Bash Here</code>  即可看到一个终端窗口</li>
+<li>在终端内输入 git –version 如果看到版本信息即安装成功</li>
+</ol>
 </li>
-<li><p>打开终端（Ctrl+Alt+T），运行以下命令：</p>
- <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget -qO- https://omakub.org/install | bash</span><br></pre></td></tr></table></figure>
-
-<p> 整个安装过程大约需要 30 分钟，具体时间取决于网络状况。安装完成后，系统会自动配置所有工具和设置。</p>
+<li><p>安装完成后，需要最后一步设置，在终端内输入(<font color='red'><strong>不要复制 英文输入法下手打</strong></font>)</p>
+<ol>
+<li><p><font color ='blue'><strong>git config –global user.name</strong></font>“<font color = 'red'><strong>Your Name</strong></font>“</p>
+</li>
+<li><p><font color= 'blue'><strong>git config –global user.email</strong></font>“<font color = 'red'><strong><a href="mailto:&#101;&#109;&#x61;&#x69;&#108;&#x40;&#120;&#x78;&#x78;&#x2e;&#x63;&#111;&#109;">&#101;&#109;&#x61;&#x69;&#108;&#x40;&#120;&#x78;&#x78;&#x2e;&#x63;&#111;&#109;</a></strong></font>“</p>
+<p> <strong>备注：</strong>以上二步的姓名和邮箱可以随意更改，建议使用自己的</p>
+</li>
+<li><p><font color='blue'><strong>git config user.name</strong></font> 用于查看配置的姓名</p>
+</li>
+<li><p><font color='blue'><strong>git config user.email</strong></font> 用于查看配置的邮箱</p>
+</li>
+<li><p>因为 Git 是分布式版本控制系统，所以每个机器必须配置：用户名和email地址</p>
 </li>
 </ol>
+</li>
+</ul>
+<h4 id="常用-Linux命令-部分"><a href="#常用-Linux命令-部分" class="headerlink" title="常用 Linux命令( 部分 )"></a>常用 Linux命令( 部分 )</h4><ul>
+<li>mkdir xxx 新建文件夹</li>
+<li>vi x.txt 新建&#x2F;编辑一个名为 x 的 txt 文件<ul>
+<li>输入 i 进入编辑模式</li>
+<li>Esc + : +wq    保存并退出</li>
+<li>Esc + : + q!     不保存退出</li>
+</ul>
+</li>
+<li>cd xxx 进入一个名为 xxx 的文件夹</li>
+<li>cd .. 返回上一级目录</li>
+<li>ls 列出当前文件夹所有的文件</li>
+<li>pwd 显示当前目录</li>
+<li>cat x.txt 显示 名为 x 的 txt 文件的内容</li>
+<li>clear 清屏( 需要注意 : cmd 控制台中 cls 为清屏  )</li>
+</ul>
+<h4 id="工作区-版本区-暂存区"><a href="#工作区-版本区-暂存区" class="headerlink" title="工作区+版本区+暂存区"></a>工作区+版本区+暂存区</h4><ul>
+<li>工作区 ( working Directory ) : 简单的理解 —— 你在电脑中能看到的目录</li>
+<li>暂存区 ( stage ) : 介于 工作区 和 版本区 中间，是工作区到版本区的必经之路</li>
+<li>版本库 ( Repository ) : 工作区有一个隐藏目录 .git ,这个文件夹不算工作区，而是 Git 的版本库<ul>
+<li>第一步 : git add   把文件添加进暂存区</li>
+<li>第二步 : git commit  把暂存区的所有内容提交到当前版本库</li>
+</ul>
+</li>
+</ul>
+<h4 id="创建版本库"><a href="#创建版本库" class="headerlink" title="创建版本库"></a>创建版本库</h4><ul>
+<li><p><font color='pink' ><strong>git init</strong> </font>命令 : 初始化版本库</p>
+<ul>
+<li>创建成功会提示 : <font color='yellowgreen'><strong>Initialized empty Git repository in C:&#x2F;Users&#x2F;31195&#x2F;Desktop&#x2F;xxx&#x2F;.git&#x2F;</strong></font></li>
+<li>目录上会多一个 .git 的文件夹( 没有显示的请打开 显示隐藏文件 )，这个文件夹是 Git 来跟踪管理版本库的，不要去修改&#x2F;删除里面的内容</li>
+</ul>
+</li>
+<li><p><font color = 'pink'><strong>git add x.xx</strong></font> 命令 : 添加指定文件到暂存区</p>
+<ul>
+<li>没有任何提示，代表提交成功( Linux的设计理念 )</li>
+<li>若未初始化，则会提示: <font color='red'><strong>fatal: not a git repository (or any of the parent directories): .git</strong></font></li>
+<li>失败则会提示 : <font color='red'><strong>fatal: pathspec ‘x.xx’ did not match any files</strong></font></li>
+<li>可能出现：<font color='red'><strong>warning: LF will be replaced by CRLF in xxxx</strong></font><ul>
+<li>原因 : Linux和Windows的换行符不一致导致</li>
+<li>解决方法 :执行 <font color='blue'><strong>git config –global core.autocrlf false</strong></font></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>怎么查看文件有没有添加成功</p>
+<ul>
+<li><font color='blue'><strong>git status</strong></font><ul>
+<li>显示<font color='red'> 红色 </font>则未提交到暂存区</li>
+<li>显示<font color='green'> 绿色 </font>则已经提交到暂存区</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><font color='pink'><strong>git commit -m ‘对本次提交的描述’</strong></font></p>
+<ul>
+<li><p>显示则代表 已经成功提交到版本库中</p>
+</li>
+<li><p>如果只输入<font color='red'><strong>git commit</strong></font>会出问题，这时需要 ESC + : + q! 退出即可</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="差异对比"><a href="#差异对比" class="headerlink" title="差异对比"></a>差异对比</h4><ul>
+<li><p><font color='pink'><strong>git diff</strong></font> : 比较暂存区和工作区</p>
+</li>
+<li><p><font color='pink'><strong>git diff –cached</strong></font> : 比较版本库与暂存区 </p>
+</li>
+<li><p><font color='pink'><strong>git diff master</strong></font> : 比较版本库和工作区</p>
+</li>
+</ul>
+<h4 id="日志-版本号"><a href="#日志-版本号" class="headerlink" title="日志 + 版本号"></a>日志 + 版本号</h4><ul>
+<li><p><font color='pink'><strong>git log</strong></font> : 显示从最近到最远的所有提交日志</p>
+</li>
+<li><p><font color='pink'><strong>git reflog</strong></font> : 显示每次提交 ( commit ) 的 commit id</p>
+</li>
+</ul>
+<h4 id="版本回退-版本穿梭-版本撤销"><a href="#版本回退-版本穿梭-版本撤销" class="headerlink" title="版本回退 + 版本穿梭 + 版本撤销"></a>版本回退 + 版本穿梭 + 版本撤销</h4><ul>
+<li><p><font color='pink'><strong>git reset –hard HEAD^</strong></font> 	版本回退( 回退一次提交 )</p>
+</li>
+<li><p><font color='pink'><strong>git reset –hard 版本号</strong></font>	回退到指定<font color='red'>版本号</font>的 commit id 版本</p>
+</li>
+<li><p><font color='pink'><strong>git reset HEAD</strong></font> 	用<code>版本库</code>中的文件去替换<code>暂存区</code>的全部文件</p>
+</li>
+<li><p><font color='pink'><strong>git checkout –x.xxx</strong></font>	用<code>暂存区的指定文件</code>去替换<code>工作区的指定文件</code>		<font color ='red'><strong>危险</strong></font></p>
+</li>
+<li><p><font color='pink'><strong>git checkout HEAD x.xxx</strong></font>	用<code>版本库中的文件</code>替换<code>暂存区</code>和<code>工作区</code>的文件		<font color ='red'><strong>危险</strong></font></p>
+</li>
+<li><p><font color='pink'><strong>git rm –cached x.xxx</strong></font>	从<code>暂存区</code>删除文件</p>
+</li>
+</ul>
+<h4 id="删除文件"><a href="#删除文件" class="headerlink" title="删除文件"></a>删除文件</h4><ul>
+<li><font color ='pink'><strong>git rm x.xxx</strong></font> 删除文件</li>
+<li><font color ='pink'><strong>git rm -r xxxx</strong></font> 删除文件夹</li>
+<li><strong>常见问题</strong></li>
+</ul>
+<h4 id="分支"><a href="#分支" class="headerlink" title="分支"></a>分支</h4><ul>
+<li><font color='pink'><strong>git checkout -b dev</strong></font> 		创建 dev 分支，并切换到 dev 分支</li>
+<li><font color='pink'><strong>git branch</strong></font> 		查看当前分支</li>
+<li><font color='pink'><strong>git checkout master</strong></font>		切换到主分支</li>
+<li><font color='pink'><strong>git merge dev</strong></font>		合并 dev 分支到当前分支</li>
+<li><font color='pink'><strong>git branch -d dev</strong></font>		删除指定分支</li>
+<li><font color='pink'><strong>git diff 分支1 分支2</strong></font>		显示出两个分支之间所有差异文件的详细差异</li>
+<li><font color='pink'><strong>git diff 分支1 分支2 –stat</strong></font>		显示出两个分支之间所有差异文件列表</li>
+<li><font color='pink'><strong>git diff 分支1 分支2 x.xxx</strong></font>		显示指定文件的详细差异</li>
+</ul>
+<h4 id="版本冲突"><a href="#版本冲突" class="headerlink" title="版本冲突"></a>版本冲突</h4><ul>
+<li>合并分支时，如果在<font color ='red'>同一个文件的同一个地方，都修改了或新增内容</font>会引起版本冲突</li>
+<li>解决版本冲突最好的办法是借助 Webstorm ( 或 VS Code ) 解决，简单且高效</li>
+</ul>
+<h2 id="GitHub"><a href="#GitHub" class="headerlink" title="GitHub"></a>GitHub</h2><h4 id="GitHub-是什么？"><a href="#GitHub-是什么？" class="headerlink" title="GitHub 是什么？"></a>GitHub 是什么？</h4><ul>
+<li>GitHub 是一个 Git 项目托管网站</li>
+</ul>
+<h4 id="GitHub-能做什么？"><a href="#GitHub-能做什么？" class="headerlink" title="GitHub 能做什么？"></a>GitHub 能做什么？</h4><ul>
+<li><p>能够分享你的代码或其他开发人员配合一起开发</p>
+</li>
+<li><p>GitHub 是一个基于 Git 的代码托管平台，Git 并不像 SVN 那样有一个中心服务器。目前我们使用到的 Git 命令都是在本地执行，需要将数据放到一台其他开发人员能够连接的服务器上</p>
+</li>
+</ul>
+<h4 id="GitHub-远程仓库的使用"><a href="#GitHub-远程仓库的使用" class="headerlink" title="GitHub 远程仓库的使用"></a>GitHub 远程仓库的使用</h4><h6 id="关联-本地有仓库，要和远程仓库做关联"><a href="#关联-本地有仓库，要和远程仓库做关联" class="headerlink" title="关联 : 本地有仓库，要和远程仓库做关联"></a>关联 : 本地有仓库，要和远程仓库做关联</h6><ul>
+<li><font color ='pink'><strong>git init</strong></font>	</li>
+<li><font color ='pink'>**git add ***</font></li>
+<li><font color ='pink'><strong>git commit -m ‘this is NO.1 commit’</strong></font></li>
+<li><font color ='pink'><strong>在 GitHub 上创建一个远程仓库</strong></font></li>
+<li><font color ='purple'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt;</strong></font></li>
+</ul>
+<h6 id="推送-本地有仓库有内容，要推送给远程库"><a href="#推送-本地有仓库有内容，要推送给远程库" class="headerlink" title="推送 : 本地有仓库有内容，要推送给远程库"></a>推送 : 本地有仓库有内容，要推送给远程库</h6><ul>
+<li><font color ='pink'><strong>git push -u origin master</strong></font></li>
+<li>第一次推送的时候 需要加上 -u 参数，Git 不但会把本地的 master 分支内容推送到远程新的 master 分支，还会把本地 master 分支和远程的 master 分支关联起来，在以后推送时可以简化命令 <font color='pink'><strong>git push origin master</strong></font></li>
+<li><strong>备注</strong> :  正常情况下，成功推送一次后，电脑会记住相关信息。下次推送时不会再提示输入。若电脑不能自动记住相关信息，需要执行命令 : <font color='blue'><strong>git config –global credential.helper store</strong></font></li>
+</ul>
+<h6 id="拉取-本地仓库有内容，获取远程库的新内容"><a href="#拉取-本地仓库有内容，获取远程库的新内容" class="headerlink" title="拉取 : 本地仓库有内容，获取远程库的新内容"></a>拉取 : 本地仓库有内容，获取远程库的新内容</h6><ul>
+<li><font color='pink'><strong>git pull origin master</strong></font>		将远程仓库的 master 分支上的代码版本复制&#x2F;合并到本地 master 分支上</li>
+<li><font color='pink'><strong>git fetch origin master:tmp</strong></font>		新建一个tmp分支，将远程仓库的 master 分支上代码版本复制到本地 tmp 分支上，不会自动合并</li>
+</ul>
+<h6 id="克隆-本地无仓库，要获取一个完整的远程库"><a href="#克隆-本地无仓库，要获取一个完整的远程库" class="headerlink" title="克隆 : 本地无仓库，要获取一个完整的远程库"></a>克隆 : 本地无仓库，要获取一个完整的远程库</h6><ul>
+<li><p><font color ='pink'><strong>git clone 远程仓库地址</strong></font></p>
+</li>
+<li><p><strong>备注：</strong>只在第一次获取远程库时，才需要克隆</p>
+</li>
+</ul>
+<h1 id="Git-常用命令总结"><a href="#Git-常用命令总结" class="headerlink" title="Git 常用命令总结"></a>Git 常用命令总结</h1><ul>
+<li><p><strong>mkdir XXX		创建一个空目录  XXX指目录名</strong>		</p>
+</li>
+<li><p><strong>pwd		显示当前目录的路径</strong></p>
+</li>
+<li><p><strong>cat xxx		查看xxx文件内容</strong></p>
+</li>
+<li><p><font color='red'><strong>git init		把当前的目录变成可以管理的 git 仓库，生成隐藏的.git 文件夹</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git add xxx		把xxx文件添加到暂存区</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git commit -m ‘xxx’		提交文件 -m后面是注释 必须写</strong></font></p>
+</li>
+<li><p><strong>git status		查看仓库状态</strong></p>
+</li>
+<li><p><strong>git log		查看提交历史记录</strong></p>
+</li>
+<li><p><strong>git reset –hard HEAD^		往上回退一个版本</strong></p>
+</li>
+<li><p><strong>git reflog		查看提交历史记录的版本号id</strong></p>
+</li>
+<li><p><strong>git checkout –xxx		把xxx文件在工作区的修改全部撤销</strong></p>
+</li>
+<li><p><strong>git rm xxx		删除xxx文件</strong></p>
+</li>
+<li><p><font color='red'><strong>git remote add origin https:&#x2F;&#x2F;&lt;token令牌&gt;@github.com&#x2F;&lt;GitHub用户名&gt;&#x2F;&lt;仓库名&gt; 		关联一个远程库</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git push -u ( 第一次加上 -u ，以后不用 ) origin master		把当前master分支推送到远程库</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git clone 远程仓库地址		从远程库克隆</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git checkout -b dev		创建dev分支，并切换到dev分支</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git branch		查看当前所有的分支</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git checkout master		切换回master分支</strong></font></p>
+</li>
+<li><p><font color='red'><strong>git merge dev		在当前分支合并dev分支</strong></font></p>
+</li>
+<li><p><strong>git branch -d dev		删除dev分支</strong></p>
+</li>
+<li><p><font color='red'><strong>git branch xxx		创建分支xxx</strong></font></p>
+</li>
+<li><p><strong>git remote		查看远程库信息</strong></p>
+</li>
+<li><p><strong>git remote -v		查看远程库的详细信息</strong></p>
+</li>
+<li><p><font color='red'><strong>git pull origin master		将远程库的更新拉取到本地并自动合并</strong></font></p>
+</li>
+</ul>
+<h1 id="提交代码的规范"><a href="#提交代码的规范" class="headerlink" title="提交代码的规范"></a>提交代码的规范</h1><ul>
+<li><strong>每次提交之前：先更新，再提交</strong></li>
+<li><strong>敏感时间点，一定要及时更新文件</strong></li>
+<li><strong>多提交，避免 “只关注写代码，不关注提交” 的现象</strong></li>
+<li><strong>每次提交必须写清晰明了的提交说明</strong></li>
+<li><strong>不要提交不能通过编译的代码</strong></li>
+<li><strong>不要提交自己不明白的代码</strong></li>
+<li><strong>慎用锁定功能( 尽量避免使用锁，不轻易解锁已上锁的文件 )</strong></li>
+<li><strong>不要提交本地自动生成的文件、文件夹</strong></li>
+</ul>
+]]></content>
+      <categories>
+        <category>笔记</category>
+      </categories>
+      <tags>
+        <tag>Linux</tag>
+        <tag>Github</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Windows右键菜单管理软件</title>
+    <url>/2025/08/01/Windows%E5%8F%B3%E9%94%AE%E8%8F%9C%E5%8D%95%E7%AE%A1%E7%90%86%E8%BD%AF%E4%BB%B6/</url>
+    <content><![CDATA[<p><a href="/images/posts/windows-context-menu/context-icon.png"><img src="/images/posts/windows-context-menu/context-icon.png" alt="ContextMenuManager 官方应用图标" loading="lazy" style="width:75%;max-width:128px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h4 id="ContextMenuManager-是一款免安装的开源软件，可以非常方便的管理Windows-电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁"><a href="#ContextMenuManager-是一款免安装的开源软件，可以非常方便的管理Windows-电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁" class="headerlink" title="ContextMenuManager 是一款免安装的开源软件，可以非常方便的管理Windows 电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁"></a>ContextMenuManager 是一款免安装的开源软件，可以非常方便的管理Windows 电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁</h4><h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
+<li>启用或禁用文件、文件夹、新建、发送到、打开方式、自定义文件格式、IE浏览器、WinX等右键菜单项目</li>
+<li>对上述场景右键菜单项目进行修改名称、修改图标、导航注册表位置、导航文件位置、永久删除等操作</li>
+<li>对上述场景右键菜单自定义添加项目，自定义菜单命令</li>
+</ul>
+<h2 id="兼容性能"><a href="#兼容性能" class="headerlink" title="兼容性能"></a>兼容性能</h2><ul>
+<li>适用于Win 11、Win10、8.1、8、7、Vista</li>
+<li>适用于 64bit、32bit CPU 操作系统</li>
+<li>适用于高分屏，最佳显示缩放比为150%</li>
+<li>程序支持国际化多语言显示，欢迎为此程序制作语言字典</li>
+</ul>
+<h2 id="开源程序：【点击下载】"><a href="#开源程序：【点击下载】" class="headerlink" title="开源程序：【点击下载】"></a>开源程序：【<a href="https://github.com/BluePointLilac/ContextMenuManager">点击下载</a>】</h2><h2 id="运行截图"><a href="#运行截图" class="headerlink" title="运行截图"></a>运行截图</h2><h2 id="程序下载"><a href="#程序下载" class="headerlink" title="程序下载"></a>程序下载</h2><ul>
+<li><a href="https://github.com/BluePointLilac/ContextMenuManager/releases/latest">最新版本</a><br>  <a href="https://github.com/BluePointLilac/ContextMenuManager/releases">GitHub Releases</a><br>  <a href="https://gitee.com/BluePointLilac/ContextMenuManager/releases">Gitee Releases</a></li>
+<li>下载说明：在Assets文件列表里面下载zip（建议）或者直接下载exe</li>
+<li>.NET版本说明：程序分为.NET3.5版和.NET4.0版，均适用于Win10、8.1、8、7、Vista系统<br>  win7自带.NET3.5，win8、win8.1、win10自带.NET4.0以上版本，Vista系统既不自带.NET3.5也不自带4.0以上版本<br>  自带.NET可直接运行程序，不自带则需要安装对应版本的<a href="https://dotnet.microsoft.com/download/dotnet-framework">.NET Framework运行库</a></li>
+</ul>
+<h2 id="温馨提示"><a href="#温馨提示" class="headerlink" title="温馨提示"></a>温馨提示</h2><ul>
+<li>程序需要对注册表项和文件进行读写删改操作，这些行为比较敏感，可能会被 Windows Defender 等误报为病毒，如发生此情况请自行添加进白名单。</li>
+<li>一些特殊菜单项可能会受到其他因素影响导致不会直接显示在右键菜单中，但是按照程序使用的通用规则在此程序中仍会显示为启用，这是正常的现象。</li>
+<li>每个右键管理程序禁用菜单方法可能不同，建议不要同时使用多个右键菜单管理程序，大部分程序使用简单暴力的备份删除法，此程序尽可能使用了系统提供的键值进行隐藏，通过其他程序禁用的菜单项目。请先使用对应程序还原，不然可能无法在此程序中看到它。</li>
+<li>此程序不用于清理未卸载干净的程序，但是可以帮助你快速定位菜单项相关注册表位置和文件位置，你可以根据相关内容进行你的操作。如果你是一个电脑小白，建议只使用启用或者禁用功能。</li>
+</ul>
 ]]></content>
       <categories>
         <category>软件</category>
       </categories>
       <tags>
-        <tag>Linux</tag>
+        <tag>工具</tag>
+        <tag>Windows</tag>
       </tags>
   </entry>
   <entry>
@@ -1135,121 +1170,24 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>Windows右键菜单管理软件</title>
-    <url>/2025/08/01/Windows%E5%8F%B3%E9%94%AE%E8%8F%9C%E5%8D%95%E7%AE%A1%E7%90%86%E8%BD%AF%E4%BB%B6/</url>
-    <content><![CDATA[<p><a href="/images/posts/windows-context-menu/context-icon.png"><img src="/images/posts/windows-context-menu/context-icon.png" alt="ContextMenuManager 官方应用图标" loading="lazy" style="width:75%;max-width:128px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h4 id="ContextMenuManager-是一款免安装的开源软件，可以非常方便的管理Windows-电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁"><a href="#ContextMenuManager-是一款免安装的开源软件，可以非常方便的管理Windows-电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁" class="headerlink" title="ContextMenuManager 是一款免安装的开源软件，可以非常方便的管理Windows 电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁"></a>ContextMenuManager 是一款免安装的开源软件，可以非常方便的管理Windows 电脑的右键菜单，轻松去除不必要的或者是流氓的菜单选项，还你电脑一个干净、清爽、简洁</h4><h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ul>
-<li>启用或禁用文件、文件夹、新建、发送到、打开方式、自定义文件格式、IE浏览器、WinX等右键菜单项目</li>
-<li>对上述场景右键菜单项目进行修改名称、修改图标、导航注册表位置、导航文件位置、永久删除等操作</li>
-<li>对上述场景右键菜单自定义添加项目，自定义菜单命令</li>
-</ul>
-<h2 id="兼容性能"><a href="#兼容性能" class="headerlink" title="兼容性能"></a>兼容性能</h2><ul>
-<li>适用于Win 11、Win10、8.1、8、7、Vista</li>
-<li>适用于 64bit、32bit CPU 操作系统</li>
-<li>适用于高分屏，最佳显示缩放比为150%</li>
-<li>程序支持国际化多语言显示，欢迎为此程序制作语言字典</li>
-</ul>
-<h2 id="开源程序：【点击下载】"><a href="#开源程序：【点击下载】" class="headerlink" title="开源程序：【点击下载】"></a>开源程序：【<a href="https://github.com/BluePointLilac/ContextMenuManager">点击下载</a>】</h2><h2 id="运行截图"><a href="#运行截图" class="headerlink" title="运行截图"></a>运行截图</h2><h2 id="程序下载"><a href="#程序下载" class="headerlink" title="程序下载"></a>程序下载</h2><ul>
-<li><a href="https://github.com/BluePointLilac/ContextMenuManager/releases/latest">最新版本</a><br>  <a href="https://github.com/BluePointLilac/ContextMenuManager/releases">GitHub Releases</a><br>  <a href="https://gitee.com/BluePointLilac/ContextMenuManager/releases">Gitee Releases</a></li>
-<li>下载说明：在Assets文件列表里面下载zip（建议）或者直接下载exe</li>
-<li>.NET版本说明：程序分为.NET3.5版和.NET4.0版，均适用于Win10、8.1、8、7、Vista系统<br>  win7自带.NET3.5，win8、win8.1、win10自带.NET4.0以上版本，Vista系统既不自带.NET3.5也不自带4.0以上版本<br>  自带.NET可直接运行程序，不自带则需要安装对应版本的<a href="https://dotnet.microsoft.com/download/dotnet-framework">.NET Framework运行库</a></li>
-</ul>
-<h2 id="温馨提示"><a href="#温馨提示" class="headerlink" title="温馨提示"></a>温馨提示</h2><ul>
-<li>程序需要对注册表项和文件进行读写删改操作，这些行为比较敏感，可能会被 Windows Defender 等误报为病毒，如发生此情况请自行添加进白名单。</li>
-<li>一些特殊菜单项可能会受到其他因素影响导致不会直接显示在右键菜单中，但是按照程序使用的通用规则在此程序中仍会显示为启用，这是正常的现象。</li>
-<li>每个右键管理程序禁用菜单方法可能不同，建议不要同时使用多个右键菜单管理程序，大部分程序使用简单暴力的备份删除法，此程序尽可能使用了系统提供的键值进行隐藏，通过其他程序禁用的菜单项目。请先使用对应程序还原，不然可能无法在此程序中看到它。</li>
-<li>此程序不用于清理未卸载干净的程序，但是可以帮助你快速定位菜单项相关注册表位置和文件位置，你可以根据相关内容进行你的操作。如果你是一个电脑小白，建议只使用启用或者禁用功能。</li>
-</ul>
+    <title>GPT-6.3 Astra：当 AI 有时间回头检查自己的答案</title>
+    <url>/2026/12/15/gpt-6-3-astra/</url>
+    <content><![CDATA[<p>一座排干了水的游泳馆，池底还留着几汪积水。光从高窗斜落，积水里能看见窗拱的倒影。走到一扇窗下，倒影却像缺了几块砖，露出几片生硬的暗方块。这是 OpenAI 开发者 Thomas Ricouard 在浏览器演示 Afterlight 中遇到的一个问题。他发给 Astra 一张截图，以为是光照出了错。</p>
+<p><a href="/images/posts/gpt-6-3-astra/afterlight-pool.webp"><img src="/images/posts/gpt-6-3-astra/afterlight-pool.webp" alt="Afterlight 官方画面，高窗照亮废弃游泳馆，池底留有积水" width="1920" height="1080" style="width:75%;max-width:1920px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h2 id="给试错留一点时间"><a href="#给试错留一点时间" class="headerlink" title="给试错留一点时间"></a>给试错留一点时间</h2><p>2026 年 12 月 11 日，OpenAI 开始在 ChatGPT、Codex 和 API 推出 GPT-6.3 Astra。它可以直接分析录音里的语气、停顿和重叠的声音，也能对照视频里的动作和声音。对开发者而言，这意味着描述一个故障时，可以把故障发生的过程也交给模型。一张截图能告诉它是哪扇门，一段视频还能告诉它灯在穿过门槛的哪一刻闪了一下。</p>
+<p>我更感兴趣的是持续推理模式。它让模型在同一项任务里检查进度、换一种办法，并继续验证。在 Responses API 中，这项功能处于测试阶段，单次请求最长可运行 24 小时，消耗的 token 也可能明显增加。多出来的时间，只有在能拿到新证据时才值得花。程序跑一遍、画面看一眼、同一处故障换个角度再验一次，每一步都有机会推翻上一步的判断。</p>
+<h2 id="倒影缺掉的那几块"><a href="#倒影缺掉的那几块" class="headerlink" title="倒影缺掉的那几块"></a>倒影缺掉的那几块</h2><p>Astra 根据截图找到了窗边的暖气片，复现了那一幕。问题出在地板下面：混凝土地基的顶面和地板一样高，渲染器无法稳定判断该画哪一层，这叫深度冲突（z-fighting）。Astra 把地基降了一点，再从三个位置检查倒影。用户看见的是反射破了几个洞，模型最后改动的地方却藏在地板底下。</p>
+<p>顺着窗户在地板上的倒影看。第一张里，反光中间断成几块深色方格。第二张换回了连续的倒影。</p>
+<p><a href="/images/posts/gpt-6-3-astra/reflection-before.webp"><img src="/images/posts/gpt-6-3-astra/reflection-before.webp" alt="Afterlight 修复前，窗户倒影出现深色方块" width="1120" height="623" loading="lazy" style="width:75%;max-width:1120px;height:auto;display:block;margin:1em auto;"></a><br><a href="/images/posts/gpt-6-3-astra/reflection-after.webp"><img src="/images/posts/gpt-6-3-astra/reflection-after.webp" alt="Afterlight 修复后，同一视角的窗户倒影恢复连续" width="1120" height="623" loading="lazy" style="width:75%;max-width:1120px;height:auto;display:block;margin:1em auto;"></a></p>
+<p>这比漂亮的成品更能说明问题。假如模型顺着「光照有错」的直觉去调亮度，那些方块也许会变淡，几层表面仍旧挤在原处。三个观察位置的意义，在于让修复离开那张最初的截图，到别的视角里也经得住看。OpenAI 公开的是一次成功的演示，离开这座泳馆，同样的办法仍需要工具、能复现的线索和清楚的验收条件。</p>
+<h2 id="把时间交给它，把判断留给自己"><a href="#把时间交给它，把判断留给自己" class="headerlink" title="把时间交给它，把判断留给自己"></a>把时间交给它，把判断留给自己</h2><p>持续工作也会放大一个很普通的问题：如果目标说得含糊，模型可能认真地修好一件你原本不打算修的东西。拿代码来说，「把页面再优化一下」可以让它忙上很久。若把要求说成「复现手机上按钮被遮住的问题，修完后验证两种屏幕宽度」，你就有了一个可以亲手复核的结果。</p>
+<p>再回到那几块缺失的倒影。开发者可以把排查交给 Astra，回来后只需要走下台阶，换个位置，再看一眼池底。AI 省下的时间，也许就该花在这一步：走到答案旁边，看看它换个角度还站不站得住。</p>
 ]]></content>
       <categories>
-        <category>软件</category>
+        <category>科技</category>
       </categories>
       <tags>
-        <tag>工具</tag>
-        <tag>Windows</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>pandas数据结构</title>
-    <url>/2024/07/23/pandas%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</url>
-    <content><![CDATA[<p>构造 DataFrame 和 Series 的方法有多种。以下是一些常见的方法：</p>
-<h3 id="构造-DataFrame："><a href="#构造-DataFrame：" class="headerlink" title="构造 DataFrame："></a>构造 DataFrame：</h3><p><a href="/images/posts/pandas/dataframe.svg"><img src="/images/posts/pandas/dataframe.svg" alt="pandas 官方图解：带行索引和列名的二维 DataFrame" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<ol>
-<li><strong>从字典构造</strong>：使用字典创建 DataFrame，字典的键是列名，值是列的数据。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"></span><br><span class="line">data = &#123;<span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], <span class="string">&#x27;B&#x27;</span>: [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]&#125;</span><br><span class="line">df = pd.DataFrame(data)</span><br></pre></td></tr></table></figure>
-
-<ol start="2">
-<li><strong>从列表构造</strong>：使用列表构造 DataFrame，每个子列表代表一行数据。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">data = [[<span class="number">1</span>, <span class="number">4</span>], [<span class="number">2</span>, <span class="number">5</span>], [<span class="number">3</span>, <span class="number">6</span>]]</span><br><span class="line">df = pd.DataFrame(data, columns=[<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>])</span><br></pre></td></tr></table></figure>
-
-<ol start="3">
-<li><strong>从 NumPy 数组构造</strong>：使用 NumPy 数组构造 DataFrame。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">data = np.array([[<span class="number">1</span>, <span class="number">4</span>], [<span class="number">2</span>, <span class="number">5</span>], [<span class="number">3</span>, <span class="number">6</span>]])</span><br><span class="line">df = pd.DataFrame(data, columns=[<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>])</span><br></pre></td></tr></table></figure>
-
-<ol start="4">
-<li><strong>从 Series 构造</strong>：使用 Series 构造 DataFrame。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">s1 = pd.Series([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])</span><br><span class="line">s2 = pd.Series([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])</span><br><span class="line">df = pd.DataFrame(&#123;<span class="string">&#x27;A&#x27;</span>: s1, <span class="string">&#x27;B&#x27;</span>: s2&#125;)</span><br></pre></td></tr></table></figure>
-
-<h3 id="构造-Series："><a href="#构造-Series：" class="headerlink" title="构造 Series："></a>构造 Series：</h3><p><a href="/images/posts/pandas/series.svg"><img src="/images/posts/pandas/series.svg" alt="pandas 官方图解：从 DataFrame 的单列得到一维 Series" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<ol>
-<li><strong>从列表构造</strong>：使用列表构造 Series。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">s = pd.Series([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])</span><br></pre></td></tr></table></figure>
-
-<ol start="2">
-<li><strong>从 NumPy 数组构造</strong>：使用 NumPy 数组构造 Series。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">arr = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])</span><br><span class="line">s = pd.Series(arr)</span><br></pre></td></tr></table></figure>
-
-<ol start="3">
-<li><strong>从字典构造</strong>：使用字典构造 Series，字典的键作为索引。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">data = &#123;<span class="string">&#x27;a&#x27;</span>: <span class="number">1</span>, <span class="string">&#x27;b&#x27;</span>: <span class="number">2</span>, <span class="string">&#x27;c&#x27;</span>: <span class="number">3</span>, <span class="string">&#x27;d&#x27;</span>: <span class="number">4</span>&#125;</span><br><span class="line">s = pd.Series(data)</span><br></pre></td></tr></table></figure>
-
-<ol start="4">
-<li><strong>从标量值构造</strong>：使用标量值构造 Series，指定索引长度。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">s = pd.Series(<span class="number">5</span>, index=[<span class="string">&#x27;a&#x27;</span>, <span class="string">&#x27;b&#x27;</span>, <span class="string">&#x27;c&#x27;</span>])</span><br></pre></td></tr></table></figure>
-
-<p>这些是构造 DataFrame 和 Series 最常见的方法，根据数据的来源和形式选择合适的构造方式。</p>
-<hr>
-<p>在 Pandas 中，<code>iloc</code>、<code>loc</code>、<code>at</code> 和 <code>iat</code> 是用于访问数据的四种方法，它们之间的区别和使用方法如下：</p>
-<ol>
-<li><code>iloc</code>：通过整数位置来访问数据。你可以使用行号和列号来获取数据。行和列的编号都是从 0 开始的。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建一个示例 DataFrame</span></span><br><span class="line">df = pd.DataFrame(&#123;<span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], <span class="string">&#x27;B&#x27;</span>: [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]&#125;)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 通过整数位置访问数据</span></span><br><span class="line"><span class="built_in">print</span>(df.iloc[<span class="number">0</span>, <span class="number">1</span>])  <span class="comment"># 输出第 0 行、第 1 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
-
-<ol start="2">
-<li><code>loc</code>：通过标签来访问数据。你可以使用行标签和列标签来获取数据。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 使用 loc 访问数据</span></span><br><span class="line"><span class="built_in">print</span>(df.loc[<span class="number">0</span>, <span class="string">&#x27;B&#x27;</span>])  <span class="comment"># 输出第 0 行、&#x27;B&#x27; 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
-
-<ol start="3">
-<li><code>at</code>：通过标签快速访问标量值。类似于 <code>loc</code>，但 <code>at</code> 只能用于获取单个元素，速度更快。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 使用 at 访问单个元素</span></span><br><span class="line"><span class="built_in">print</span>(df.at[<span class="number">0</span>, <span class="string">&#x27;B&#x27;</span>])  <span class="comment"># 输出第 0 行、&#x27;B&#x27; 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
-
-<ol start="4">
-<li><code>iat</code>：通过整数位置快速访问标量值。类似于 <code>iloc</code>，但 <code>iat</code> 只能用于获取单个元素，速度更快。</li>
-</ol>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 使用 iat 访问单个元素</span></span><br><span class="line"><span class="built_in">print</span>(df.iat[<span class="number">0</span>, <span class="number">1</span>])  <span class="comment"># 输出第 0 行、第 1 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
-
-<p>总结一下：</p>
-<ul>
-<li>当你知道你要访问的数据的位置时，使用 <code>iloc</code> 和 <code>iat</code>，它们更快。其中iat获取单个元素</li>
-<li>当你知道你要访问的数据的标签时，使用 <code>loc</code> 和 <code>at</code>，它们更直观。其中at获取单个元素</li>
-</ul>
-]]></content>
-      <categories>
-        <category>笔记</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>数据结构</tag>
+        <tag>AI</tag>
       </tags>
   </entry>
   <entry>
@@ -1529,74 +1467,86 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</title>
-    <url>/2026/03/26/v2rayN-%E6%96%B0%E6%89%8B%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%95%99%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%88%B0%E8%8A%82%E7%82%B9%E9%85%8D%E7%BD%AE%E5%85%A8%E6%B5%81%E7%A8%8B/</url>
-    <content><![CDATA[<p><a href="/images/posts/v2rayn/v2rayn-icon.png"><img src="/images/posts/v2rayn/v2rayn-icon.png" alt="v2rayN 官方应用图标" loading="lazy" style="width:75%;max-width:128px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h1 id="v2rayN-新手保姆级教程：从下载安装到节点配置全流程"><a href="#v2rayN-新手保姆级教程：从下载安装到节点配置全流程" class="headerlink" title="v2rayN 新手保姆级教程：从下载安装到节点配置全流程"></a>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</h1><p>v2rayN 是目前功能最强大、最受欢迎的图形化代理客户端之一。随着 7.x 版本的发布，它不仅在 Windows 上表现卓越，更通过 Avalonia 框架完美支持了 macOS 和 Linux 系统。它支持多种协议，包括 VMess、VLESS (Reality)、Shadowsocks、Trojan 及 Hysteria2。</p>
-<p>如果你是第一次接触 v2rayN，本教程将手把手带你完成从下载到成功开启代理的全过程。</p>
-<h2 id="第一步：下载与安装"><a href="#第一步：下载与安装" class="headerlink" title="第一步：下载与安装"></a>第一步：下载与安装</h2><h3 id="1-获取软件"><a href="#1-获取软件" class="headerlink" title="1. 获取软件"></a>1. 获取软件</h3><p>为了确保安全性与下载速度，建议通过以下渠道获取：</p>
-<ul>
-<li><strong>GitHub 官方发布页</strong>：<a href="https://github.com/2dust/v2rayN/releases">2dust&#x2F;v2rayN&#x2F;releases</a></li>
-</ul>
-<h3 id="2-下载哪个文件？"><a href="#2-下载哪个文件？" class="headerlink" title="2. 下载哪个文件？"></a>2. 下载哪个文件？</h3><p>对于大多数 Windows 10&#x2F;11 用户，我们推荐下载： <strong><code>v2rayN-windows-64-SelfContained.zip</code></strong></p>
-<p>这个包的优势在于：</p>
-<ul>
-<li><strong>解压即用</strong>：内置了所有必需的核心组件。</li>
-<li><strong>环境免安装</strong>：无需手动安装 Microsoft .NET 运行环境。</li>
-</ul>
-<h3 id="3-安装与运行"><a href="#3-安装与运行" class="headerlink" title="3. 安装与运行"></a>3. 安装与运行</h3><ol>
-<li>将下载的压缩包解压到一个固定的位置（建议不要放在桌面或 C 盘，推荐放在 D 盘或 E 盘文件夹中）。</li>
-<li>在解压后的文件夹中，找到 <strong>v2rayN.exe</strong> (Windows 用户) 或对应的运行图标。</li>
-<li><strong>重要</strong>：Windows 用户建议右键点击程序，选择 “以管理员身份运行”，以确保代理权限正常。</li>
+    <title>pandas数据结构</title>
+    <url>/2024/07/23/pandas%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</url>
+    <content><![CDATA[<p>构造 DataFrame 和 Series 的方法有多种。以下是一些常见的方法：</p>
+<h3 id="构造-DataFrame："><a href="#构造-DataFrame：" class="headerlink" title="构造 DataFrame："></a>构造 DataFrame：</h3><p><a href="/images/posts/pandas/dataframe.svg"><img src="/images/posts/pandas/dataframe.svg" alt="pandas 官方图解：带行索引和列名的二维 DataFrame" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<ol>
+<li><strong>从字典构造</strong>：使用字典创建 DataFrame，字典的键是列名，值是列的数据。</li>
 </ol>
-<p><em>注意：如果运行报错提示缺少组件，请根据提示安装 .NET 8.0 Desktop Runtime。</em></p>
-<h2 id="第二步：添加节点订阅"><a href="#第二步：添加节点订阅" class="headerlink" title="第二步：添加节点订阅"></a>第二步：添加节点订阅</h2><p>v2rayN 本身只是一个工具，你需要导入有效的服务器节点（订阅链接）才能访问网络。</p>
-<h3 id="1-获取订阅地址"><a href="#1-获取订阅地址" class="headerlink" title="1. 获取订阅地址"></a>1. 获取订阅地址</h3><p>通常你可以从自己购买的加速服务（机场）后台复制 V2Ray 订阅链接。</p>
-<p>我们以<a href="https://go.v2rayn.co/yf">扬帆云机场</a>为例，购买订阅服务后登录机场服务商的后台，点击订阅链接并复制订阅地址：</p>
-<h3 id="2-导入软件"><a href="#2-导入软件" class="headerlink" title="2. 导入软件"></a>2. 导入软件</h3><ol>
-<li><p>打开 v2rayN 主界面。</p>
-</li>
-<li><p>点击顶部菜单栏的 <strong>订阅分组</strong>，选择 <strong>订阅分组设置</strong>。</p>
-</li>
-<li><p>在弹出的窗口中点击 <strong>添加</strong>。</p>
-</li>
-<li><p>在 <strong>别名</strong> 处随便填写，在 <strong>可选地址 (url)</strong> 处粘贴你刚才复制的订阅链接。</p>
-</li>
-<li><p>点击 <strong>确定</strong> 保存。</p>
-</li>
-<li><p>回到主界面，点击 <strong>订阅分组</strong> -&gt; **更新全部订阅 (不通过代理)**。</p>
-</li>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"></span><br><span class="line">data = &#123;<span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], <span class="string">&#x27;B&#x27;</span>: [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]&#125;</span><br><span class="line">df = pd.DataFrame(data)</span><br></pre></td></tr></table></figure>
+
+<ol start="2">
+<li><strong>从列表构造</strong>：使用列表构造 DataFrame，每个子列表代表一行数据。</li>
 </ol>
-<p>操作完成后，你应该能看到列表中出现了一排节点。</p>
-<h2 id="第三步：开启代理与模式选择"><a href="#第三步：开启代理与模式选择" class="headerlink" title="第三步：开启代理与模式选择"></a>第三步：开启代理与模式选择</h2><p>这是最关键的一步，决定了电脑是否已经处于代理加速状态。</p>
-<h3 id="1-选择节点"><a href="#1-选择节点" class="headerlink" title="1. 选择节点"></a>1. 选择节点</h3><p>在节点列表中，左键点击选中一个想使用的节点，然后按键盘上的Enter (回车)。当节点的别名变色或显示“活动”状态时，表示已选中。</p>
-<h3 id="2-设置系统代理"><a href="#2-设置系统代理" class="headerlink" title="2. 设置系统代理"></a>2. 设置系统代理</h3><p>在软件界面的<strong>最底部图标栏</strong>，找到以下三项关键设置：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">data = [[<span class="number">1</span>, <span class="number">4</span>], [<span class="number">2</span>, <span class="number">5</span>], [<span class="number">3</span>, <span class="number">6</span>]]</span><br><span class="line">df = pd.DataFrame(data, columns=[<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>])</span><br></pre></td></tr></table></figure>
+
+<ol start="3">
+<li><strong>从 NumPy 数组构造</strong>：使用 NumPy 数组构造 DataFrame。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">data = np.array([[<span class="number">1</span>, <span class="number">4</span>], [<span class="number">2</span>, <span class="number">5</span>], [<span class="number">3</span>, <span class="number">6</span>]])</span><br><span class="line">df = pd.DataFrame(data, columns=[<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>])</span><br></pre></td></tr></table></figure>
+
+<ol start="4">
+<li><strong>从 Series 构造</strong>：使用 Series 构造 DataFrame。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">s1 = pd.Series([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])</span><br><span class="line">s2 = pd.Series([<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>])</span><br><span class="line">df = pd.DataFrame(&#123;<span class="string">&#x27;A&#x27;</span>: s1, <span class="string">&#x27;B&#x27;</span>: s2&#125;)</span><br></pre></td></tr></table></figure>
+
+<h3 id="构造-Series："><a href="#构造-Series：" class="headerlink" title="构造 Series："></a>构造 Series：</h3><p><a href="/images/posts/pandas/series.svg"><img src="/images/posts/pandas/series.svg" alt="pandas 官方图解：从 DataFrame 的单列得到一维 Series" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<ol>
+<li><strong>从列表构造</strong>：使用列表构造 Series。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">s = pd.Series([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])</span><br></pre></td></tr></table></figure>
+
+<ol start="2">
+<li><strong>从 NumPy 数组构造</strong>：使用 NumPy 数组构造 Series。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">arr = np.array([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>])</span><br><span class="line">s = pd.Series(arr)</span><br></pre></td></tr></table></figure>
+
+<ol start="3">
+<li><strong>从字典构造</strong>：使用字典构造 Series，字典的键作为索引。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">data = &#123;<span class="string">&#x27;a&#x27;</span>: <span class="number">1</span>, <span class="string">&#x27;b&#x27;</span>: <span class="number">2</span>, <span class="string">&#x27;c&#x27;</span>: <span class="number">3</span>, <span class="string">&#x27;d&#x27;</span>: <span class="number">4</span>&#125;</span><br><span class="line">s = pd.Series(data)</span><br></pre></td></tr></table></figure>
+
+<ol start="4">
+<li><strong>从标量值构造</strong>：使用标量值构造 Series，指定索引长度。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">s = pd.Series(<span class="number">5</span>, index=[<span class="string">&#x27;a&#x27;</span>, <span class="string">&#x27;b&#x27;</span>, <span class="string">&#x27;c&#x27;</span>])</span><br></pre></td></tr></table></figure>
+
+<p>这些是构造 DataFrame 和 Series 最常见的方法，根据数据的来源和形式选择合适的构造方式。</p>
+<hr>
+<p>在 Pandas 中，<code>iloc</code>、<code>loc</code>、<code>at</code> 和 <code>iat</code> 是用于访问数据的四种方法，它们之间的区别和使用方法如下：</p>
+<ol>
+<li><code>iloc</code>：通过整数位置来访问数据。你可以使用行号和列号来获取数据。行和列的编号都是从 0 开始的。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建一个示例 DataFrame</span></span><br><span class="line">df = pd.DataFrame(&#123;<span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], <span class="string">&#x27;B&#x27;</span>: [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]&#125;)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 通过整数位置访问数据</span></span><br><span class="line"><span class="built_in">print</span>(df.iloc[<span class="number">0</span>, <span class="number">1</span>])  <span class="comment"># 输出第 0 行、第 1 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
+
+<ol start="2">
+<li><code>loc</code>：通过标签来访问数据。你可以使用行标签和列标签来获取数据。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 使用 loc 访问数据</span></span><br><span class="line"><span class="built_in">print</span>(df.loc[<span class="number">0</span>, <span class="string">&#x27;B&#x27;</span>])  <span class="comment"># 输出第 0 行、&#x27;B&#x27; 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
+
+<ol start="3">
+<li><code>at</code>：通过标签快速访问标量值。类似于 <code>loc</code>，但 <code>at</code> 只能用于获取单个元素，速度更快。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 使用 at 访问单个元素</span></span><br><span class="line"><span class="built_in">print</span>(df.at[<span class="number">0</span>, <span class="string">&#x27;B&#x27;</span>])  <span class="comment"># 输出第 0 行、&#x27;B&#x27; 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
+
+<ol start="4">
+<li><code>iat</code>：通过整数位置快速访问标量值。类似于 <code>iloc</code>，但 <code>iat</code> 只能用于获取单个元素，速度更快。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 使用 iat 访问单个元素</span></span><br><span class="line"><span class="built_in">print</span>(df.iat[<span class="number">0</span>, <span class="number">1</span>])  <span class="comment"># 输出第 0 行、第 1 列的元素，这里输出的是 4</span></span><br></pre></td></tr></table></figure>
+
+<p>总结一下：</p>
 <ul>
-<li><strong>系统代理</strong>：将其设置为 <strong>自动配置系统代理</strong>。此时底部图标会变为红色。</li>
-<li><strong>路由</strong>：将其设置为 <strong>绕过大陆</strong>。这可以确保访问百度、淘宝等国内网站时不走代理，访问 YouTube、Google 时才加速。</li>
-</ul>
-<h3 id="3-测试网络"><a href="#3-测试网络" class="headerlink" title="3. 测试网络"></a>3. 测试网络</h3><p>打开浏览器，尝试访问 Google。如果能正常打开，恭喜，配置已成功。</p>
-<h2 id="高级设置说明"><a href="#高级设置说明" class="headerlink" title="高级设置说明"></a>高级设置说明</h2><h3 id="TUN-模式"><a href="#TUN-模式" class="headerlink" title="TUN 模式"></a>TUN 模式</h3><p>在软件底部可以找到 TUN 模式开关。</p>
-<ul>
-<li><strong>作用</strong>：接管整机流量。对于一些不遵循系统代理的浏览器插件、游戏或特定软件非常有用。</li>
-<li><strong>建议</strong>：普通网页浏览不需要开启，仅在某些软件无法正常代理时开启。</li>
-</ul>
-<h3 id="核心选择"><a href="#核心选择" class="headerlink" title="核心选择"></a>核心选择</h3><p>v2rayN 支持切换 Xray-core、sing-box 等核心。目前大部分订阅链接都支持 Xray，保持默认即可。</p>
-<h2 id="常见问题排查-FAQ"><a href="#常见问题排查-FAQ" class="headerlink" title="常见问题排查 FAQ"></a>常见问题排查 FAQ</h2><h3 id="1-软件开启了但无法上网？"><a href="#1-软件开启了但无法上网？" class="headerlink" title="1. 软件开启了但无法上网？"></a>1. 软件开启了但无法上网？</h3><ul>
-<li>检查系统时间是否准确（误差不能超过 90 秒，否则无法连接）。</li>
-<li>确认系统代理是否已设为“自动配置系统代理”。</li>
-<li>尝试更换其他节点进行连接。</li>
-</ul>
-<h3 id="2-点击更新订阅失败？"><a href="#2-点击更新订阅失败？" class="headerlink" title="2. 点击更新订阅失败？"></a>2. 点击更新订阅失败？</h3><ul>
-<li>请确认你的网络能够访问订阅地址，或者尝试更换不同的网络环境。</li>
-<li>确认订阅链接是否过期或被服务商重置。</li>
+<li>当你知道你要访问的数据的位置时，使用 <code>iloc</code> 和 <code>iat</code>，它们更快。其中iat获取单个元素</li>
+<li>当你知道你要访问的数据的标签时，使用 <code>loc</code> 和 <code>at</code>，它们更直观。其中at获取单个元素</li>
 </ul>
 ]]></content>
       <categories>
-        <category>软件</category>
+        <category>笔记</category>
       </categories>
       <tags>
-        <tag>工具</tag>
+        <tag>Python</tag>
+        <tag>数据结构</tag>
       </tags>
   </entry>
   <entry>
@@ -1667,76 +1617,74 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>三数之和:排序+双指针</title>
-    <url>/2024/07/24/%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C%EF%BC%9A%E6%8E%92%E5%BA%8F+%E5%8F%8C%E6%8C%87%E9%92%88/</url>
-    <content><![CDATA[<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p>给你一个整数数组 <code>nums</code> ，判断是否存在三元组 <code>[nums[i], nums[j], nums[k]]</code> 满足 <code>i != j</code>、<code>i != k</code> 且 <code>j != k</code> ，同时还满足 <code>nums[i] + nums[j] + nums[k] == 0</code> 。请你返回所有和为 <code>0</code> 且不重复的三元组。</p>
-<p><strong>注意：</strong>答案中不可以包含重复的三元组。</p>
-<p><strong>示例 1：</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">输入：nums = [-1,0,1,2,-1,-4]</span><br><span class="line">输出：[[-1,-1,2],[-1,0,1]]</span><br><span class="line">解释：</span><br><span class="line">nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0 。</span><br><span class="line">nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0 。</span><br><span class="line">nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0 。</span><br><span class="line">不同的三元组是 [-1,0,1] 和 [-1,-1,2] 。</span><br><span class="line">注意，输出的顺序和三元组的顺序并不重要。</span><br></pre></td></tr></table></figure>
-
-<p><strong>示例 2：</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">输入：nums = [0,1,1]</span><br><span class="line">输出：[]</span><br><span class="line">解释：唯一可能的三元组和不为 0 。</span><br></pre></td></tr></table></figure>
-
-<p><strong>示例 3：</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">输入：nums = [0,0,0]</span><br><span class="line">输出：[[0,0,0]]</span><br><span class="line">解释：唯一可能的三元组和为 0 。</span><br></pre></td></tr></table></figure>
-
-<p><strong>提示：</strong></p>
+    <title>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</title>
+    <url>/2026/03/26/v2rayN-%E6%96%B0%E6%89%8B%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%95%99%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%88%B0%E8%8A%82%E7%82%B9%E9%85%8D%E7%BD%AE%E5%85%A8%E6%B5%81%E7%A8%8B/</url>
+    <content><![CDATA[<p><a href="/images/posts/v2rayn/v2rayn-icon.png"><img src="/images/posts/v2rayn/v2rayn-icon.png" alt="v2rayN 官方应用图标" loading="lazy" style="width:75%;max-width:128px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h1 id="v2rayN-新手保姆级教程：从下载安装到节点配置全流程"><a href="#v2rayN-新手保姆级教程：从下载安装到节点配置全流程" class="headerlink" title="v2rayN 新手保姆级教程：从下载安装到节点配置全流程"></a>v2rayN 新手保姆级教程：从下载安装到节点配置全流程</h1><p>v2rayN 是目前功能最强大、最受欢迎的图形化代理客户端之一。随着 7.x 版本的发布，它不仅在 Windows 上表现卓越，更通过 Avalonia 框架完美支持了 macOS 和 Linux 系统。它支持多种协议，包括 VMess、VLESS (Reality)、Shadowsocks、Trojan 及 Hysteria2。</p>
+<p>如果你是第一次接触 v2rayN，本教程将手把手带你完成从下载到成功开启代理的全过程。</p>
+<h2 id="第一步：下载与安装"><a href="#第一步：下载与安装" class="headerlink" title="第一步：下载与安装"></a>第一步：下载与安装</h2><h3 id="1-获取软件"><a href="#1-获取软件" class="headerlink" title="1. 获取软件"></a>1. 获取软件</h3><p>为了确保安全性与下载速度，建议通过以下渠道获取：</p>
 <ul>
-<li><code>3 &lt;= nums.length &lt;= 3000</code></li>
-<li><code>-105 &lt;= nums[i] &lt;= 105</code></li>
+<li><strong>GitHub 官方发布页</strong>：<a href="https://github.com/2dust/v2rayN/releases">2dust&#x2F;v2rayN&#x2F;releases</a></li>
 </ul>
-<h2 id="题解"><a href="#题解" class="headerlink" title="题解"></a>题解</h2><p><strong>排序 + 双指针</strong><br>本题的难点在于如何去除重复解。</p>
-<p><a href="/images/posts/three-sum/two-pointer-principle.png"><img src="/images/posts/three-sum/two-pointer-principle.png" alt="三数之和双指针图解：固定外层下标后，让左右指针向中间移动" loading="lazy" style="width:75%;max-width:770px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>算法流程</strong>：<br>特判，对于数组长度 n，如果数组为 null 或者数组长度小于 3，返回 []。<br>对数组进行排序。<br><strong>遍历排序后数组</strong>：<br>若 nums[i]&gt;0：因为已经排序好，所以后面不可能有三个数加和等于 0，直接返回结果。<br>对于重复元素：跳过，避免出现重复解<br>令左指针 L&#x3D;i+1，右指针 R&#x3D;n−1，当 L&lt;R 时，执行循环：<br>当 nums[i]+nums[L]+nums[R]&#x3D;&#x3D;0，执行循环，判断左界和右界是否和下一位置重复，去除重复解。并同时将 L,R 移到下一位置，寻找新的解<br>若和大于 0，说明 nums[R] 太大，R 左移<br>若和小于 0，说明 nums[L] 太小，L 右移<br>复杂度分析<br>时间复杂度：O(n<sup>2</sup>)，数组排序 O(NlogN)，遍历数组 O(n)，双指针遍历 O(n)，总体 O(NlogN)+O(n)∗O(n)，O(n<sup>2</sup>)<br>空间复杂度：O(1)</p>
-<p><strong>Python:</strong></p>
-<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span>:</span><br><span class="line">  <span class="keyword">def</span> <span class="title function_">threeSum</span>(<span class="params">self, nums: <span class="type">List</span>[<span class="built_in">int</span>]</span>) -&gt; <span class="type">List</span>[<span class="type">List</span>[<span class="built_in">int</span>]]:</span><br><span class="line">    n=<span class="built_in">len</span>(nums)</span><br><span class="line">    res=[]</span><br><span class="line">    <span class="keyword">if</span>(<span class="keyword">not</span> nums <span class="keyword">or</span> n&lt;<span class="number">3</span>):</span><br><span class="line">        <span class="keyword">return</span> []</span><br><span class="line">    nums.sort()</span><br><span class="line">    res=[]</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">        <span class="keyword">if</span>(nums[i]&gt;<span class="number">0</span>):</span><br><span class="line">            <span class="keyword">return</span> res</span><br><span class="line">        <span class="keyword">if</span>(i&gt;<span class="number">0</span> <span class="keyword">and</span> nums[i]==nums[i-<span class="number">1</span>]):</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        L=i+<span class="number">1</span></span><br><span class="line">        R=n-<span class="number">1</span></span><br><span class="line">        <span class="keyword">while</span>(L&lt;R):</span><br><span class="line">            <span class="keyword">if</span>(nums[i]+nums[L]+nums[R]==<span class="number">0</span>):</span><br><span class="line">                res.append([nums[i],nums[L],nums[R]])</span><br><span class="line">                <span class="keyword">while</span>(L&lt;R <span class="keyword">and</span> nums[L]==nums[L+<span class="number">1</span>]):</span><br><span class="line">                    L=L+<span class="number">1</span></span><br><span class="line">                <span class="keyword">while</span>(L&lt;R <span class="keyword">and</span> nums[R]==nums[R-<span class="number">1</span>]):</span><br><span class="line">                    R=R-<span class="number">1</span></span><br><span class="line">                L=L+<span class="number">1</span></span><br><span class="line">                R=R-<span class="number">1</span></span><br><span class="line">            <span class="keyword">elif</span>(nums[i]+nums[L]+nums[R]&gt;<span class="number">0</span>):</span><br><span class="line">                R=R-<span class="number">1</span></span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                L=L+<span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br></pre></td></tr></table></figure>
-
-<p><strong>Java:</strong></p>
-<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> List&lt;List&lt;Integer&gt;&gt; <span class="title function_">threeSum</span><span class="params">(<span class="type">int</span>[] nums)</span> &#123;</span><br><span class="line">        <span class="type">int</span> <span class="variable">n</span> <span class="operator">=</span> nums.length;</span><br><span class="line">        List&lt;List&lt;Integer&gt;&gt; res = <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">        <span class="keyword">if</span> (nums == <span class="literal">null</span> || n &lt; <span class="number">3</span>)</span><br><span class="line">            <span class="keyword">return</span> res;       </span><br><span class="line">        Arrays.sort(nums);</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (nums[i] &gt; <span class="number">0</span>)</span><br><span class="line">                <span class="keyword">return</span> res;           </span><br><span class="line">            <span class="keyword">if</span> (i &gt; <span class="number">0</span> &amp;&amp; nums[i] == nums[i - <span class="number">1</span>])</span><br><span class="line">                <span class="keyword">continue</span>;          </span><br><span class="line">            <span class="type">int</span> <span class="variable">L</span> <span class="operator">=</span> i + <span class="number">1</span>, R = n - <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">while</span> (L &lt; R) &#123;</span><br><span class="line">                <span class="type">int</span> <span class="variable">sum</span> <span class="operator">=</span> nums[i] + nums[L] + nums[R];</span><br><span class="line">        </span><br><span class="line">                <span class="keyword">if</span> (sum == <span class="number">0</span>) &#123;</span><br><span class="line">                    res.add(Arrays.asList(nums[i], nums[L], nums[R]));</span><br><span class="line">                    <span class="keyword">while</span> (L &lt; R &amp;&amp; nums[L] == nums[L + <span class="number">1</span>]) L++;</span><br><span class="line">                    <span class="keyword">while</span> (L &lt; R &amp;&amp; nums[R] == nums[R - <span class="number">1</span>]) R--;</span><br><span class="line">                    L++;</span><br><span class="line">                    R--;</span><br><span class="line">                &#125; <span class="keyword">else</span> <span class="keyword">if</span> (sum &gt; <span class="number">0</span>) &#123;</span><br><span class="line">                    R--;</span><br><span class="line">                &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                    L++;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>算法</category>
-      </categories>
-      <tags>
-        <tag>Python</tag>
-        <tag>算法</tag>
-        <tag>Java</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>一文带你深入理解CSMA/CD和CSMA/CA</title>
-    <url>/2024/10/14/%E4%B8%80%E6%96%87%E5%B8%A6%E4%BD%A0%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3CSMA-CD%E5%92%8CCSMA-CA/</url>
-    <content><![CDATA[<p>CSMA&#x2F;CD（Carrier Sense Multiple Access with Collision Detection）和CSMA&#x2F;CA（Carrier Sense Multiple Access with Collision Avoidance）都是网络通信中用来控制多个设备如何共享同一通信介质（比如以太网）的协议。它们都属于CSMA（Carrier Sense Multiple Access）家族，意思是“载波侦听多路访问”，但处理冲突的方式不同。</p>
-<h3 id="CSMA-CD（以太网常用）"><a href="#CSMA-CD（以太网常用）" class="headerlink" title="CSMA&#x2F;CD（以太网常用）"></a>CSMA&#x2F;CD（以太网常用）</h3><p><a href="/images/posts/csma/collision-detection.png"><img src="/images/posts/csma/collision-detection.png" alt="CSMA/CD 中文碰撞检测时序图：信号传播、检测碰撞与停止发送" loading="lazy" style="width:75%;max-width:877px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>通俗解释：</strong><br>想象一下，你在一个嘈杂的咖啡馆里，想要和朋友聊天。你先看看周围（载波侦听），如果没人在说话（没有信号），你就开口说话。但如果你发现有人在说话（检测到信号），你就等他们说完再开口。如果在你说话的时候，你发现有人也在说话（冲突检测），你就停下来，等一会儿再试。</p>
-<p><strong>特点：</strong></p>
+<h3 id="2-下载哪个文件？"><a href="#2-下载哪个文件？" class="headerlink" title="2. 下载哪个文件？"></a>2. 下载哪个文件？</h3><p>对于大多数 Windows 10&#x2F;11 用户，我们推荐下载： <strong><code>v2rayN-windows-64-SelfContained.zip</code></strong></p>
+<p>这个包的优势在于：</p>
 <ul>
-<li><strong>冲突检测：</strong> 如果两个设备同时发送数据，它们会检测到冲突，然后停止发送，等待随机时间后再次尝试。</li>
-<li><strong>使用场景：</strong> 适用于有线网络，如以太网。在有线网络中，电信号的传播速度快，所以即使发生冲突，也能很快检测到并处理。</li>
+<li><strong>解压即用</strong>：内置了所有必需的核心组件。</li>
+<li><strong>环境免安装</strong>：无需手动安装 Microsoft .NET 运行环境。</li>
 </ul>
-<h3 id="CSMA-CA（无线网络常用）"><a href="#CSMA-CA（无线网络常用）" class="headerlink" title="CSMA&#x2F;CA（无线网络常用）"></a>CSMA&#x2F;CA（无线网络常用）</h3><p><a href="/images/posts/csma/csma-ca.svg"><img src="/images/posts/csma/csma-ca.svg" alt="CSMA/CA 矢量流程图：信道侦听、随机退避与 RTS/CTS 交换" loading="lazy" style="width:75%;max-width:680px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<p><strong>通俗解释：</strong><br>现在想象你在同一个咖啡馆里，但这次你和朋友通过手语交流。在你开始“说话”之前，你先看看周围有没有人也在用手语（载波侦听）。如果没有，你就开始。如果你发现有人开始“说话”了，你就等他们说完（冲突避免）。你不会等到冲突发生后才停止，而是通过一些策略来避免它。</p>
-<p><strong>特点：</strong></p>
-<ul>
-<li><strong>冲突避免：</strong> 在发送数据之前，设备会使用一种称为“退避算法”的机制来避免冲突。如果检测到信道忙，它会等待一段时间再尝试。</li>
-<li><strong>使用场景：</strong> 适用于无线网络，如Wi-Fi。无线信号的传播速度比有线慢，所以冲突检测不太实用。CSMA&#x2F;CA通过避免冲突来提高效率。</li>
-</ul>
-<h3 id="异同点："><a href="#异同点：" class="headerlink" title="异同点："></a>异同点：</h3><ul>
-<li><strong>相同点：</strong> 两者都是CSMA的变体，都需要在发送数据前先检测信道是否空闲。</li>
-<li><strong>不同点：</strong><ul>
-<li><strong>冲突处理：</strong> CSMA&#x2F;CD在冲突发生后处理，而CSMA&#x2F;CA在冲突可能发生前就采取措施避免。</li>
-<li><strong>适用场景：</strong> CSMA&#x2F;CD适用于有线网络，CSMA&#x2F;CA适用于无线网络。</li>
-<li><strong>效率：</strong> 在无线网络中，CSMA&#x2F;CA通常比CSMA&#x2F;CD更有效，因为它减少了因冲突导致的重传。</li>
-</ul>
+<h3 id="3-安装与运行"><a href="#3-安装与运行" class="headerlink" title="3. 安装与运行"></a>3. 安装与运行</h3><ol>
+<li>将下载的压缩包解压到一个固定的位置（建议不要放在桌面或 C 盘，推荐放在 D 盘或 E 盘文件夹中）。</li>
+<li>在解压后的文件夹中，找到 <strong>v2rayN.exe</strong> (Windows 用户) 或对应的运行图标。</li>
+<li><strong>重要</strong>：Windows 用户建议右键点击程序，选择 “以管理员身份运行”，以确保代理权限正常。</li>
+</ol>
+<p><em>注意：如果运行报错提示缺少组件，请根据提示安装 .NET 8.0 Desktop Runtime。</em></p>
+<h2 id="第二步：添加节点订阅"><a href="#第二步：添加节点订阅" class="headerlink" title="第二步：添加节点订阅"></a>第二步：添加节点订阅</h2><p>v2rayN 本身只是一个工具，你需要导入有效的服务器节点（订阅链接）才能访问网络。</p>
+<h3 id="1-获取订阅地址"><a href="#1-获取订阅地址" class="headerlink" title="1. 获取订阅地址"></a>1. 获取订阅地址</h3><p>通常你可以从自己购买的加速服务（机场）后台复制 V2Ray 订阅链接。</p>
+<p>我们以<a href="https://go.v2rayn.co/yf">扬帆云机场</a>为例，购买订阅服务后登录机场服务商的后台，点击订阅链接并复制订阅地址：</p>
+<h3 id="2-导入软件"><a href="#2-导入软件" class="headerlink" title="2. 导入软件"></a>2. 导入软件</h3><ol>
+<li><p>打开 v2rayN 主界面。</p>
 </li>
+<li><p>点击顶部菜单栏的 <strong>订阅分组</strong>，选择 <strong>订阅分组设置</strong>。</p>
+</li>
+<li><p>在弹出的窗口中点击 <strong>添加</strong>。</p>
+</li>
+<li><p>在 <strong>别名</strong> 处随便填写，在 <strong>可选地址 (url)</strong> 处粘贴你刚才复制的订阅链接。</p>
+</li>
+<li><p>点击 <strong>确定</strong> 保存。</p>
+</li>
+<li><p>回到主界面，点击 <strong>订阅分组</strong> -&gt; **更新全部订阅 (不通过代理)**。</p>
+</li>
+</ol>
+<p>操作完成后，你应该能看到列表中出现了一排节点。</p>
+<h2 id="第三步：开启代理与模式选择"><a href="#第三步：开启代理与模式选择" class="headerlink" title="第三步：开启代理与模式选择"></a>第三步：开启代理与模式选择</h2><p>这是最关键的一步，决定了电脑是否已经处于代理加速状态。</p>
+<h3 id="1-选择节点"><a href="#1-选择节点" class="headerlink" title="1. 选择节点"></a>1. 选择节点</h3><p>在节点列表中，左键点击选中一个想使用的节点，然后按键盘上的Enter (回车)。当节点的别名变色或显示“活动”状态时，表示已选中。</p>
+<h3 id="2-设置系统代理"><a href="#2-设置系统代理" class="headerlink" title="2. 设置系统代理"></a>2. 设置系统代理</h3><p>在软件界面的<strong>最底部图标栏</strong>，找到以下三项关键设置：</p>
+<ul>
+<li><strong>系统代理</strong>：将其设置为 <strong>自动配置系统代理</strong>。此时底部图标会变为红色。</li>
+<li><strong>路由</strong>：将其设置为 <strong>绕过大陆</strong>。这可以确保访问百度、淘宝等国内网站时不走代理，访问 YouTube、Google 时才加速。</li>
 </ul>
-<p>简单来说，CSMA&#x2F;CD像是在咖啡馆里大声说话，如果撞上了就停下来，等会儿再说；而CSMA&#x2F;CA像是用手语交流，如果看到别人也在“说话”，就等他们说完再说。</p>
+<h3 id="3-测试网络"><a href="#3-测试网络" class="headerlink" title="3. 测试网络"></a>3. 测试网络</h3><p>打开浏览器，尝试访问 Google。如果能正常打开，恭喜，配置已成功。</p>
+<h2 id="高级设置说明"><a href="#高级设置说明" class="headerlink" title="高级设置说明"></a>高级设置说明</h2><h3 id="TUN-模式"><a href="#TUN-模式" class="headerlink" title="TUN 模式"></a>TUN 模式</h3><p>在软件底部可以找到 TUN 模式开关。</p>
+<ul>
+<li><strong>作用</strong>：接管整机流量。对于一些不遵循系统代理的浏览器插件、游戏或特定软件非常有用。</li>
+<li><strong>建议</strong>：普通网页浏览不需要开启，仅在某些软件无法正常代理时开启。</li>
+</ul>
+<h3 id="核心选择"><a href="#核心选择" class="headerlink" title="核心选择"></a>核心选择</h3><p>v2rayN 支持切换 Xray-core、sing-box 等核心。目前大部分订阅链接都支持 Xray，保持默认即可。</p>
+<h2 id="常见问题排查-FAQ"><a href="#常见问题排查-FAQ" class="headerlink" title="常见问题排查 FAQ"></a>常见问题排查 FAQ</h2><h3 id="1-软件开启了但无法上网？"><a href="#1-软件开启了但无法上网？" class="headerlink" title="1. 软件开启了但无法上网？"></a>1. 软件开启了但无法上网？</h3><ul>
+<li>检查系统时间是否准确（误差不能超过 90 秒，否则无法连接）。</li>
+<li>确认系统代理是否已设为“自动配置系统代理”。</li>
+<li>尝试更换其他节点进行连接。</li>
+</ul>
+<h3 id="2-点击更新订阅失败？"><a href="#2-点击更新订阅失败？" class="headerlink" title="2. 点击更新订阅失败？"></a>2. 点击更新订阅失败？</h3><ul>
+<li>请确认你的网络能够访问订阅地址，或者尝试更换不同的网络环境。</li>
+<li>确认订阅链接是否过期或被服务商重置。</li>
+</ul>
 ]]></content>
       <categories>
-        <category>杂谈</category>
+        <category>软件</category>
       </categories>
       <tags>
-        <tag>计算机网络</tag>
+        <tag>工具</tag>
       </tags>
   </entry>
   <entry>
@@ -1834,6 +1782,79 @@ flowchart LR
       </categories>
       <tags>
         <tag>计算机网络</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>一文带你深入理解CSMA/CD和CSMA/CA</title>
+    <url>/2024/10/14/%E4%B8%80%E6%96%87%E5%B8%A6%E4%BD%A0%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3CSMA-CD%E5%92%8CCSMA-CA/</url>
+    <content><![CDATA[<p>CSMA&#x2F;CD（Carrier Sense Multiple Access with Collision Detection）和CSMA&#x2F;CA（Carrier Sense Multiple Access with Collision Avoidance）都是网络通信中用来控制多个设备如何共享同一通信介质（比如以太网）的协议。它们都属于CSMA（Carrier Sense Multiple Access）家族，意思是“载波侦听多路访问”，但处理冲突的方式不同。</p>
+<h3 id="CSMA-CD（以太网常用）"><a href="#CSMA-CD（以太网常用）" class="headerlink" title="CSMA&#x2F;CD（以太网常用）"></a>CSMA&#x2F;CD（以太网常用）</h3><p><a href="/images/posts/csma/collision-detection.png"><img src="/images/posts/csma/collision-detection.png" alt="CSMA/CD 中文碰撞检测时序图：信号传播、检测碰撞与停止发送" loading="lazy" style="width:75%;max-width:877px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>通俗解释：</strong><br>想象一下，你在一个嘈杂的咖啡馆里，想要和朋友聊天。你先看看周围（载波侦听），如果没人在说话（没有信号），你就开口说话。但如果你发现有人在说话（检测到信号），你就等他们说完再开口。如果在你说话的时候，你发现有人也在说话（冲突检测），你就停下来，等一会儿再试。</p>
+<p><strong>特点：</strong></p>
+<ul>
+<li><strong>冲突检测：</strong> 如果两个设备同时发送数据，它们会检测到冲突，然后停止发送，等待随机时间后再次尝试。</li>
+<li><strong>使用场景：</strong> 适用于有线网络，如以太网。在有线网络中，电信号的传播速度快，所以即使发生冲突，也能很快检测到并处理。</li>
+</ul>
+<h3 id="CSMA-CA（无线网络常用）"><a href="#CSMA-CA（无线网络常用）" class="headerlink" title="CSMA&#x2F;CA（无线网络常用）"></a>CSMA&#x2F;CA（无线网络常用）</h3><p><a href="/images/posts/csma/csma-ca.svg"><img src="/images/posts/csma/csma-ca.svg" alt="CSMA/CA 矢量流程图：信道侦听、随机退避与 RTS/CTS 交换" loading="lazy" style="width:75%;max-width:680px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>通俗解释：</strong><br>现在想象你在同一个咖啡馆里，但这次你和朋友通过手语交流。在你开始“说话”之前，你先看看周围有没有人也在用手语（载波侦听）。如果没有，你就开始。如果你发现有人开始“说话”了，你就等他们说完（冲突避免）。你不会等到冲突发生后才停止，而是通过一些策略来避免它。</p>
+<p><strong>特点：</strong></p>
+<ul>
+<li><strong>冲突避免：</strong> 在发送数据之前，设备会使用一种称为“退避算法”的机制来避免冲突。如果检测到信道忙，它会等待一段时间再尝试。</li>
+<li><strong>使用场景：</strong> 适用于无线网络，如Wi-Fi。无线信号的传播速度比有线慢，所以冲突检测不太实用。CSMA&#x2F;CA通过避免冲突来提高效率。</li>
+</ul>
+<h3 id="异同点："><a href="#异同点：" class="headerlink" title="异同点："></a>异同点：</h3><ul>
+<li><strong>相同点：</strong> 两者都是CSMA的变体，都需要在发送数据前先检测信道是否空闲。</li>
+<li><strong>不同点：</strong><ul>
+<li><strong>冲突处理：</strong> CSMA&#x2F;CD在冲突发生后处理，而CSMA&#x2F;CA在冲突可能发生前就采取措施避免。</li>
+<li><strong>适用场景：</strong> CSMA&#x2F;CD适用于有线网络，CSMA&#x2F;CA适用于无线网络。</li>
+<li><strong>效率：</strong> 在无线网络中，CSMA&#x2F;CA通常比CSMA&#x2F;CD更有效，因为它减少了因冲突导致的重传。</li>
+</ul>
+</li>
+</ul>
+<p>简单来说，CSMA&#x2F;CD像是在咖啡馆里大声说话，如果撞上了就停下来，等会儿再说；而CSMA&#x2F;CA像是用手语交流，如果看到别人也在“说话”，就等他们说完再说。</p>
+]]></content>
+      <categories>
+        <category>杂谈</category>
+      </categories>
+      <tags>
+        <tag>计算机网络</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>三数之和:排序+双指针</title>
+    <url>/2024/07/24/%E4%B8%89%E6%95%B0%E4%B9%8B%E5%92%8C%EF%BC%9A%E6%8E%92%E5%BA%8F+%E5%8F%8C%E6%8C%87%E9%92%88/</url>
+    <content><![CDATA[<h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p>给你一个整数数组 <code>nums</code> ，判断是否存在三元组 <code>[nums[i], nums[j], nums[k]]</code> 满足 <code>i != j</code>、<code>i != k</code> 且 <code>j != k</code> ，同时还满足 <code>nums[i] + nums[j] + nums[k] == 0</code> 。请你返回所有和为 <code>0</code> 且不重复的三元组。</p>
+<p><strong>注意：</strong>答案中不可以包含重复的三元组。</p>
+<p><strong>示例 1：</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">输入：nums = [-1,0,1,2,-1,-4]</span><br><span class="line">输出：[[-1,-1,2],[-1,0,1]]</span><br><span class="line">解释：</span><br><span class="line">nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0 。</span><br><span class="line">nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0 。</span><br><span class="line">nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0 。</span><br><span class="line">不同的三元组是 [-1,0,1] 和 [-1,-1,2] 。</span><br><span class="line">注意，输出的顺序和三元组的顺序并不重要。</span><br></pre></td></tr></table></figure>
+
+<p><strong>示例 2：</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">输入：nums = [0,1,1]</span><br><span class="line">输出：[]</span><br><span class="line">解释：唯一可能的三元组和不为 0 。</span><br></pre></td></tr></table></figure>
+
+<p><strong>示例 3：</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">输入：nums = [0,0,0]</span><br><span class="line">输出：[[0,0,0]]</span><br><span class="line">解释：唯一可能的三元组和为 0 。</span><br></pre></td></tr></table></figure>
+
+<p><strong>提示：</strong></p>
+<ul>
+<li><code>3 &lt;= nums.length &lt;= 3000</code></li>
+<li><code>-105 &lt;= nums[i] &lt;= 105</code></li>
+</ul>
+<h2 id="题解"><a href="#题解" class="headerlink" title="题解"></a>题解</h2><p><strong>排序 + 双指针</strong><br>本题的难点在于如何去除重复解。</p>
+<p><a href="/images/posts/three-sum/two-pointer-principle.png"><img src="/images/posts/three-sum/two-pointer-principle.png" alt="三数之和双指针图解：固定外层下标后，让左右指针向中间移动" loading="lazy" style="width:75%;max-width:770px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<p><strong>算法流程</strong>：<br>特判，对于数组长度 n，如果数组为 null 或者数组长度小于 3，返回 []。<br>对数组进行排序。<br><strong>遍历排序后数组</strong>：<br>若 nums[i]&gt;0：因为已经排序好，所以后面不可能有三个数加和等于 0，直接返回结果。<br>对于重复元素：跳过，避免出现重复解<br>令左指针 L&#x3D;i+1，右指针 R&#x3D;n−1，当 L&lt;R 时，执行循环：<br>当 nums[i]+nums[L]+nums[R]&#x3D;&#x3D;0，执行循环，判断左界和右界是否和下一位置重复，去除重复解。并同时将 L,R 移到下一位置，寻找新的解<br>若和大于 0，说明 nums[R] 太大，R 左移<br>若和小于 0，说明 nums[L] 太小，L 右移<br>复杂度分析<br>时间复杂度：O(n<sup>2</sup>)，数组排序 O(NlogN)，遍历数组 O(n)，双指针遍历 O(n)，总体 O(NlogN)+O(n)∗O(n)，O(n<sup>2</sup>)<br>空间复杂度：O(1)</p>
+<p><strong>Python:</strong></p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span>:</span><br><span class="line">  <span class="keyword">def</span> <span class="title function_">threeSum</span>(<span class="params">self, nums: <span class="type">List</span>[<span class="built_in">int</span>]</span>) -&gt; <span class="type">List</span>[<span class="type">List</span>[<span class="built_in">int</span>]]:</span><br><span class="line">    n=<span class="built_in">len</span>(nums)</span><br><span class="line">    res=[]</span><br><span class="line">    <span class="keyword">if</span>(<span class="keyword">not</span> nums <span class="keyword">or</span> n&lt;<span class="number">3</span>):</span><br><span class="line">        <span class="keyword">return</span> []</span><br><span class="line">    nums.sort()</span><br><span class="line">    res=[]</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">        <span class="keyword">if</span>(nums[i]&gt;<span class="number">0</span>):</span><br><span class="line">            <span class="keyword">return</span> res</span><br><span class="line">        <span class="keyword">if</span>(i&gt;<span class="number">0</span> <span class="keyword">and</span> nums[i]==nums[i-<span class="number">1</span>]):</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        L=i+<span class="number">1</span></span><br><span class="line">        R=n-<span class="number">1</span></span><br><span class="line">        <span class="keyword">while</span>(L&lt;R):</span><br><span class="line">            <span class="keyword">if</span>(nums[i]+nums[L]+nums[R]==<span class="number">0</span>):</span><br><span class="line">                res.append([nums[i],nums[L],nums[R]])</span><br><span class="line">                <span class="keyword">while</span>(L&lt;R <span class="keyword">and</span> nums[L]==nums[L+<span class="number">1</span>]):</span><br><span class="line">                    L=L+<span class="number">1</span></span><br><span class="line">                <span class="keyword">while</span>(L&lt;R <span class="keyword">and</span> nums[R]==nums[R-<span class="number">1</span>]):</span><br><span class="line">                    R=R-<span class="number">1</span></span><br><span class="line">                L=L+<span class="number">1</span></span><br><span class="line">                R=R-<span class="number">1</span></span><br><span class="line">            <span class="keyword">elif</span>(nums[i]+nums[L]+nums[R]&gt;<span class="number">0</span>):</span><br><span class="line">                R=R-<span class="number">1</span></span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                L=L+<span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br></pre></td></tr></table></figure>
+
+<p><strong>Java:</strong></p>
+<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.*;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> List&lt;List&lt;Integer&gt;&gt; <span class="title function_">threeSum</span><span class="params">(<span class="type">int</span>[] nums)</span> &#123;</span><br><span class="line">        <span class="type">int</span> <span class="variable">n</span> <span class="operator">=</span> nums.length;</span><br><span class="line">        List&lt;List&lt;Integer&gt;&gt; res = <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">        <span class="keyword">if</span> (nums == <span class="literal">null</span> || n &lt; <span class="number">3</span>)</span><br><span class="line">            <span class="keyword">return</span> res;       </span><br><span class="line">        Arrays.sort(nums);</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (nums[i] &gt; <span class="number">0</span>)</span><br><span class="line">                <span class="keyword">return</span> res;           </span><br><span class="line">            <span class="keyword">if</span> (i &gt; <span class="number">0</span> &amp;&amp; nums[i] == nums[i - <span class="number">1</span>])</span><br><span class="line">                <span class="keyword">continue</span>;          </span><br><span class="line">            <span class="type">int</span> <span class="variable">L</span> <span class="operator">=</span> i + <span class="number">1</span>, R = n - <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">while</span> (L &lt; R) &#123;</span><br><span class="line">                <span class="type">int</span> <span class="variable">sum</span> <span class="operator">=</span> nums[i] + nums[L] + nums[R];</span><br><span class="line">        </span><br><span class="line">                <span class="keyword">if</span> (sum == <span class="number">0</span>) &#123;</span><br><span class="line">                    res.add(Arrays.asList(nums[i], nums[L], nums[R]));</span><br><span class="line">                    <span class="keyword">while</span> (L &lt; R &amp;&amp; nums[L] == nums[L + <span class="number">1</span>]) L++;</span><br><span class="line">                    <span class="keyword">while</span> (L &lt; R &amp;&amp; nums[R] == nums[R - <span class="number">1</span>]) R--;</span><br><span class="line">                    L++;</span><br><span class="line">                    R--;</span><br><span class="line">                &#125; <span class="keyword">else</span> <span class="keyword">if</span> (sum &gt; <span class="number">0</span>) &#123;</span><br><span class="line">                    R--;</span><br><span class="line">                &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                    L++;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>算法</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>算法</tag>
+        <tag>Java</tag>
       </tags>
   </entry>
   <entry>
@@ -1935,6 +1956,33 @@ flowchart LR
 <p>　　别为了一天看起来很值钱，让往后余生过得廉价又拮据。</p>
 <p>　　所有道具会归还，所有排场会消散，所有热闹会落幕。</p>
 <p>　　<strong>灯光熄灭、宾客散尽之后，那个陪你早起晚睡、吃剩菜、扛房贷、渡低谷、接纳你所有普通和狼狈的人，才是这一生最珍贵的资产。</strong></p>
+]]></content>
+      <categories>
+        <category>杂谈</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>如果人生是一座牢笼，别把自己也弄丢了</title>
+    <url>/2026/12/01/%E5%A6%82%E6%9E%9C%E4%BA%BA%E7%94%9F%E6%98%AF%E4%B8%80%E5%BA%A7%E7%89%A2%E7%AC%BC%EF%BC%8C%E5%88%AB%E6%8A%8A%E8%87%AA%E5%B7%B1%E4%B9%9F%E5%BC%84%E4%B8%A2%E4%BA%86/</url>
+    <content><![CDATA[<style>
+.life-cage-essay > p { margin: 0; text-indent: 2em; line-height: 1.9; }
+</style>
+
+<p><a href="/images/posts/life-cage/life-constraints.jpg"><img src="/images/posts/life-cage/life-constraints.jpg" alt="工资、房贷、业绩、家庭与健康等生活压力词语密集交织的图片" loading="lazy" style="width:75%;max-width:600px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<div class="life-cage-essay">
+<p>人这一生，有时候像是住在一座没有围墙的牢笼里。年轻时被分数和前途追赶，工作后被收入和考核推着走，后来又有房贷、家庭、衰老与离别。很多时候，我们并没有停下脚步，却总觉得自己只是从一种束缚走进了另一种束缚。每天都有必须完成的事，每个阶段都有应该成为的样子，留给自己喘息的地方却越来越少。</p>
+<p>小时候，我们总以为长大就自由了。不用再被催着写作业，不用解释为什么晚睡，想去哪里就去哪里。后来才发现，校门外还有公司的门，作业后面还有报表，考试结束了，考核却没有结束。曾经盼着自己挣钱，后来每个月收到工资，先想的是房租、水电和还款日。一天还没真正属于自己，就已经被分配完了。</p>
+<p>这座牢笼最让人疲惫的地方，是它常常披着“你应该”的外衣。到了年纪应该结婚，结婚了应该买房，有了孩子应该给他更好的条件；工作要有上进心，生活要有体面，亲戚面前要拿得出手，朋友圈里也最好别显得太落魄。每一步似乎都有道理，每一个要求背后也都有现实的理由。可走着走着，我们越来越熟悉别人的期待，却越来越说不清自己究竟想过什么样的日子。</p>
+<p>当然，生活里并非所有牵绊都该被视为枷锁。父母生病需要照顾，孩子年幼需要陪伴，借过的钱需要归还，答应过的事情也需要有人承担。有些责任来自我们珍惜的人，有些是自己的选择，有些则是在并不宽裕的处境里不得不作出的妥协。把这一切都推开，未必就能得到自由。我更在意的是，当责任、期待和攀比混在一起时，我们是否还有余力辨认：哪些值得承担，哪些只是害怕别人说一句“不如人”。</p>
+<p>如果一定要问，在这些条条框框里面，什么是最重要的，我想了很久，答案是自己。说出来有些普通，甚至有点自私，可我说的自己，并不是只顾眼前舒服、不管身边的人，而是那个会累、会疼、有自己的愿望，也有承受极限的活生生的人。我们记得自己是员工，是子女，是伴侣，是父母，却很容易把这个人放到最后，仿佛只要其他角色都做得合格，自己难不难受便不再要紧。</p>
+<p>身体往往最先替我们说出那些被咽回去的话。连续加班之后睡不着，吃饭越来越仓促，腰背疼了很久，体检通知搁在抽屉里，想着等忙完这一阵再去。可这一阵后面，总还有下一阵。我们愿意花时间保养车子，愿意为了工作的进度反复修改计划，却常把自己的疲惫当成还能继续压缩的成本。一个人如果连好好吃饭、安稳睡觉都要不断往后推，那份被称作上进的忙碌，就该停下来重新算一算了。</p>
+<p>还有那些看起来没有用的时间。下班路上多走的一小段路，周末读了几页没有考试要考的书，坐在窗边听一首歌，和朋友吃顿不谈资源、不问收入的饭。这些事情不会让履历更漂亮，也很难折算成回报，却能让人重新感觉到，今天并不只是被消耗掉的一天。我们当然需要为明天打算，可如果每个今天都只能拿来交换未来，等来的生活里，可能已经没有我们曾经期待的兴致。</p>
+<p>守住自己，也不意味着把自己活成一座孤岛。我们仍然需要亲近的人，需要一些不必交成绩单的时刻。回家可以承认最近过得不好，和伴侣说一句“我有点撑不住了”不会立刻被指责，许久没联系的朋友仍愿意听一件琐碎的小事。人需要被爱，也需要在关系里保留说真话的余地。如果为了维持一个合格的形象，连疲惫都不能被看见，再热闹的生活也会让人孤独。</p>
+<p>不过，守住自己并不是一句想通了就能做到的话。房东不会因为你需要休息就免掉房租，账单也不会因为你不想比较而停止到来。对很多人来说，离开一份消耗自己的工作，意味着下个月的生活没有着落。这些难处都是真的。因此，我并不想轻易劝谁辞职、远走，或者只要勇敢一点就能换一种人生。有时能做的很小：少接一次自己实在承担不了的请求，不为撑场面添一笔债，把一次拖延已久的检查安排好，给下一次选择慢慢攒一点余地。</p>
+<p>我也想学着把别人的目光放远一点。有人真心关心我们，也有人只是随口一问，可我们常常为了那几句转瞬即逝的评价，认真为难自己许多年。别人问什么时候买房，我们便嫌住处寒酸；别人晒了新的成绩，我们便觉得自己一整年的辛苦不值一提。可他们不会替我们还钱，也无法替我们承受每一个失眠的夜晚。日子最终是自己在过，做选择时，至少应该给自己的感受留一个位置。</p>
+<p>也许人的一生确实很难摆脱所有束缚。我们生在具体的家庭里，生活在具体的时代里，有能力的边界，也有不舍得放下的人。自由很少是一扇推开后就再无烦恼的门，更多时候，它藏在一次次不那么轻易交出去的决定里：这件事我愿不愿意，这个代价我承不承受得起，这样的生活再过几年，我是否还能认得出自己。答案未必总让人满意，但还能认真问一问，就意味着我们没有完全放弃对生活的判断。</p>
+<p>想到最后，我最害怕的，是多年以后终于完成了别人眼中那些重要的事，却已经说不出自己喜欢什么，也记不起上一次由衷地高兴是什么时候。我希望自己能担得起该担的责任，也能在忙碌中察觉自己的疲惫；能认真爱身边的人，也给自己的愿望留一点位置。有些束缚一时挣不开，有些事情终究做不到，但我不想连自己的感受也一并放弃。如果人生真是一座牢笼，我最想守住的，就是里面那个仍然有感觉、有愿望，还愿意好好活着的自己。</p>
+</div>
 ]]></content>
       <categories>
         <category>杂谈</category>
@@ -2210,33 +2258,6 @@ flowchart LR
       <tags>
         <tag>设计</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>如果人生是一座牢笼，别把自己也弄丢了</title>
-    <url>/2026/12/01/%E5%A6%82%E6%9E%9C%E4%BA%BA%E7%94%9F%E6%98%AF%E4%B8%80%E5%BA%A7%E7%89%A2%E7%AC%BC%EF%BC%8C%E5%88%AB%E6%8A%8A%E8%87%AA%E5%B7%B1%E4%B9%9F%E5%BC%84%E4%B8%A2%E4%BA%86/</url>
-    <content><![CDATA[<style>
-.life-cage-essay > p { margin: 0; text-indent: 2em; line-height: 1.9; }
-</style>
-
-<p><a href="/images/posts/life-cage/life-constraints.jpg"><img src="/images/posts/life-cage/life-constraints.jpg" alt="工资、房贷、业绩、家庭与健康等生活压力词语密集交织的图片" loading="lazy" style="width:75%;max-width:600px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<div class="life-cage-essay">
-<p>人这一生，有时候像是住在一座没有围墙的牢笼里。年轻时被分数和前途追赶，工作后被收入和考核推着走，后来又有房贷、家庭、衰老与离别。很多时候，我们并没有停下脚步，却总觉得自己只是从一种束缚走进了另一种束缚。每天都有必须完成的事，每个阶段都有应该成为的样子，留给自己喘息的地方却越来越少。</p>
-<p>小时候，我们总以为长大就自由了。不用再被催着写作业，不用解释为什么晚睡，想去哪里就去哪里。后来才发现，校门外还有公司的门，作业后面还有报表，考试结束了，考核却没有结束。曾经盼着自己挣钱，后来每个月收到工资，先想的是房租、水电和还款日。一天还没真正属于自己，就已经被分配完了。</p>
-<p>这座牢笼最让人疲惫的地方，是它常常披着“你应该”的外衣。到了年纪应该结婚，结婚了应该买房，有了孩子应该给他更好的条件；工作要有上进心，生活要有体面，亲戚面前要拿得出手，朋友圈里也最好别显得太落魄。每一步似乎都有道理，每一个要求背后也都有现实的理由。可走着走着，我们越来越熟悉别人的期待，却越来越说不清自己究竟想过什么样的日子。</p>
-<p>当然，生活里并非所有牵绊都该被视为枷锁。父母生病需要照顾，孩子年幼需要陪伴，借过的钱需要归还，答应过的事情也需要有人承担。有些责任来自我们珍惜的人，有些是自己的选择，有些则是在并不宽裕的处境里不得不作出的妥协。把这一切都推开，未必就能得到自由。我更在意的是，当责任、期待和攀比混在一起时，我们是否还有余力辨认：哪些值得承担，哪些只是害怕别人说一句“不如人”。</p>
-<p>如果一定要问，在这些条条框框里面，什么是最重要的，我想了很久，答案是自己。说出来有些普通，甚至有点自私，可我说的自己，并不是只顾眼前舒服、不管身边的人，而是那个会累、会疼、有自己的愿望，也有承受极限的活生生的人。我们记得自己是员工，是子女，是伴侣，是父母，却很容易把这个人放到最后，仿佛只要其他角色都做得合格，自己难不难受便不再要紧。</p>
-<p>身体往往最先替我们说出那些被咽回去的话。连续加班之后睡不着，吃饭越来越仓促，腰背疼了很久，体检通知搁在抽屉里，想着等忙完这一阵再去。可这一阵后面，总还有下一阵。我们愿意花时间保养车子，愿意为了工作的进度反复修改计划，却常把自己的疲惫当成还能继续压缩的成本。一个人如果连好好吃饭、安稳睡觉都要不断往后推，那份被称作上进的忙碌，就该停下来重新算一算了。</p>
-<p>还有那些看起来没有用的时间。下班路上多走的一小段路，周末读了几页没有考试要考的书，坐在窗边听一首歌，和朋友吃顿不谈资源、不问收入的饭。这些事情不会让履历更漂亮，也很难折算成回报，却能让人重新感觉到，今天并不只是被消耗掉的一天。我们当然需要为明天打算，可如果每个今天都只能拿来交换未来，等来的生活里，可能已经没有我们曾经期待的兴致。</p>
-<p>守住自己，也不意味着把自己活成一座孤岛。我们仍然需要亲近的人，需要一些不必交成绩单的时刻。回家可以承认最近过得不好，和伴侣说一句“我有点撑不住了”不会立刻被指责，许久没联系的朋友仍愿意听一件琐碎的小事。人需要被爱，也需要在关系里保留说真话的余地。如果为了维持一个合格的形象，连疲惫都不能被看见，再热闹的生活也会让人孤独。</p>
-<p>不过，守住自己并不是一句想通了就能做到的话。房东不会因为你需要休息就免掉房租，账单也不会因为你不想比较而停止到来。对很多人来说，离开一份消耗自己的工作，意味着下个月的生活没有着落。这些难处都是真的。因此，我并不想轻易劝谁辞职、远走，或者只要勇敢一点就能换一种人生。有时能做的很小：少接一次自己实在承担不了的请求，不为撑场面添一笔债，把一次拖延已久的检查安排好，给下一次选择慢慢攒一点余地。</p>
-<p>我也想学着把别人的目光放远一点。有人真心关心我们，也有人只是随口一问，可我们常常为了那几句转瞬即逝的评价，认真为难自己许多年。别人问什么时候买房，我们便嫌住处寒酸；别人晒了新的成绩，我们便觉得自己一整年的辛苦不值一提。可他们不会替我们还钱，也无法替我们承受每一个失眠的夜晚。日子最终是自己在过，做选择时，至少应该给自己的感受留一个位置。</p>
-<p>也许人的一生确实很难摆脱所有束缚。我们生在具体的家庭里，生活在具体的时代里，有能力的边界，也有不舍得放下的人。自由很少是一扇推开后就再无烦恼的门，更多时候，它藏在一次次不那么轻易交出去的决定里：这件事我愿不愿意，这个代价我承不承受得起，这样的生活再过几年，我是否还能认得出自己。答案未必总让人满意，但还能认真问一问，就意味着我们没有完全放弃对生活的判断。</p>
-<p>想到最后，我最害怕的，是多年以后终于完成了别人眼中那些重要的事，却已经说不出自己喜欢什么，也记不起上一次由衷地高兴是什么时候。我希望自己能担得起该担的责任，也能在忙碌中察觉自己的疲惫；能认真爱身边的人，也给自己的愿望留一点位置。有些束缚一时挣不开，有些事情终究做不到，但我不想连自己的感受也一并放弃。如果人生真是一座牢笼，我最想守住的，就是里面那个仍然有感觉、有愿望，还愿意好好活着的自己。</p>
-</div>
-]]></content>
-      <categories>
-        <category>杂谈</category>
-      </categories>
   </entry>
   <entry>
     <title>数据库表设计</title>
@@ -2643,6 +2664,49 @@ flowchart LR
       </tags>
   </entry>
   <entry>
+    <title>提升效率与稳定性:深入掌握conda环境与包管理</title>
+    <url>/2024/08/11/%E6%8F%90%E5%8D%87%E6%95%88%E7%8E%87%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%EF%BC%9A%E6%B7%B1%E5%85%A5%E6%8E%8C%E6%8F%A1conda%E7%8E%AF%E5%A2%83%E4%B8%8E%E5%8C%85%E7%AE%A1%E7%90%86/</url>
+    <content><![CDATA[<p><a href="/images/posts/conda/conda-logo.svg"><img src="/images/posts/conda/conda-logo.svg" alt="Conda 官方标志" loading="lazy" style="width:75%;max-width:420px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h2 id="一、conda基础概念"><a href="#一、conda基础概念" class="headerlink" title="一、conda基础概念"></a>一、conda基础概念</h2><p>在深入使用<strong>conda</strong>命令之前，首先需要了解<strong>conda</strong>的基础概念。<strong>conda</strong> 是一个开源的包管理系统和环境管理系统，可以安装、更新和管理多种语言的依赖库（不仅限于<font color='Peach'>Python</font>）。它的强大之处在于将包管理与环境管理结合为一体，使得在项目开发中，无论是管理依赖包还是创建虚拟环境，<strong>conda</strong> 都能够提供完整的解决方案。</p>
+<h3 id="conda与虚拟环境的区别"><a href="#conda与虚拟环境的区别" class="headerlink" title="conda与虚拟环境的区别"></a>conda与虚拟环境的区别</h3><p><strong>conda</strong> 与传统的虚拟环境工具（如<font color='Salmon'>venv、virtualenv</font>）不同，后者主要用于隔离项目的依赖，而  则同时管理包和环境。通过使用 <strong>conda</strong>，可以更方便地在不同项目之间切换环境，避免包之间的冲突。</p>
+<h2 id="二、必要准备：配置镜像源"><a href="#二、必要准备：配置镜像源" class="headerlink" title="二、必要准备：配置镜像源"></a>二、必要准备：配置镜像源</h2><p><font color='Bitersweet'>在使用Anaconda安装Python包时，系统会自动从默认源下载安装包，但是由于网络访问限制或网络连接速度较慢等原因，可能导致安装失败或速度较慢。为了解决这些问题，配置镜像源可以让用户从国内的服务器下载Python包，加快下载速度并减少下载失败的问题。</font></p>
+<h3 id="添加镜像源"><a href="#添加镜像源" class="headerlink" title="添加镜像源"></a>添加镜像源</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/pro</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2</span><br><span class="line"><span class="comment">#显示检索路径</span></span><br><span class="line">conda config --<span class="built_in">set</span> show_channel_urls <span class="built_in">yes</span></span><br><span class="line"><span class="comment">#显示镜像通道</span></span><br><span class="line">conda config --show channels</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="三、环境命令"><a href="#三、环境命令" class="headerlink" title="三、环境命令"></a>三、环境命令</h2><h3 id="1-创建虚拟环境-conda-create-prefix-路径-python-xxx版本"><a href="#1-创建虚拟环境-conda-create-prefix-路径-python-xxx版本" class="headerlink" title="1.创建虚拟环境:conda create - -prefix +路径+python&#x3D;xxx版本"></a>1.创建虚拟环境:conda create - -prefix +路径+python&#x3D;xxx版本</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda create --prefix D:\Python\Enviroment\myenv python=3.10.6</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-查看虚拟环境-conda-env-list"><a href="#2-查看虚拟环境-conda-env-list" class="headerlink" title="2.查看虚拟环境:conda env list"></a>2.查看虚拟环境:conda env list</h3><p><font color='Magenta'>其中<code>*</code>表示当前所在的环境</font></p>
+<p>命令输出中带 <code>*</code> 的一行表示当前激活的环境。</p>
+<h3 id="3-切换、退出和删除环境"><a href="#3-切换、退出和删除环境" class="headerlink" title="3.切换、退出和删除环境:"></a>3.切换、退出和删除环境:</h3><blockquote>
+<p>切换环境:conda activate+路径</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda activate D:\Python\Enviroment\myenv</span><br></pre></td></tr></table></figure>
+
+</blockquote>
+<blockquote>
+<p>退出环境</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">&gt;conda deactivate</span><br></pre></td></tr></table></figure>
+
+</blockquote>
+<blockquote>
+<p>删除环境:conda env remove -p+路径</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda <span class="built_in">env</span> remove -p D:\Python\Enviroment\myenv</span><br></pre></td></tr></table></figure>
+
+</blockquote>
+<h2 id="四、包命令-先进入某一虚拟环境后使用"><a href="#四、包命令-先进入某一虚拟环境后使用" class="headerlink" title="四、包命令(先进入某一虚拟环境后使用)"></a>四、包命令(先进入某一虚拟环境后使用)</h2><h3 id="1-查找包-conda-search-包名"><a href="#1-查找包-conda-search-包名" class="headerlink" title="1.查找包:conda search+包名"></a>1.查找包:conda search+包名</h3><p> <font color='Magenta'>使用该命令会显示不同版本的python所支持的该包的版本</font></p>
+<h3 id="2-安装包-conda-install-包名"><a href="#2-安装包-conda-install-包名" class="headerlink" title="2.安装包:conda install+包名"></a>2.安装包:conda install+包名</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda install seaborn </span><br></pre></td></tr></table></figure>
+
+<p><font color='Magenta'>也可以使用 conda install seaborn&#x3D;xxxx 下载指定版本的包</font></p>
+<h3 id="3-查看已下载的包-conda-list"><a href="#3-查看已下载的包-conda-list" class="headerlink" title="3.查看已下载的包:conda list"></a>3.查看已下载的包:conda list</h3><h3 id="4-更新包-conda-update-包名"><a href="#4-更新包-conda-update-包名" class="headerlink" title="4.更新包:conda update+包名"></a>4.更新包:conda update+包名</h3><h3 id="5-删除包-conda-remove-包名"><a href="#5-删除包-conda-remove-包名" class="headerlink" title="5.删除包:conda remove+包名"></a>5.删除包:conda remove+包名</h3>]]></content>
+      <categories>
+        <category>方法</category>
+      </categories>
+      <tags>
+        <tag>AI</tag>
+        <tag>Python</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>拜登退选：哈里斯接任，2024年总统大选的新格局</title>
     <url>/2024/07/23/%E6%8B%9C%E7%99%BB%E9%80%80%E9%80%89%EF%BC%9A%E5%93%88%E9%87%8C%E6%96%AF%E6%8E%A5%E4%BB%BB%EF%BC%8C2024%E5%B9%B4%E6%80%BB%E7%BB%9F%E5%A4%A7%E9%80%89%E7%9A%84%E6%96%B0%E6%A0%BC%E5%B1%80/</url>
     <content><![CDATA[<p>​	</p>
@@ -2674,6 +2738,69 @@ flowchart LR
       </categories>
       <tags>
         <tag>时政</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>数电密码锁设计</title>
+    <url>/2024/07/23/%E6%95%B0%E7%94%B5%E5%AF%86%E7%A0%81%E9%94%81%E8%AE%BE%E8%AE%A1/</url>
+    <content><![CDATA[<p align="right">
+  <span style="color:#0077cc; font-weight:bold;">作者: 戴暄哲</span><br>
+  日期: 2024年6月
+</p>
+### 一、设计目标
+
+<p>设计一个密码锁系统，包含以下功能：</p>
+<ol>
+<li><strong>初始化密码</strong> - 使用74LS138设置初始化密码。</li>
+<li><strong>用户输入密码</strong> - 使用74LS151选择用户输入的密码。</li>
+<li><strong>密码比较和输出控制</strong> - 使用74LS04反相器进行密码比较和控制灯的亮与暗。</li>
+</ol>
+<h3 id="二、选用芯片"><a href="#二、选用芯片" class="headerlink" title="二、选用芯片"></a>二、选用芯片</h3><ul>
+<li><strong>74LS138</strong>（3选8译码器，用于初始化密码） - 16针脚</li>
+<li><strong>74LS151</strong>（8选1数据选择器，用于用户输入密码） - 16针脚</li>
+<li><strong>74LS04</strong>（反相器，用于信号反转） - 14针脚</li>
+</ul>
+<h3 id="三、系统架构"><a href="#三、系统架构" class="headerlink" title="三、系统架构"></a>三、系统架构</h3><ol>
+<li><strong>初始化密码部分</strong>：使用74LS138设置初始化密码，并将输出连接到74LS151的输入。</li>
+<li><strong>用户输入部分</strong>：使用74LS151选择用户输入的密码。</li>
+<li><strong>密码比较和输出控制部分</strong>：使用74LS04进行密码比较，控制灯的亮与暗。</li>
+</ol>
+<h3 id="四、逻辑设计"><a href="#四、逻辑设计" class="headerlink" title="四、逻辑设计"></a>四、逻辑设计</h3><h4 id="1-初始化密码部分"><a href="#1-初始化密码部分" class="headerlink" title="1. 初始化密码部分"></a>1. 初始化密码部分</h4><p><a href="/images/posts/digital-lock/three-to-eight-decoder.png"><img src="/images/posts/digital-lock/three-to-eight-decoder.png" alt="三输入八输出译码器的逻辑结构，用于理解 74LS138 的译码作用" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<ul>
+<li><p>使用74LS138设置初始化密码，将A2、A1、A0分别设置为1、0、1（即101）。</p>
+</li>
+<li><p>将74LS138的输出连接到74LS151的输入。</p>
+</li>
+</ul>
+<h4 id="2-用户输入部分"><a href="#2-用户输入部分" class="headerlink" title="2. 用户输入部分"></a>2. 用户输入部分</h4><p><a href="/images/posts/digital-lock/eight-to-one-multiplexer.png"><img src="/images/posts/digital-lock/eight-to-one-multiplexer.png" alt="八选一数据选择器示意，用于理解 74LS151 的输入选择作用" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<ul>
+<li>用户输入的密码通过74LS151的A、B、C地址输入端选择。</li>
+</ul>
+<h4 id="3-密码比较和输出控制部分"><a href="#3-密码比较和输出控制部分" class="headerlink" title="3. 密码比较和输出控制部分"></a>3. 密码比较和输出控制部分</h4><ul>
+<li>74LS151的输出Y经过74LS04反相器后连接到灯L上。</li>
+</ul>
+<p>完整信号路径为：初始化密码和用户输入经过选择与比较后，由反相器控制指示灯。</p>
+<h3 id="五、连线示例"><a href="#五、连线示例" class="headerlink" title="五、连线示例"></a>五、连线示例</h3><h4 id="1-74LS138连接（初始化密码）"><a href="#1-74LS138连接（初始化密码）" class="headerlink" title="1. 74LS138连接（初始化密码）"></a>1. 74LS138连接（初始化密码）</h4><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">74LS138:</span><br><span class="line">A2: 用户输入的第1位（接1）</span><br><span class="line">A1: 用户输入的第2位（接0）</span><br><span class="line">A0: 用户输入的第3位（接1）</span><br><span class="line">Y0-Y7: 输出（依次输出到74LS151的数据端）</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-74LS151连接（用户输入密码）"><a href="#2-74LS151连接（用户输入密码）" class="headerlink" title="2. 74LS151连接（用户输入密码）"></a>2. 74LS151连接（用户输入密码）</h4><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">74LS151:</span><br><span class="line">D0-D7: 预设的8位密码（将11011111连接到D0-D7）</span><br><span class="line">A, B, C: 用户输入的3位密码</span><br><span class="line">Y: 选择的存储密码输出（连接到74LS04的输入）</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-74LS04连接（反相器）"><a href="#3-74LS04连接（反相器）" class="headerlink" title="3. 74LS04连接（反相器）"></a>3. 74LS04连接（反相器）</h4><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">74LS04:</span><br><span class="line">A: 74LS151的输出Y</span><br><span class="line">Y: 反相信号输出（连接到灯L）</span><br></pre></td></tr></table></figure>
+
+<h3 id="六、验证和测试"><a href="#六、验证和测试" class="headerlink" title="六、验证和测试"></a>六、验证和测试</h3><ol>
+<li>连接好所有电路后，进行通电测试。</li>
+<li>设置74LS138的A2，A1，A0依次为1，0，1</li>
+<li>输入不同的3位密码，检查74LS151的输出是否正确。</li>
+<li>检查74LS04的反相输出是否正确。</li>
+<li>检查灯L的状态，验证密码锁功能是否正确。</li>
+</ol>
+<h3 id="七、总结"><a href="#七、总结" class="headerlink" title="七、总结"></a>七、总结</h3><p>通过组合74LS138、74LS151和74LS04，我们设计了一个密码锁系统。用户输入的3位二进制密码通过数据选择器和译码器进行比较，若一致则输出高电平控制灯亮，否则输出低电平灯灭。这个设计保持了简单性，并使用了三个芯片，符合实验箱的限制，同时实现了基本的密码锁功能。</p>
+]]></content>
+      <categories>
+        <category>作品</category>
+      </categories>
+      <tags>
+        <tag>设计</tag>
+        <tag>计算机组成</tag>
       </tags>
   </entry>
   <entry>
@@ -2729,46 +2856,64 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>提升效率与稳定性:深入掌握conda环境与包管理</title>
-    <url>/2024/08/11/%E6%8F%90%E5%8D%87%E6%95%88%E7%8E%87%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%EF%BC%9A%E6%B7%B1%E5%85%A5%E6%8E%8C%E6%8F%A1conda%E7%8E%AF%E5%A2%83%E4%B8%8E%E5%8C%85%E7%AE%A1%E7%90%86/</url>
-    <content><![CDATA[<p><a href="/images/posts/conda/conda-logo.svg"><img src="/images/posts/conda/conda-logo.svg" alt="Conda 官方标志" loading="lazy" style="width:75%;max-width:420px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h2 id="一、conda基础概念"><a href="#一、conda基础概念" class="headerlink" title="一、conda基础概念"></a>一、conda基础概念</h2><p>在深入使用<strong>conda</strong>命令之前，首先需要了解<strong>conda</strong>的基础概念。<strong>conda</strong> 是一个开源的包管理系统和环境管理系统，可以安装、更新和管理多种语言的依赖库（不仅限于<font color='Peach'>Python</font>）。它的强大之处在于将包管理与环境管理结合为一体，使得在项目开发中，无论是管理依赖包还是创建虚拟环境，<strong>conda</strong> 都能够提供完整的解决方案。</p>
-<h3 id="conda与虚拟环境的区别"><a href="#conda与虚拟环境的区别" class="headerlink" title="conda与虚拟环境的区别"></a>conda与虚拟环境的区别</h3><p><strong>conda</strong> 与传统的虚拟环境工具（如<font color='Salmon'>venv、virtualenv</font>）不同，后者主要用于隔离项目的依赖，而  则同时管理包和环境。通过使用 <strong>conda</strong>，可以更方便地在不同项目之间切换环境，避免包之间的冲突。</p>
-<h2 id="二、必要准备：配置镜像源"><a href="#二、必要准备：配置镜像源" class="headerlink" title="二、必要准备：配置镜像源"></a>二、必要准备：配置镜像源</h2><p><font color='Bitersweet'>在使用Anaconda安装Python包时，系统会自动从默认源下载安装包，但是由于网络访问限制或网络连接速度较慢等原因，可能导致安装失败或速度较慢。为了解决这些问题，配置镜像源可以让用户从国内的服务器下载Python包，加快下载速度并减少下载失败的问题。</font></p>
-<h3 id="添加镜像源"><a href="#添加镜像源" class="headerlink" title="添加镜像源"></a>添加镜像源</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/pro</span><br><span class="line">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2</span><br><span class="line"><span class="comment">#显示检索路径</span></span><br><span class="line">conda config --<span class="built_in">set</span> show_channel_urls <span class="built_in">yes</span></span><br><span class="line"><span class="comment">#显示镜像通道</span></span><br><span class="line">conda config --show channels</span><br></pre></td></tr></table></figure>
+    <title>自建Bitwarden密码管理器</title>
+    <url>/2026/02/11/%E8%87%AA%E5%BB%BABitwarden%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/</url>
+    <content><![CDATA[<p><strong>自建Bitwarden密码管理，推荐选择开源项目：<a href="https://github.com/dani-garcia/vaultwarden">Vaultwarden</a>，轻量级、开源且免费，适合个人用户和小团队使用，部署简单，资源占用少。对于大多数用户来说，足以满足密码管理需求。</strong></p>
+<p>部署非常简单，尤其是通过Docker，只需少量的配置就可以启动服务，安全稳定又可靠。而且 Bitwarden 大部分高级付费功能可以通过手动配置或第三方集成来免费实现。</p>
+<h2 id="安装教程："><a href="#安装教程：" class="headerlink" title="安装教程："></a>安装教程：</h2><h3 id="步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。"><a href="#步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。" class="headerlink" title="步骤 1：获取一台轻量级的VPS 【点击前往】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。"></a>步骤 1：获取一台轻量级的VPS 【<a href="https://www.vultr.com/?ref=7045490">点击前往</a>】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。</h3><p>SSH远程连接工具，可以选择开源的WindTerm 【<a href="https://github.com/kingToolbox/WindTerm">点击下载</a>】  </p>
+<h3 id="步骤-2-更新系统"><a href="#步骤-2-更新系统" class="headerlink" title="步骤 2: 更新系统"></a>步骤 2: 更新系统</h3><p>首先，更新你的系统以确保所有软件包都是最新的：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y</span><br></pre></td></tr></table></figure>
 
+<h3 id="步骤-3-安装-Docker-和-Docker-Compose"><a href="#步骤-3-安装-Docker-和-Docker-Compose" class="headerlink" title="步骤 3: 安装 Docker 和 Docker Compose"></a>步骤 3: 安装 Docker 和 Docker Compose</h3><p>Vaultwarden使用Docker来运行，因此我们需要安装Docker和Docker Compose。</p>
+<ol>
+<li>安装Docker 和 Docker Compose 命令：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://get.docker.com  | bash &amp;&amp; <span class="built_in">sudo</span> curl -L <span class="string">&quot;https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-<span class="subst">$(uname  -s)</span>-<span class="subst">$(uname -m)</span>&quot;</span> -o /usr/local/bin/docker-compose &amp;&amp; <span class="built_in">sudo</span> <span class="built_in">chmod</span> +x /usr/local/bin/docker-compose &amp;&amp; docker-compose --version</span><br></pre></td></tr></table></figure>
 
+<p><strong>完成安装后：</strong></p>
+<p>Docker和Docker Compose就都安装好了，你可以通过以下命令验证安装：</p>
+<ul>
+<li><strong>Docker版本检查</strong>：<code>docker --version</code></li>
+<li><strong>Docker Compose版本检查</strong>：<code>docker-compose --version</code></li>
+</ul>
+<h3 id="步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口"><a href="#步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口" class="headerlink" title="步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口"></a>步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d --name vaultwarden -v /vw-data/:/data/ --restart unless-stopped -p 8080:80 -p 3012:3012 vaultwarden/server:latest</span><br></pre></td></tr></table></figure>
 
-<h2 id="三、环境命令"><a href="#三、环境命令" class="headerlink" title="三、环境命令"></a>三、环境命令</h2><h3 id="1-创建虚拟环境-conda-create-prefix-路径-python-xxx版本"><a href="#1-创建虚拟环境-conda-create-prefix-路径-python-xxx版本" class="headerlink" title="1.创建虚拟环境:conda create - -prefix +路径+python&#x3D;xxx版本"></a>1.创建虚拟环境:conda create - -prefix +路径+python&#x3D;xxx版本</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda create --prefix D:\Python\Enviroment\myenv python=3.10.6</span><br></pre></td></tr></table></figure>
+<p>安装以后，就可以通过ip:8080 访问你的 Bitwarden密码管理面板，ip:3012 是你的 WebSocket 通信链接 ,但现在它是http协议，为了更安全，我们需要部署下HTTPS加密的访问协议。 我们可以通过Nginx Proxy Manager进行配置SSL和Nginx反代</p>
+<h3 id="步骤-4：一键安装-Nginx-Proxy-Manager"><a href="#步骤-4：一键安装-Nginx-Proxy-Manager" class="headerlink" title="步骤 4：一键安装 Nginx Proxy Manager"></a>步骤 4：一键安装 Nginx Proxy Manager</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name=npm \</span><br><span class="line">  -p 81:81 \</span><br><span class="line">  -p 443:443 \</span><br><span class="line">  -v /home/npm/data:/data \</span><br><span class="line">  -v /home/npm/letsencrypt:/etc/letsencrypt \</span><br><span class="line">  --restart=always \</span><br><span class="line">  jc21/nginx-proxy-manager:latest</span><br></pre></td></tr></table></figure>
 
-<h3 id="2-查看虚拟环境-conda-env-list"><a href="#2-查看虚拟环境-conda-env-list" class="headerlink" title="2.查看虚拟环境:conda env list"></a>2.查看虚拟环境:conda env list</h3><p><font color='Magenta'>其中<code>*</code>表示当前所在的环境</font></p>
-<p>命令输出中带 <code>*</code> 的一行表示当前激活的环境。</p>
-<h3 id="3-切换、退出和删除环境"><a href="#3-切换、退出和删除环境" class="headerlink" title="3.切换、退出和删除环境:"></a>3.切换、退出和删除环境:</h3><blockquote>
-<p>切换环境:conda activate+路径</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda activate D:\Python\Enviroment\myenv</span><br></pre></td></tr></table></figure>
+<p>安装成功后进入<strong>Nginx Proxy Manager 管理界面：<code>http://&lt;你的服务器IP&gt;:81</code></strong></p>
+<p>用户：<a href="mailto:&#97;&#100;&#x6d;&#105;&#110;&#x40;&#101;&#120;&#x61;&#109;&#x70;&#x6c;&#101;&#46;&#99;&#111;&#109;">&#97;&#100;&#x6d;&#105;&#110;&#x40;&#101;&#120;&#x61;&#109;&#x70;&#x6c;&#101;&#46;&#99;&#111;&#109;</a></p>
+<p>密码：admin</p>
+<p>登入后记得先修改密码！然后在里面绑定你自己的域名并安装SSL证书，都是可视化操作，非常简单，可以看零度的视频教程演示！记得开放下端口：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow 80/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 443/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 8080/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 3012/tcp</span><br></pre></td></tr></table></figure>
 
-</blockquote>
-<blockquote>
-<p>退出环境</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">&gt;conda deactivate</span><br></pre></td></tr></table></figure>
-
-</blockquote>
-<blockquote>
-<p>删除环境:conda env remove -p+路径</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda <span class="built_in">env</span> remove -p D:\Python\Enviroment\myenv</span><br></pre></td></tr></table></figure>
-
-</blockquote>
-<h2 id="四、包命令-先进入某一虚拟环境后使用"><a href="#四、包命令-先进入某一虚拟环境后使用" class="headerlink" title="四、包命令(先进入某一虚拟环境后使用)"></a>四、包命令(先进入某一虚拟环境后使用)</h2><h3 id="1-查找包-conda-search-包名"><a href="#1-查找包-conda-search-包名" class="headerlink" title="1.查找包:conda search+包名"></a>1.查找包:conda search+包名</h3><p> <font color='Magenta'>使用该命令会显示不同版本的python所支持的该包的版本</font></p>
-<h3 id="2-安装包-conda-install-包名"><a href="#2-安装包-conda-install-包名" class="headerlink" title="2.安装包:conda install+包名"></a>2.安装包:conda install+包名</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda install seaborn </span><br></pre></td></tr></table></figure>
-
-<p><font color='Magenta'>也可以使用 conda install seaborn&#x3D;xxxx 下载指定版本的包</font></p>
-<h3 id="3-查看已下载的包-conda-list"><a href="#3-查看已下载的包-conda-list" class="headerlink" title="3.查看已下载的包:conda list"></a>3.查看已下载的包:conda list</h3><h3 id="4-更新包-conda-update-包名"><a href="#4-更新包-conda-update-包名" class="headerlink" title="4.更新包:conda update+包名"></a>4.更新包:conda update+包名</h3><h3 id="5-删除包-conda-remove-包名"><a href="#5-删除包-conda-remove-包名" class="headerlink" title="5.删除包:conda remove+包名"></a>5.删除包:conda remove+包名</h3>]]></content>
+<p><a href="/images/posts/bitwarden/web-vault.png"><img src="/images/posts/bitwarden/web-vault.png" alt="Bitwarden 官方 Web 密码库界面截图，展示保管库列表与登录条目" loading="lazy" style="width:75%;max-width:1162px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h3 id="步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件："><a href="#步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件：" class="headerlink" title="步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 Bitwarden 的官方客户端和浏览器插件："></a>步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 <strong>Bitwarden</strong> 的官方客户端和浏览器插件：</h3><h4 id="1-Bitwarden-桌面客户端"><a href="#1-Bitwarden-桌面客户端" class="headerlink" title="1. Bitwarden 桌面客户端"></a>1. <strong>Bitwarden 桌面客户端</strong></h4><ul>
+<li><strong>Windows</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a> </li>
+<li><strong>macOS</strong>: <a href="https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12&browser=macos">点击下载</a> </li>
+<li><strong>Linux</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a></li>
+</ul>
+<h4 id="2-Bitwarden-移动客户端"><a href="#2-Bitwarden-移动客户端" class="headerlink" title="2. Bitwarden 移动客户端"></a>2. <strong>Bitwarden 移动客户端</strong></h4><ul>
+<li><strong>iOS（App Store）</strong>: <a href="https://apps.apple.com/us/app/bitwarden-password-manager/id1137397744">点击下载</a> </li>
+<li><strong>Android（Google Play）</strong>: <a href="https://play.google.com/store/apps/details?id=com.x8bit.bitwarden&pli=1">点击下载</a></li>
+</ul>
+<h4 id="3-Bitwarden-浏览器插件"><a href="#3-Bitwarden-浏览器插件" class="headerlink" title="3. Bitwarden 浏览器插件"></a>3. <strong>Bitwarden 浏览器插件</strong></h4><ul>
+<li><strong>Chrome</strong>: <a href="https://chromewebstore.google.com/detail/bitwarden-%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/nngceckbapebfimnlniiiahkandclblb?browser=chrome">点击下载</a> </li>
+<li><strong>Firefox</strong>: <a href="https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/?browser=firefox">点击下载</a> </li>
+<li><strong>Microsoft Edge</strong>: <a href="https://microsoftedge.microsoft.com/addons/detail/bitwarden-free-password-ma/cnjalbhlkpghadgdpnddpjlldadblomo">点击下载</a> </li>
+<li><strong>其它浏览器</strong>: <a href="https://bitwarden.com/download/#downloads-web-browser">点击下载</a></li>
+</ul>
+<h4 id="4-Bitwarden-命令行工具-CLI"><a href="#4-Bitwarden-命令行工具-CLI" class="headerlink" title="4. Bitwarden 命令行工具 (CLI)"></a>4. <strong>Bitwarden 命令行工具 (CLI)</strong></h4><ul>
+<li><strong>CLI 下载</strong>: <a href="https://bitwarden.com/download/#downloads-command-line-interface">点击下载</a></li>
+</ul>
+<p>你可以根据你的设备和浏览器选择相应的版本下载并安装。所有这些链接均为官方提供的下载链接，确保软件的安全和可靠性。</p>
+]]></content>
       <categories>
-        <category>方法</category>
+        <category>软件</category>
       </categories>
       <tags>
-        <tag>AI</tag>
-        <tag>Python</tag>
+        <tag>Linux</tag>
+        <tag>Github</tag>
       </tags>
   </entry>
   <entry>
@@ -3838,127 +3983,32 @@ flowchart LR
       </tags>
   </entry>
   <entry>
-    <title>自建Bitwarden密码管理器</title>
-    <url>/2026/02/11/%E8%87%AA%E5%BB%BABitwarden%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/</url>
-    <content><![CDATA[<p><strong>自建Bitwarden密码管理，推荐选择开源项目：<a href="https://github.com/dani-garcia/vaultwarden">Vaultwarden</a>，轻量级、开源且免费，适合个人用户和小团队使用，部署简单，资源占用少。对于大多数用户来说，足以满足密码管理需求。</strong></p>
-<p>部署非常简单，尤其是通过Docker，只需少量的配置就可以启动服务，安全稳定又可靠。而且 Bitwarden 大部分高级付费功能可以通过手动配置或第三方集成来免费实现。</p>
-<h2 id="安装教程："><a href="#安装教程：" class="headerlink" title="安装教程："></a>安装教程：</h2><h3 id="步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。"><a href="#步骤-1：获取一台轻量级的VPS-【点击前往】，已经有vps的可以跳过，系统推荐选择Debian-11，地区选择就近原则。" class="headerlink" title="步骤 1：获取一台轻量级的VPS 【点击前往】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。"></a>步骤 1：获取一台轻量级的VPS 【<a href="https://www.vultr.com/?ref=7045490">点击前往</a>】，已经有vps的可以跳过，系统推荐选择Debian 11，地区选择就近原则。</h3><p>SSH远程连接工具，可以选择开源的WindTerm 【<a href="https://github.com/kingToolbox/WindTerm">点击下载</a>】  </p>
-<h3 id="步骤-2-更新系统"><a href="#步骤-2-更新系统" class="headerlink" title="步骤 2: 更新系统"></a>步骤 2: 更新系统</h3><p>首先，更新你的系统以确保所有软件包都是最新的：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y</span><br></pre></td></tr></table></figure>
-
-<h3 id="步骤-3-安装-Docker-和-Docker-Compose"><a href="#步骤-3-安装-Docker-和-Docker-Compose" class="headerlink" title="步骤 3: 安装 Docker 和 Docker Compose"></a>步骤 3: 安装 Docker 和 Docker Compose</h3><p>Vaultwarden使用Docker来运行，因此我们需要安装Docker和Docker Compose。</p>
-<ol>
-<li>安装Docker 和 Docker Compose 命令：</li>
+    <title>虚拟局域网VLAN</title>
+    <url>/2024/10/13/%E8%99%9A%E6%8B%9F%E5%B1%80%E5%9F%9F%E7%BD%91VLAN/</url>
+    <content><![CDATA[<p>VLAN（Virtual Local Area Network，虚拟局域网）技术在现代网络中扮演着重要的角色，它提供了一种灵活的方式来划分网络，提高安全性和网络性能。以下是VLAN的一些优缺点：</p>
+<p><a href="/images/posts/vlan/vlan-network.png"><img src="/images/posts/vlan/vlan-network.png" alt="同一物理网络中划分多个逻辑 VLAN 的结构示意" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
+<h3 id="VLAN的优点："><a href="#VLAN的优点：" class="headerlink" title="VLAN的优点："></a>VLAN的优点：</h3><ol>
+<li><strong>提高安全性</strong>：VLAN可以将网络划分为多个逻辑上的广播域，限制了不同VLAN间的直接通信，从而增强了网络的安全性。</li>
+<li><strong>减少广播流量</strong>：通过将大型的广播域划分为更小的部分，VLAN可以减少网络上的广播流量，提高网络效率。</li>
+<li><strong>网络管理更加灵活</strong>：VLAN允许网络管理员根据功能、部门或应用需求来组织网络，而不受物理位置的限制，使得网络管理更加灵活和高效。</li>
+<li><strong>成本节约</strong>：VLAN减少了对昂贵网络升级的需求，提高了现有带宽和上行链路的利用率，从而节约了成本。</li>
+<li><strong>提高网络性能</strong>：通过分割网络为多个逻辑工作组，VLAN可以减少网络上不必要的流量，提高网络性能。</li>
+<li><strong>灵活性和可扩展性</strong>：VLAN技术具有灵活性和可扩展性，方便网络维护和管理，适应网络规模和业务需求的变化。</li>
 </ol>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://get.docker.com  | bash &amp;&amp; <span class="built_in">sudo</span> curl -L <span class="string">&quot;https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-<span class="subst">$(uname  -s)</span>-<span class="subst">$(uname -m)</span>&quot;</span> -o /usr/local/bin/docker-compose &amp;&amp; <span class="built_in">sudo</span> <span class="built_in">chmod</span> +x /usr/local/bin/docker-compose &amp;&amp; docker-compose --version</span><br></pre></td></tr></table></figure>
-
-<p><strong>完成安装后：</strong></p>
-<p>Docker和Docker Compose就都安装好了，你可以通过以下命令验证安装：</p>
-<ul>
-<li><strong>Docker版本检查</strong>：<code>docker --version</code></li>
-<li><strong>Docker Compose版本检查</strong>：<code>docker-compose --version</code></li>
-</ul>
-<h3 id="步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口"><a href="#步骤-3-一键部署-Vaultwarden-，含-WebSocket-端口" class="headerlink" title="步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口"></a>步骤 3: 一键部署 Vaultwarden ，含 WebSocket 端口</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d --name vaultwarden -v /vw-data/:/data/ --restart unless-stopped -p 8080:80 -p 3012:3012 vaultwarden/server:latest</span><br></pre></td></tr></table></figure>
-
-<p>安装以后，就可以通过ip:8080 访问你的 Bitwarden密码管理面板，ip:3012 是你的 WebSocket 通信链接 ,但现在它是http协议，为了更安全，我们需要部署下HTTPS加密的访问协议。 我们可以通过Nginx Proxy Manager进行配置SSL和Nginx反代</p>
-<h3 id="步骤-4：一键安装-Nginx-Proxy-Manager"><a href="#步骤-4：一键安装-Nginx-Proxy-Manager" class="headerlink" title="步骤 4：一键安装 Nginx Proxy Manager"></a>步骤 4：一键安装 Nginx Proxy Manager</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name=npm \</span><br><span class="line">  -p 81:81 \</span><br><span class="line">  -p 443:443 \</span><br><span class="line">  -v /home/npm/data:/data \</span><br><span class="line">  -v /home/npm/letsencrypt:/etc/letsencrypt \</span><br><span class="line">  --restart=always \</span><br><span class="line">  jc21/nginx-proxy-manager:latest</span><br></pre></td></tr></table></figure>
-
-<p>安装成功后进入<strong>Nginx Proxy Manager 管理界面：<code>http://&lt;你的服务器IP&gt;:81</code></strong></p>
-<p>用户：<a href="mailto:&#97;&#x64;&#x6d;&#105;&#x6e;&#x40;&#x65;&#x78;&#97;&#109;&#112;&#x6c;&#x65;&#x2e;&#99;&#x6f;&#109;">&#97;&#x64;&#x6d;&#105;&#x6e;&#x40;&#x65;&#x78;&#97;&#109;&#112;&#x6c;&#x65;&#x2e;&#99;&#x6f;&#109;</a></p>
-<p>密码：admin</p>
-<p>登入后记得先修改密码！然后在里面绑定你自己的域名并安装SSL证书，都是可视化操作，非常简单，可以看零度的视频教程演示！记得开放下端口：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow 80/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 443/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 8080/tcp</span><br><span class="line"><span class="built_in">sudo</span> ufw allow 3012/tcp</span><br></pre></td></tr></table></figure>
-
-<p><a href="/images/posts/bitwarden/web-vault.png"><img src="/images/posts/bitwarden/web-vault.png" alt="Bitwarden 官方 Web 密码库界面截图，展示保管库列表与登录条目" loading="lazy" style="width:75%;max-width:1162px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h3 id="步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件："><a href="#步骤-5-：安装-Bitwarden-的客户端-或-浏览器插件你可以通过以下链接下载-Bitwarden-的官方客户端和浏览器插件：" class="headerlink" title="步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 Bitwarden 的官方客户端和浏览器插件："></a>步骤 5 ：安装 Bitwarden 的客户端 或 浏览器插件你可以通过以下链接下载 <strong>Bitwarden</strong> 的官方客户端和浏览器插件：</h3><h4 id="1-Bitwarden-桌面客户端"><a href="#1-Bitwarden-桌面客户端" class="headerlink" title="1. Bitwarden 桌面客户端"></a>1. <strong>Bitwarden 桌面客户端</strong></h4><ul>
-<li><strong>Windows</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a> </li>
-<li><strong>macOS</strong>: <a href="https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12&browser=macos">点击下载</a> </li>
-<li><strong>Linux</strong>: <a href="https://bitwarden.com/download/#downloads-desktop">点击下载</a></li>
-</ul>
-<h4 id="2-Bitwarden-移动客户端"><a href="#2-Bitwarden-移动客户端" class="headerlink" title="2. Bitwarden 移动客户端"></a>2. <strong>Bitwarden 移动客户端</strong></h4><ul>
-<li><strong>iOS（App Store）</strong>: <a href="https://apps.apple.com/us/app/bitwarden-password-manager/id1137397744">点击下载</a> </li>
-<li><strong>Android（Google Play）</strong>: <a href="https://play.google.com/store/apps/details?id=com.x8bit.bitwarden&pli=1">点击下载</a></li>
-</ul>
-<h4 id="3-Bitwarden-浏览器插件"><a href="#3-Bitwarden-浏览器插件" class="headerlink" title="3. Bitwarden 浏览器插件"></a>3. <strong>Bitwarden 浏览器插件</strong></h4><ul>
-<li><strong>Chrome</strong>: <a href="https://chromewebstore.google.com/detail/bitwarden-%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/nngceckbapebfimnlniiiahkandclblb?browser=chrome">点击下载</a> </li>
-<li><strong>Firefox</strong>: <a href="https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/?browser=firefox">点击下载</a> </li>
-<li><strong>Microsoft Edge</strong>: <a href="https://microsoftedge.microsoft.com/addons/detail/bitwarden-free-password-ma/cnjalbhlkpghadgdpnddpjlldadblomo">点击下载</a> </li>
-<li><strong>其它浏览器</strong>: <a href="https://bitwarden.com/download/#downloads-web-browser">点击下载</a></li>
-</ul>
-<h4 id="4-Bitwarden-命令行工具-CLI"><a href="#4-Bitwarden-命令行工具-CLI" class="headerlink" title="4. Bitwarden 命令行工具 (CLI)"></a>4. <strong>Bitwarden 命令行工具 (CLI)</strong></h4><ul>
-<li><strong>CLI 下载</strong>: <a href="https://bitwarden.com/download/#downloads-command-line-interface">点击下载</a></li>
-</ul>
-<p>你可以根据你的设备和浏览器选择相应的版本下载并安装。所有这些链接均为官方提供的下载链接，确保软件的安全和可靠性。</p>
+<h3 id="VLAN的缺点："><a href="#VLAN的缺点：" class="headerlink" title="VLAN的缺点："></a>VLAN的缺点：</h3><ol>
+<li><strong>管理复杂性</strong>：VLAN需要进行复杂的设置和管理，网络管理员必须精确地配置VLAN，以确保正确地分割广播域、引导数据流量、保持跨网络的通信并确保安全性。</li>
+<li><strong>配置错误可能导致安全风险</strong>：如果VLAN配置不当，可能会引起安全隐患，例如未授权的设备可能会接入到VLAN中，导致网络安全泄漏。</li>
+<li><strong>数据包延迟</strong>：使用VLAN可能会增加数据包的处理时间，从而增加延迟，因为每个数据包必须经过交换机上的额外处理。</li>
+<li><strong>对设备要求较高</strong>：尤其是在动态VLAN的配置中，对网络设备的要求较高，可能需要更多的处理能力和内存来维护VLAN信息。</li>
+<li><strong>VLAN数量限制</strong>：在标准定义中VLAN的数量只有4096个，无法满足大型数据中心的租户间隔离需求。</li>
+</ol>
+<p>总的来说，VLAN技术在提高网络的安全性、灵活性和性能方面提供了显著的优势，但也带来了一定的管理复杂性和潜在的配置挑战。网络管理员需要仔细规划和配置VLAN，以确保网络的高效和安全运行。</p>
 ]]></content>
       <categories>
-        <category>软件</category>
+        <category>杂谈</category>
       </categories>
       <tags>
-        <tag>Linux</tag>
-        <tag>Github</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>数电密码锁设计</title>
-    <url>/2024/07/23/%E6%95%B0%E7%94%B5%E5%AF%86%E7%A0%81%E9%94%81%E8%AE%BE%E8%AE%A1/</url>
-    <content><![CDATA[<p align="right">
-  <span style="color:#0077cc; font-weight:bold;">作者: 戴暄哲</span><br>
-  日期: 2024年6月
-</p>
-### 一、设计目标
-
-<p>设计一个密码锁系统，包含以下功能：</p>
-<ol>
-<li><strong>初始化密码</strong> - 使用74LS138设置初始化密码。</li>
-<li><strong>用户输入密码</strong> - 使用74LS151选择用户输入的密码。</li>
-<li><strong>密码比较和输出控制</strong> - 使用74LS04反相器进行密码比较和控制灯的亮与暗。</li>
-</ol>
-<h3 id="二、选用芯片"><a href="#二、选用芯片" class="headerlink" title="二、选用芯片"></a>二、选用芯片</h3><ul>
-<li><strong>74LS138</strong>（3选8译码器，用于初始化密码） - 16针脚</li>
-<li><strong>74LS151</strong>（8选1数据选择器，用于用户输入密码） - 16针脚</li>
-<li><strong>74LS04</strong>（反相器，用于信号反转） - 14针脚</li>
-</ul>
-<h3 id="三、系统架构"><a href="#三、系统架构" class="headerlink" title="三、系统架构"></a>三、系统架构</h3><ol>
-<li><strong>初始化密码部分</strong>：使用74LS138设置初始化密码，并将输出连接到74LS151的输入。</li>
-<li><strong>用户输入部分</strong>：使用74LS151选择用户输入的密码。</li>
-<li><strong>密码比较和输出控制部分</strong>：使用74LS04进行密码比较，控制灯的亮与暗。</li>
-</ol>
-<h3 id="四、逻辑设计"><a href="#四、逻辑设计" class="headerlink" title="四、逻辑设计"></a>四、逻辑设计</h3><h4 id="1-初始化密码部分"><a href="#1-初始化密码部分" class="headerlink" title="1. 初始化密码部分"></a>1. 初始化密码部分</h4><p><a href="/images/posts/digital-lock/three-to-eight-decoder.png"><img src="/images/posts/digital-lock/three-to-eight-decoder.png" alt="三输入八输出译码器的逻辑结构，用于理解 74LS138 的译码作用" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<ul>
-<li><p>使用74LS138设置初始化密码，将A2、A1、A0分别设置为1、0、1（即101）。</p>
-</li>
-<li><p>将74LS138的输出连接到74LS151的输入。</p>
-</li>
-</ul>
-<h4 id="2-用户输入部分"><a href="#2-用户输入部分" class="headerlink" title="2. 用户输入部分"></a>2. 用户输入部分</h4><p><a href="/images/posts/digital-lock/eight-to-one-multiplexer.png"><img src="/images/posts/digital-lock/eight-to-one-multiplexer.png" alt="八选一数据选择器示意，用于理解 74LS151 的输入选择作用" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<ul>
-<li>用户输入的密码通过74LS151的A、B、C地址输入端选择。</li>
-</ul>
-<h4 id="3-密码比较和输出控制部分"><a href="#3-密码比较和输出控制部分" class="headerlink" title="3. 密码比较和输出控制部分"></a>3. 密码比较和输出控制部分</h4><ul>
-<li>74LS151的输出Y经过74LS04反相器后连接到灯L上。</li>
-</ul>
-<p>完整信号路径为：初始化密码和用户输入经过选择与比较后，由反相器控制指示灯。</p>
-<h3 id="五、连线示例"><a href="#五、连线示例" class="headerlink" title="五、连线示例"></a>五、连线示例</h3><h4 id="1-74LS138连接（初始化密码）"><a href="#1-74LS138连接（初始化密码）" class="headerlink" title="1. 74LS138连接（初始化密码）"></a>1. 74LS138连接（初始化密码）</h4><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">74LS138:</span><br><span class="line">A2: 用户输入的第1位（接1）</span><br><span class="line">A1: 用户输入的第2位（接0）</span><br><span class="line">A0: 用户输入的第3位（接1）</span><br><span class="line">Y0-Y7: 输出（依次输出到74LS151的数据端）</span><br></pre></td></tr></table></figure>
-
-<h4 id="2-74LS151连接（用户输入密码）"><a href="#2-74LS151连接（用户输入密码）" class="headerlink" title="2. 74LS151连接（用户输入密码）"></a>2. 74LS151连接（用户输入密码）</h4><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">74LS151:</span><br><span class="line">D0-D7: 预设的8位密码（将11011111连接到D0-D7）</span><br><span class="line">A, B, C: 用户输入的3位密码</span><br><span class="line">Y: 选择的存储密码输出（连接到74LS04的输入）</span><br></pre></td></tr></table></figure>
-
-<h4 id="3-74LS04连接（反相器）"><a href="#3-74LS04连接（反相器）" class="headerlink" title="3. 74LS04连接（反相器）"></a>3. 74LS04连接（反相器）</h4><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">74LS04:</span><br><span class="line">A: 74LS151的输出Y</span><br><span class="line">Y: 反相信号输出（连接到灯L）</span><br></pre></td></tr></table></figure>
-
-<h3 id="六、验证和测试"><a href="#六、验证和测试" class="headerlink" title="六、验证和测试"></a>六、验证和测试</h3><ol>
-<li>连接好所有电路后，进行通电测试。</li>
-<li>设置74LS138的A2，A1，A0依次为1，0，1</li>
-<li>输入不同的3位密码，检查74LS151的输出是否正确。</li>
-<li>检查74LS04的反相输出是否正确。</li>
-<li>检查灯L的状态，验证密码锁功能是否正确。</li>
-</ol>
-<h3 id="七、总结"><a href="#七、总结" class="headerlink" title="七、总结"></a>七、总结</h3><p>通过组合74LS138、74LS151和74LS04，我们设计了一个密码锁系统。用户输入的3位二进制密码通过数据选择器和译码器进行比较，若一致则输出高电平控制灯亮，否则输出低电平灯灭。这个设计保持了简单性，并使用了三个芯片，符合实验箱的限制，同时实现了基本的密码锁功能。</p>
-]]></content>
-      <categories>
-        <category>作品</category>
-      </categories>
-      <tags>
-        <tag>设计</tag>
-        <tag>计算机组成</tag>
+        <tag>计算机网络</tag>
       </tags>
   </entry>
   <entry>
@@ -4124,35 +4174,6 @@ flowchart LR
       </categories>
       <tags>
         <tag>Linux</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>虚拟局域网VLAN</title>
-    <url>/2024/10/13/%E8%99%9A%E6%8B%9F%E5%B1%80%E5%9F%9F%E7%BD%91VLAN/</url>
-    <content><![CDATA[<p>VLAN（Virtual Local Area Network，虚拟局域网）技术在现代网络中扮演着重要的角色，它提供了一种灵活的方式来划分网络，提高安全性和网络性能。以下是VLAN的一些优缺点：</p>
-<p><a href="/images/posts/vlan/vlan-network.png"><img src="/images/posts/vlan/vlan-network.png" alt="同一物理网络中划分多个逻辑 VLAN 的结构示意" loading="lazy" style="width:75%;max-width:1200px;height:auto;display:block;margin:1.5em auto;"></a></p>
-<h3 id="VLAN的优点："><a href="#VLAN的优点：" class="headerlink" title="VLAN的优点："></a>VLAN的优点：</h3><ol>
-<li><strong>提高安全性</strong>：VLAN可以将网络划分为多个逻辑上的广播域，限制了不同VLAN间的直接通信，从而增强了网络的安全性。</li>
-<li><strong>减少广播流量</strong>：通过将大型的广播域划分为更小的部分，VLAN可以减少网络上的广播流量，提高网络效率。</li>
-<li><strong>网络管理更加灵活</strong>：VLAN允许网络管理员根据功能、部门或应用需求来组织网络，而不受物理位置的限制，使得网络管理更加灵活和高效。</li>
-<li><strong>成本节约</strong>：VLAN减少了对昂贵网络升级的需求，提高了现有带宽和上行链路的利用率，从而节约了成本。</li>
-<li><strong>提高网络性能</strong>：通过分割网络为多个逻辑工作组，VLAN可以减少网络上不必要的流量，提高网络性能。</li>
-<li><strong>灵活性和可扩展性</strong>：VLAN技术具有灵活性和可扩展性，方便网络维护和管理，适应网络规模和业务需求的变化。</li>
-</ol>
-<h3 id="VLAN的缺点："><a href="#VLAN的缺点：" class="headerlink" title="VLAN的缺点："></a>VLAN的缺点：</h3><ol>
-<li><strong>管理复杂性</strong>：VLAN需要进行复杂的设置和管理，网络管理员必须精确地配置VLAN，以确保正确地分割广播域、引导数据流量、保持跨网络的通信并确保安全性。</li>
-<li><strong>配置错误可能导致安全风险</strong>：如果VLAN配置不当，可能会引起安全隐患，例如未授权的设备可能会接入到VLAN中，导致网络安全泄漏。</li>
-<li><strong>数据包延迟</strong>：使用VLAN可能会增加数据包的处理时间，从而增加延迟，因为每个数据包必须经过交换机上的额外处理。</li>
-<li><strong>对设备要求较高</strong>：尤其是在动态VLAN的配置中，对网络设备的要求较高，可能需要更多的处理能力和内存来维护VLAN信息。</li>
-<li><strong>VLAN数量限制</strong>：在标准定义中VLAN的数量只有4096个，无法满足大型数据中心的租户间隔离需求。</li>
-</ol>
-<p>总的来说，VLAN技术在提高网络的安全性、灵活性和性能方面提供了显著的优势，但也带来了一定的管理复杂性和潜在的配置挑战。网络管理员需要仔细规划和配置VLAN，以确保网络的高效和安全运行。</p>
-]]></content>
-      <categories>
-        <category>杂谈</category>
-      </categories>
-      <tags>
-        <tag>计算机网络</tag>
       </tags>
   </entry>
   <entry>
