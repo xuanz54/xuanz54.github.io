@@ -2,12 +2,12 @@
 
 所有配图均自托管；本文件仅为仓库维护记录，文章页面不添加来源栏目。软件和语言类优先使用清晰的矢量标志，流程图按需保留。
 
-## GPT-6.3 Astra：当 AI 有时间回头检查自己的答案
+## GPT-6.3 Astra 测评：跑分、成本与实际表现
 
-- `gpt-6-3-astra/afterlight-pool.webp`：[OpenAI 开发者博客原图](https://developers.openai.com/images/blog/building-afterlight-with-astra/cover.webp)，Afterlight 泳池场景。
-- `gpt-6-3-astra/reflection-before.webp`：[OpenAI 开发者博客原图](https://developers.openai.com/images/blog/building-afterlight-with-astra/floor-before.webp)，地面倒影修复前。
-- `gpt-6-3-astra/reflection-after.webp`：[OpenAI 开发者博客原图](https://developers.openai.com/images/blog/building-afterlight-with-astra/floor-after.webp)，地面倒影修复后。
-- 三张图片均来自 [Afterlight 开发笔记](https://developers.openai.com/blog/building-afterlight-with-astra)，原页未标明单独的图片授权。
+- `gpt-6-3-astra/astra-cover.webp`：[零度博客封面](https://www.freedidi.com/wp-content/uploads/2026/12/20261213084602_869405.webp)。
+- `gpt-6-3-astra/benchmark-comparison.webp`：[零度博客中文版基准对比图](https://www.freedidi.com/wp-content/uploads/2026/12/20261213075907_224678.webp)，数据来自 [OpenAI 发布公告](https://openai.com/index/introducing-gpt-6-3-astra/)。
+- `gpt-6-3-astra/black-horizon.webp`：[零度博客的浏览器游戏测试截图](https://www.freedidi.com/wp-content/uploads/2026/12/20261213084154_348025.webp)。
+- 以上三张图片取自[零度博客原文](https://www.freedidi.com/26331.html)，原页未标明单独的图片授权。
 
 ## 现代Agent技术栈学习笔记
 
