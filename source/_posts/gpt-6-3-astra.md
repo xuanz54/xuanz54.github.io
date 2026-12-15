@@ -7,7 +7,7 @@ tags:
   - AI
 ---
 
-GPT-6.3 Astra 这次升级，最值得看的是复杂编程任务的成本。按 OpenAI 的 Terminal-Bench 4.1 发布数据，它比 Claude Fable 5.2 高 **1.5 个百分点**，单任务成本约为后者的 9%。换到另一套编程题，Fable 又反超了。下面用公开跑分和第三方案例，看看 Astra 的优势究竟在哪。
+GPT-6.3 Astra 这次升级，最值得看的是复杂编程任务的成本。按 OpenAI 的 Terminal-Bench 4.1 发布数据，它比 Claude Fable 5.2 高 **1.5 个百分点**，单任务成本约为后者的 9%。换到另一套编程题，Fable 又反超了。
 
 <a href="/images/posts/gpt-6-3-astra/astra-cover.webp"><img src="/images/posts/gpt-6-3-astra/astra-cover.webp" alt="GPT-6.3 Astra 封面，蓝色光束中的火箭" width="1674" height="940" style="width:75%;max-width:1674px;height:auto;display:block;margin:1.5em auto;"></a>
 
@@ -18,12 +18,6 @@ Terminal-Bench 4.1 考的是模型能否在终端里完成任务。Astra 得分 
 <a href="/images/posts/gpt-6-3-astra/benchmark-comparison.webp"><img src="/images/posts/gpt-6-3-astra/benchmark-comparison.webp" alt="OpenAI 发布的基准对比表，列出 Astra、两款 Claude 和 Gemini 的成绩及每题成本" width="2445" height="1840" loading="lazy" style="width:75%;max-width:2445px;height:auto;display:block;margin:1.5em auto;"></a>
 
 跟上一代比，Artificial Analysis 的综合指数给 6.3 Astra（Max）**64 分**，6.2 Astra（Max）是 **62 分**，Fable 5.2 约 **65 分**。同一个 6.3 模型切到 Medium 是 **57 分**，平均每题用时约 **2.2 分钟**，而 Max 约 **11.9 分钟**。这组数据更适合用来选档：如果任务有明确的测试用例，可以先跑一轮 Medium，再看是否值得加大推理预算。[第三方横评](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence) · [各档耗时](https://artificialanalysis.ai/models/gpt-6-3-astra)
-
-## 第三方案例：浏览器 3D 游戏
-
-零度博客给 Astra 一份详细的 Three.js / WebGL2 需求，要求生成可在浏览器运行的 3D 游戏《黑色地平线》。作者报告几分钟出了成品，并公开了演示页面。截图里可以看到第一人称视角、工业场景、光照和 HUD。这个案例展示了模型交付可运行原型的能力。要比较两个模型的工程质量，还需要用同一份提示词核对帧率、功能覆盖和后续修改是否引入回归。[零度博客案例](https://www.freedidi.com/26331.html)
-
-<a href="/images/posts/gpt-6-3-astra/black-horizon.webp"><img src="/images/posts/gpt-6-3-astra/black-horizon.webp" alt="零度博客的《黑色地平线》浏览器演示截图，显示第一人称视角、工业场景和 HUD" width="2560" height="1439" loading="lazy" style="width:75%;max-width:2560px;height:auto;display:block;margin:1.5em auto;"></a>
 
 ## 多模态、长任务与价格
 
