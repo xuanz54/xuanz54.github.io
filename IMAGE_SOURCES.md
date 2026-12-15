@@ -2,6 +2,13 @@
 
 所有配图均自托管；本文件仅为仓库维护记录，文章页面不添加来源栏目。软件和语言类优先使用清晰的矢量标志，流程图按需保留。
 
+## GPT-6.3 Astra：当 AI 有时间回头检查自己的答案
+
+- `gpt-6-3-astra/afterlight-pool.webp`：[OpenAI 开发者博客原图](https://developers.openai.com/images/blog/building-afterlight-with-astra/cover.webp)，Afterlight 泳池场景。
+- `gpt-6-3-astra/reflection-before.webp`：[OpenAI 开发者博客原图](https://developers.openai.com/images/blog/building-afterlight-with-astra/floor-before.webp)，地面倒影修复前。
+- `gpt-6-3-astra/reflection-after.webp`：[OpenAI 开发者博客原图](https://developers.openai.com/images/blog/building-afterlight-with-astra/floor-after.webp)，地面倒影修复后。
+- 三张图片均来自 [Afterlight 开发笔记](https://developers.openai.com/blog/building-afterlight-with-astra)，原页未标明单独的图片授权。
+
 ## 现代Agent技术栈学习笔记
 
 - `agent-stack/augmented-llm.png`：[Anthropic](https://www.anthropic.com/engineering/building-effective-agents)；见来源页。 基于 Anthropic 官方原图翻译中文标签，保留结构与箭头。
