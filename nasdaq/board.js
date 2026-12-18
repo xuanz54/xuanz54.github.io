@@ -54,7 +54,7 @@
     const keys = ['ndx', 'hero', 'futures', 'leaders', 'macro', 'trend'];
     const errors = keys.filter(key => client.state(key).failed);
     const pending = keys.some(key => client.state(key).loading);
-    $('overview-status').innerHTML = errors.length ? `部分数据未能更新。<button data-retry="overview">重试</button>` : pending && !data('ndx') ? '正在加载…' : keys.some(key => client.state(key).stale) && !pending ? '当前显示缓存数据' : '';
+    $('overview-status').innerHTML = errors.length ? `部分数据未能更新。<button data-retry="overview">重试</button>` : pending && !data('ndx') ? '正在加载…' : '';
     const timestamps = [...client.states.values()].filter(s => s.data).map(s => Date.parse(s.data.updatedAt) || s.savedAt);
     text('updated', timestamps.length ? time(Math.max(...timestamps)) : '—');
   }
