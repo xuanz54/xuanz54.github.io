@@ -17,5 +17,10 @@ no_reward: true
       <p>一只鹈鹕骑着复古自行车沿地中海海岸公路兜风。你可以控制车速、切换九种镜头，或按响车铃、触发趣味事件。</p>
       <p><a href="https://xuanz54.github.io/pelican-on-wheels/" target="_blank" rel="noopener">在线试玩</a> · <a href="https://github.com/xuanz54/pelican-on-wheels" target="_blank" rel="noopener">GitHub 仓库</a></p>
     </article>
+    <article class="about-card">
+      <h2>SKYBOUND · 天际漫游</h2>
+      <p>一款浏览器里的 3D 开放世界飞行游戏。你可以驾驶三种机型，飞越雪山、雨林和群岛，在变化的昼夜与天气中寻找 18 处景观，逐个点亮探索图鉴。</p>
+      <p><a href="https://xuanz54.github.io/skybound-odyssey/" target="_blank" rel="noopener">在线试玩</a> · <a href="https://github.com/xuanz54/skybound-odyssey" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </article>
   </div>
 </div>
