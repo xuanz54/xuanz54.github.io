@@ -4,6 +4,7 @@
 [![Theme](https://img.shields.io/badge/Theme-Ayer-49B1F5)](https://github.com/Shen-Yu/hexo-theme-ayer)
 [![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=github)](https://xuanz54.github.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-222)](LICENSE)
 
 [xuanz 的个人博客](https://xuanz54.github.io/)记录 AI Agent、数据分析、开发运维与生活杂谈。网站基于 Hexo 和 Ayer，使用 Markdown 管理文章，通过 GitHub Pages 发布。
 
@@ -143,7 +144,8 @@ blog/
 ├─ public/                       # 构建生成的静态站点，不在此处手工编辑
 ├─ _config.yml                  # Hexo 站点主配置
 ├─ package.json                 # 依赖和命令入口
-└─ README.md                    # 构建时复制到发布分支根目录
+├─ README.md                    # 构建时复制到发布分支根目录
+└─ LICENSE                      # 博客项目代码的 MIT 许可证
 ```
 
 ## 内容系统实现
@@ -473,4 +475,4 @@ npm run build
 
 ## 许可说明
 
-博客程序、主题和第三方依赖分别遵循其原项目许可证。博客文章与原创图片的著作权归作者所有；未经许可，请勿整篇转载或用于商业用途。
+本博客项目的原创代码采用 [MIT 许可证](LICENSE)。主题和第三方依赖遵循各自的许可证。博客文章与原创图片的著作权归作者所有，未经许可请勿整篇转载或用于商业用途。
