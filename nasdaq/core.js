@@ -97,14 +97,14 @@
     if (from < '1985-10-01' || to > today) return '请选择1985年10月1日至今天之间的日期。';
     return '';
   }
-  function makeClient({ fetch: fetcher, storage, timeoutMs = 15000, now = Date.now, onChange = () => {} }) {
+  function makeClient({ fetch: fetcher, storage, cacheRetention = {}, timeoutMs = 15000, now = Date.now, onChange = () => {} }) {
     const states = new Map(), pending = new Map();
     const prefix = 'xuanz-quotes-v1:';
     function state(key) {
       if (!states.has(key)) {
         let cached;
         try { cached = JSON.parse(storage?.getItem(prefix + key) || 'null'); } catch (_) { /* Ignore corrupt or unavailable storage. */ }
-        const usable = cached && cached.data?.ok === true && Number.isFinite(cached.savedAt) && now() >= cached.savedAt && now() - cached.savedAt < 6 * 3600000;
+        const usable = cached && cached.data?.ok === true && Number.isFinite(cached.savedAt) && now() >= cached.savedAt && now() - cached.savedAt < (cacheRetention[key] ?? 6 * 3600000);
         states.set(key, { data: usable ? cached.data : null, savedAt: usable ? cached.savedAt : 0, stale: !!usable, loading: false, failed: false });
       }
       return states.get(key);
