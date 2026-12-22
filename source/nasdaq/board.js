@@ -44,20 +44,23 @@
     const key = historyKey;
     return client.load(key, API + 'ndx-drawdown?' + key.slice(8), d => Array.isArray(d.chart?.dates) && Array.isArray(d.chart?.close) && d.chart.dates.length === d.chart.close.length, force, 600000);
   }
-  function stateHTML(key, hasData) {
+  function stateHTML(key) {
     const s = client.state(key);
-    hasData ??= Boolean(s.data);
-    if (s.loading && !hasData) return '正在加载…';
-    const sourceTime = key === 'leaders' && Date.parse(s.data?.updatedAt);
-    const timestamp = sourceTime ? `数据时间 ${date(sourceTime, true)}` : `上次获取 ${date(s.savedAt, true)}`;
-    if (s.failed && !s.loading) return `${hasData ? `更新失败，显示上次数据 · ${timestamp}` : '数据暂不可用'} <button type="button" data-retry="${escape(key)}">重试</button>`;
-    if (s.stale && hasData) return `当前显示缓存数据 · ${timestamp}`;
+    if (s.loading && !s.data) return '正在加载…';
+    const timestamp = `上次获取 ${date(s.savedAt, true)}`;
+    if (s.failed && !s.loading) return `${s.data ? `更新失败，显示上次数据 · ${timestamp}` : '数据暂不可用'} <button type="button" data-retry="${escape(key)}">重试</button>`;
+    if (s.stale && s.data) return `当前显示缓存数据 · ${timestamp}`;
     return '';
   }
   function renderStatus(top) {
     all('[data-status]').forEach(el => {
       const key = el.dataset.status === 'history' ? historyKey : el.dataset.status;
-      el.innerHTML = stateHTML(key, key === 'leaders' ? top.length > 0 : undefined);
+      if (key !== 'leaders') {
+        el.innerHTML = stateHTML(key);
+        return;
+      }
+      const s = client.state(key);
+      el.innerHTML = top.length ? '' : s.failed && !s.loading ? '数据暂不可用 <button type="button" data-retry="leaders">重试</button>' : '正在加载…';
     });
     const keys = ['ndx', 'hero', 'macro', 'trend'];
     const errors = keys.filter(key => client.state(key).failed);
@@ -108,7 +111,7 @@
     text('breadth', top.length ? `${top.filter(r => C.number(r.change) > 0).length} 涨 / ${top.filter(r => C.number(r.change) !== null && C.number(r.change) < 0).length} 跌` : '—');
     const unknown = top.filter(r => C.number(r.change) === null).length;
     const leadersState = client.state('leaders');
-    text('breadth-note', top.length ? `${leadersState.stale ? '缓存数据 · ' : ''}权重前十里 ${top.length - unknown} 只有涨跌` : leadersState.failed && !leadersState.loading ? '数据暂不可用' : '正在加载');
+    text('breadth-note', top.length ? `权重前十里 ${top.length - unknown} 只有涨跌` : leadersState.failed && !leadersState.loading ? '数据暂不可用' : '正在加载');
     const history = data('trend');
     if (history) series('hero-chart', history.chart.dates, history.chart.close, { spark: true, color: '#399ee6' });
   }
