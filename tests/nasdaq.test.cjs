@@ -109,6 +109,21 @@ test('live fetches deduplicate, respect TTL, cache results and retain data on HT
   const expired = C.makeClient({ fetch: fetcher, storage, now: () => time + 7 * 3600000 });
   assert.equal(expired.state('ndx').data, null);
 });
+test('the last successful weight data survives a later visit and a failed refresh', async () => {
+  const storage = memoryStorage();
+  const payload = { ok: true, data: [{ symbol: 'AAPL', weight: 10 }] };
+  const original = C.makeClient({ fetch: async () => ({ ok: true, json: async () => payload }), storage, now: () => 1000 });
+  await original.load('leaders', '/weights');
+
+  const fetcher = async () => ({ ok: false, status: 502 });
+  const restored = C.makeClient({ fetch: fetcher, storage, now: () => 86401000, cacheRetention: { leaders: Infinity } });
+  assert.deepEqual(restored.state('leaders').data, payload);
+  assert.equal(restored.state('leaders').stale, true);
+  await restored.load('leaders', '/weights');
+  assert.equal(restored.state('leaders').failed, true);
+  assert.deepEqual(restored.state('leaders').data, payload);
+  assert.equal(restored.state('leaders').savedAt, 1000);
+});
 test('timeout, corrupt cache and unavailable storage fail safely and remain retryable', async () => {
   const fetcher = (_, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true }));
   const client = C.makeClient({ fetch: fetcher, timeoutMs: 10, storage: { getItem: () => '{bad json' } });

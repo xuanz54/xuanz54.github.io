@@ -9,11 +9,13 @@
     etf: 'etf-quotes', premiumHistory: 'review-prem', quota: 'list', trend: 'ndx-drawdown?range=3m'
   };
   const age = { ndx: 60000, hero: 600000, futures: 60000, leaders: 60000, macro: 600000, etf: 60000, premiumHistory: 600000, quota: 120000, trend: 600000 };
+  const hasWeight = row => C.number(row?.weight) > 0;
   const definitions = {
     ndx: d => C.number(d.price) > 0,
     hero: d => d.fromHigh && d.returns,
     futures: d => Array.isArray(d.chart?.close) && d.chart.close.length > 0,
-    leaders: d => Array.isArray(d.data), macro: d => d.pe && d.vxn,
+    leaders: d => Array.isArray(d.data) && d.data.some(hasWeight),
+    macro: d => d.pe && d.vxn,
     etf: d => Array.isArray(d.quotes), premiumHistory: d => Array.isArray(d.dates) && Array.isArray(d.average?.values), quota: d => Array.isArray(d.data), trend: d => Array.isArray(d.chart?.dates) && Array.isArray(d.chart?.close)
   };
   const charts = new Map(), signatures = new Map();
@@ -22,7 +24,7 @@
   let refreshing = false, toastTimer, drag = null, selected = null;
   let storage;
   try { storage = localStorage; } catch (_) { /* A private browser can disable storage. */ }
-  const client = C.makeClient({ fetch: (...args) => fetch(...args), storage, onChange: (key) => { if (key.startsWith('history:') && key !== historyKey) return; render(); } });
+  const client = C.makeClient({ fetch: (...args) => fetch(...args), storage, cacheRetention: { leaders: Infinity }, onChange: (key) => { if (key.startsWith('history:') && key !== historyKey) return; render(); } });
   const data = key => client.state(key).data;
   const text = (id, value) => { $(id).textContent = value; };
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -42,16 +44,22 @@
     const key = historyKey;
     return client.load(key, API + 'ndx-drawdown?' + key.slice(8), d => Array.isArray(d.chart?.dates) && Array.isArray(d.chart?.close) && d.chart.dates.length === d.chart.close.length, force, 600000);
   }
-  function stateHTML(key) {
+  function stateHTML(key, hasData) {
     const s = client.state(key);
-    if (s.loading) return s.data ? '' : '正在加载…';
-    if (s.failed) return `${s.data ? '更新失败，保留已有数据' : '数据加载失败'} <button type="button" data-retry="${escape(key)}">重试</button>` + (s.data ? ` <span>上次获取：${date(s.savedAt, true)}</span>` : '');
-    if (s.stale) return `当前显示缓存数据 · 上次获取：${date(s.savedAt, true)}`;
+    hasData ??= Boolean(s.data);
+    if (s.loading && !hasData) return '正在加载…';
+    const sourceTime = key === 'leaders' && Date.parse(s.data?.updatedAt);
+    const timestamp = sourceTime ? `数据时间 ${date(sourceTime, true)}` : `上次获取 ${date(s.savedAt, true)}`;
+    if (s.failed && !s.loading) return `${hasData ? `更新失败，显示上次数据 · ${timestamp}` : '数据暂不可用'} <button type="button" data-retry="${escape(key)}">重试</button>`;
+    if (s.stale && hasData) return `当前显示缓存数据 · ${timestamp}`;
     return '';
   }
-  function renderStatus() {
-    all('[data-status]').forEach(el => { const key = el.dataset.status === 'history' ? historyKey : el.dataset.status; el.innerHTML = stateHTML(key); });
-    const keys = ['ndx', 'hero', 'futures', 'leaders', 'macro', 'trend'];
+  function renderStatus(top) {
+    all('[data-status]').forEach(el => {
+      const key = el.dataset.status === 'history' ? historyKey : el.dataset.status;
+      el.innerHTML = stateHTML(key, key === 'leaders' ? top.length > 0 : undefined);
+    });
+    const keys = ['ndx', 'hero', 'macro', 'trend'];
     const errors = keys.filter(key => client.state(key).failed);
     const pending = keys.some(key => client.state(key).loading);
     $('overview-status').innerHTML = errors.length ? `部分数据未能更新。<button data-retry="overview">重试</button>` : pending && !data('ndx') ? '正在加载…' : '';
@@ -82,8 +90,8 @@
     });
     charts.set(id, chart);
   }
-  function overview() {
-    const ndx = data('ndx'), hero = data('hero'), macro = data('macro'), fut = data('futures'), leaders = data('leaders');
+  function overview(top) {
+    const ndx = data('ndx'), hero = data('hero'), macro = data('macro'), fut = data('futures');
     setNumber('ndx-price', ndx?.price); $('ndx-price').classList.remove('up'); $('ndx-price').classList.add(C.tone(ndx?.changePct)); setNumber('ndx-change', ndx?.changePct, true);
     text('ndx-date', ndx ? `${shortDate(ndx.asOf || ndx.updatedAt)} 收盘` : '正在加载');
     $('returns').innerHTML = [['w1', '近一周'], ['m1', '近一月'], ['m3', '近三月'], ['y1', '近一年']].map(([key, label]) => `<div class="home-hero-stat"><span>${label}</span><strong class="${C.tone(hero?.returns?.[key])}">${C.percent(hero?.returns?.[key])}</strong></div>`).join('');
@@ -97,18 +105,17 @@
     text('vxn-note', macro ? `${macro.vxn?.status?.label || '—'} · 较前一日 ${C.percent(macro.vxn?.changePct)}` : '正在加载');
     setNumber('fut-change', fut?.changePct, true);
     text('fut-note', fut ? `报价 ${C.format(fut.price)} · 盘中` : '正在加载');
-    const top = (leaders?.data || []).filter(r => C.number(r.weight) !== null).sort((a, b) => b.weight - a.weight).slice(0, 10);
-    text('breadth', leaders && top.length ? `${top.filter(r => C.number(r.change) > 0).length} 涨 / ${top.filter(r => C.number(r.change) !== null && C.number(r.change) < 0).length} 跌` : '—');
+    text('breadth', top.length ? `${top.filter(r => C.number(r.change) > 0).length} 涨 / ${top.filter(r => C.number(r.change) !== null && C.number(r.change) < 0).length} 跌` : '—');
     const unknown = top.filter(r => C.number(r.change) === null).length;
-    text('breadth-note', top.length ? `权重前十里 ${top.length - unknown} 只有涨跌` : '正在加载');
+    const leadersState = client.state('leaders');
+    text('breadth-note', top.length ? `${leadersState.stale ? '缓存数据 · ' : ''}权重前十里 ${top.length - unknown} 只有涨跌` : leadersState.failed && !leadersState.loading ? '数据暂不可用' : '正在加载');
     const history = data('trend');
     if (history) series('hero-chart', history.chart.dates, history.chart.close, { spark: true, color: '#399ee6' });
   }
-  function market() {
-    const fut = data('futures'), leaders = data('leaders');
+  function market(top) {
+    const fut = data('futures');
     if (fut) { series('futures-chart', fut.chart.labels || fut.chart.times, fut.chart.close, { area: true, color: getComputedStyle(document.documentElement).getPropertyValue(fut.changePct < 0 ? '--down' : '--up').trim() }); text('futures-time', '刷新 ' + time(fut.updatedAt)); }
-    const top = (leaders?.data || []).filter(r => C.number(r.weight) !== null).sort((a, b) => b.weight - a.weight).slice(0, 10);
-    $('leaders').innerHTML = top.length ? top.map((r, i) => `<div class="leader-row"><span class="leader-rank">${i + 1}</span><span class="leader-name">${escape(r.cnName || r.name || r.symbol)}<span class="share">${escape(r.symbol)}</span></span><span class="leader-weight">${C.format(r.weight)}%</span><strong class="leader-chg ${C.tone(r.change)}">${C.percent(r.change)}</strong></div>`).join('') : '<p class="review-empty">正在加载…</p>';
+    $('leaders').innerHTML = top.map((r, i) => `<div class="leader-row"><span class="leader-rank">${i + 1}</span><span class="leader-name">${escape(r.cnName || r.name || r.symbol)}<span class="share">${escape(r.symbol)}</span></span><span class="leader-weight">${C.format(r.weight)}%</span><strong class="leader-chg ${C.tone(r.change)}">${C.percent(r.change)}</strong></div>`).join('');
     text('leaders-note', top.length ? `前十合计权重 ${C.format(top.reduce((a, r) => a + Number(r.weight), 0), 1)}% · 当日涨跌` : '权重前十 · 当日涨跌');
     text('quote-fut-price', C.format(fut?.price)); $('quote-fut-price').className = 'q-v ' + C.tone(fut?.changePct);
     $('quote-fut-change').innerHTML = '今天 ' + pct(fut?.changePct);
@@ -245,8 +252,9 @@
     series('vxn-chart', vxn?.chart?.dates, vxn?.chart?.values);
   }
   function render() {
-    overview(); renderStatus();
-    market();
+    const top = (data('leaders')?.data || []).filter(hasWeight).sort((a, b) => b.weight - a.weight).slice(0, 10);
+    overview(top); renderStatus(top);
+    market(top);
     if (data('etf') || tab === 'premium') premiumTable();
     if (data('quota') || tab === 'quota') quotaTable();
     macroView();
