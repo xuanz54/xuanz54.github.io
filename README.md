@@ -15,6 +15,7 @@
 - 标签页面：<https://xuanz54.github.io/tags/>
 - AI资讯：<https://aihot.news/hot>
 - 纳指看板：<https://xuanz54.github.io/nasdaq/>
+- 游戏：<https://xuanz54.github.io/games/>
 - 关于我：<https://xuanz54.github.io/about/>
 - 感谢：<https://xuanz54.github.io/love/>
 
@@ -24,7 +25,7 @@
 
 ![博客首页封面及侧栏导航](readme-assets/home.png)
 
-首页首屏由 Ayer 的 `cover` 模块生成。背景图来自主题静态资源，中央显示站点标题与循环打字副标题，左上角打开侧边栏，右上角切换明暗主题，底部箭头滚动到文章列表。Live2D 模型作为独立浮层固定在右下角。
+首页首屏由 Ayer 的 `cover` 模块生成。中央显示站点标题与循环打字副标题，左上角可切换侧边栏，底部箭头可滚动到文章列表。明暗主题按钮和 Live2D 模型位于右下角。
 
 ### 文章归档
 
@@ -46,17 +47,29 @@
 
 文章详情页由标题、日期、分类、字数、预计阅读时间、正文、标签、分享与上下篇导航等区域组成。Markdown 在构建阶段转换为 HTML，浏览器只需加载静态文件，不依赖服务端数据库。
 
+### 纳指看板
+
+[![纳指看板行情概览示例（2026 年 12 月 4 日截图）](readme-assets/nasdaq.png)](https://xuanz54.github.io/nasdaq/)
+
+看板包含行情、溢价、额度、估值和情绪五个板块。可以查看纳指 100 和期货走势、按区间计算收益与最大回撤、比较纳指 ETF 溢价和申购额度，以及查看 Forward PE 和 VXN 的历史走势。权重前十会保留本浏览器上次成功获取的数据，刷新失败时仍可查看已有列表。页面由 GitHub Pages 托管，数据由浏览器通过外部行情接口获取。
+
+### 游戏
+
+[![游戏页的三个浏览器游戏](readme-assets/games.png)](https://xuanz54.github.io/games/)
+
+游戏页介绍三个浏览器项目。每个游戏的在线试玩和 GitHub 仓库链接都在新标签页打开。
+
+| 游戏 | 简介 |
+| --- | --- |
+| AURELIA · 潮汐屿 | 自由探索有昼夜循环和环境音效的 3D 海岛 |
+| Pelican on Wheels · 疯狂骑行的鹈鹕 | 操控一只鹈鹕沿地中海海岸骑行，切换镜头或触发趣味事件 |
+| SKYBOUND · 天际漫游 | 驾驶三种机型飞越雪山、雨林和群岛，寻找 18 处景观 |
+
 ### 关于页面
 
 ![关于我页面](readme-assets/about.png)
 
-关于页介绍我的关注方向、精选项目和联系方式，项目名称可直接跳转到对应的 GitHub 仓库。
-
-### 纳指看板
-
-[![纳指看板行情概览](readme-assets/nasdaq.png)](https://xuanz54.github.io/nasdaq/)
-
-看板包含行情、溢价、额度、估值和情绪五个板块。可以查看纳指 100 和期货走势、按区间计算收益与最大回撤、比较纳指 ETF 溢价和申购额度，以及查看 Forward PE 和 VXN 的历史走势。页面由 GitHub Pages 托管，数据由浏览器通过外部行情接口获取。
+关于页介绍我的工作与关注方向、置顶项目和联系方式，项目名称可直接跳转到对应的 GitHub 仓库。
 
 ## 技术栈
 
@@ -114,6 +127,7 @@ blog/
 │  ├─ _posts/                    # 所有 Markdown 文章
 │  ├─ about/index.md             # 关于我页面
 │  ├─ categories/index.md        # 分类聚合页入口
+│  ├─ games/index.md             # 浏览器游戏介绍、试玩与仓库链接
 │  ├─ tags/index.md              # 标签聚合页入口
 │  ├─ images/posts/              # 文章自托管配图
 │  ├─ love/                      # 感谢页面
@@ -202,7 +216,7 @@ tags:
 
 ### 侧边栏与移动导航
 
-根目录 `_config.yml` 的 `theme_config.menu` 定义侧栏顺序。主题按配置生成主页、归档、分类、标签、AI资讯、纳指看板、关于我和感谢的链接。`scripts/thanks-menu.js` 将 AI资讯、纳指看板和感谢设置为在新标签页打开。
+根目录 `_config.yml` 的 `theme_config.menu` 定义侧栏顺序。主题按配置生成主页、归档、分类、标签、AI资讯、纳指看板、游戏、关于我和感谢的链接。`scripts/thanks-menu.js` 将 AI资讯、纳指看板和感谢设置为在新标签页打开。
 
 浏览器端监听 `.navbar-toggle` 点击事件，在 `.content` 与 `.sidebar` 之间切换 `on` 和 `anim` 类。桌面端表现为侧栏展开/收起，窄屏下沿用相同状态机制适配移动布局。
 
