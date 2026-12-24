@@ -56,15 +56,16 @@
 
 ### 游戏
 
-[![游戏页的三个浏览器游戏](readme-assets/games.png)](https://xuanz54.github.io/games/)
+[![游戏页的四个浏览器游戏](readme-assets/games.png)](https://xuanz54.github.io/games/)
 
-游戏页介绍三个浏览器项目。每个游戏的在线试玩和 GitHub 仓库链接都在新标签页打开。
+游戏页介绍四个浏览器项目。每个游戏的在线试玩和 GitHub 仓库链接都在新标签页打开。
 
 | 游戏 | 简介 |
 | --- | --- |
 | AURELIA · 潮汐屿 | 自由探索有昼夜循环和环境音效的 3D 海岛 |
 | Pelican on Wheels · 疯狂骑行的鹈鹕 | 操控一只鹈鹕沿地中海海岸骑行，切换镜头或触发趣味事件 |
 | SKYBOUND · 天际漫游 | 驾驶三种机型飞越雪山、雨林和群岛，寻找 18 处景观 |
+| MISTY FARM · 雾隐田园 | 在随四季变化的 3D 小镇种田、钓鱼、采矿和养殖 |
 
 ### 关于页面
 
