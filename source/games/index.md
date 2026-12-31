@@ -27,5 +27,10 @@ no_reward: true
       <p>一款低多边形风格的 3D 农场生活模拟游戏。你可以跟着四季种田、养动物，去河边钓鱼或下矿洞采矿，也能和小镇居民交朋友、慢慢扩建农场。</p>
       <p><a href="https://xuanz54.github.io/misty-farm/" target="_blank" rel="noopener">在线试玩</a> · <a href="https://github.com/xuanz54/misty-farm" target="_blank" rel="noopener">GitHub 仓库</a></p>
     </article>
+    <article class="about-card">
+      <h2>心动信号：她的秘密</h2>
+      <p>一款互动恋爱剧情游戏。你将扮演展陈顾问顾言，回到临江筹备白塔艺术中心的重开。和五位女主相遇、寻找线索，靠自己的选择走向 17 种结局之一。</p>
+      <p><a href="https://xuanz54.github.io/heartbeat-signal-her-secret/" target="_blank" rel="noopener">在线试玩</a> · <a href="https://github.com/xuanz54/heartbeat-signal-her-secret" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </article>
   </div>
 </div>
